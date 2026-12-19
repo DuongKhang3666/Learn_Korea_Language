@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dev-dist/
+public/data/
+tools/.cache/
+*.jks
+*.keystore
+*.local
+.DS_Store

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Học Tiếng Hàn</string>
+    <string name="title_activity_main">Học Tiếng Hàn</string>
+    <string name="package_name">com.duongkhang.hoctienghan</string>
+    <string name="custom_url_scheme">com.duongkhang.hoctienghan</string>
+</resources>
