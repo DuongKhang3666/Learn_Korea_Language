@@ -9,13 +9,14 @@ import { nav } from '../ui/router'
 interface Badge { icon: string; title: string; desc: string; value: number; goal: number }
 
 /** Huy hiệu tính từ dữ liệu sẵn có. */
-function achievements(words: number, mature: number, streak: number, grammar: number, readings: number, examPassed: number[]): Badge[] {
+function achievements(words: number, mature: number, streak: number, grammar: number, readings: number, phrases: number, examPassed: number[]): Badge[] {
   return [
     ...[10, 100, 500, 1000, 3000, 6000].map((g) => ({ icon: '📚', title: `Học ${g} từ`, desc: `Đã học ${words}/${g} từ`, value: words, goal: g })),
     ...[100, 1000, 3000].map((g) => ({ icon: '🧠', title: `Thuộc ${g} từ`, desc: `Từ ở trạng thái ôn tập: ${mature}/${g}`, value: mature, goal: g })),
     ...[3, 7, 30, 100, 365].map((g) => ({ icon: '🔥', title: `Chuỗi ${g} ngày`, desc: `Chuỗi hiện tại: ${streak}/${g} ngày`, value: streak, goal: g })),
-    ...[10, 50, 142].map((g) => ({ icon: '📐', title: `${g} bài ngữ pháp`, desc: `Đã xong ${grammar}/${g}`, value: grammar, goal: g })),
-    ...[5, 15, 26].map((g) => ({ icon: '📖', title: `${g} bài đọc`, desc: `Đã xong ${readings}/${g}`, value: readings, goal: g })),
+    ...[10, 50, 100, 182].map((g) => ({ icon: '📐', title: `${g} bài ngữ pháp`, desc: `Đã xong ${grammar}/${g}`, value: grammar, goal: g })),
+    ...[5, 25, 70].map((g) => ({ icon: '📖', title: `${g} bài đọc`, desc: `Đã xong ${readings}/${g}`, value: readings, goal: g })),
+    ...[5, 15, 30].map((g) => ({ icon: '💬', title: `${g} tình huống giao tiếp`, desc: `Đã xong ${phrases}/${g}`, value: phrases, goal: g })),
     ...R.LEVELS.map((l) => {
       const ok = examPassed.includes(l)
       return { icon: '🏆', title: `Đậu thi thử ${R.levelName(l)}`, desc: ok ? 'Đạt từ 60 điểm' : 'Chưa đạt', value: ok ? 1 : 0, goal: 1 }
@@ -87,7 +88,7 @@ export function Stats() {
       {(() => {
         const keys = [...flags.keys()]
         const passed = R.LEVELS.filter((l) => (flags.get(R.examFlag(l)) ?? -1) >= 60)
-        const badges = achievements(total, mature, data.streak, keys.filter((k) => k.startsWith('g:')).length, keys.filter((k) => k.startsWith('r:')).length, passed)
+        const badges = achievements(total, mature, data.streak, keys.filter((k) => k.startsWith('g:')).length, keys.filter((k) => k.startsWith('r:')).length, keys.filter((k) => k.startsWith('p:')).length, passed)
         return (
           <Card>
             <div class="label">Đã mở {badges.filter((b) => b.value >= b.goal).length}/{badges.length} huy hiệu</div>

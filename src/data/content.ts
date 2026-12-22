@@ -33,7 +33,10 @@ export interface Grammar { id: number; level: number; afterLesson: number; order
  * questions = JSON [{q, o: [...], a}].
  */
 export interface Reading { id: number; level: number; afterLesson: number; orderNo: number; title: string; titleKo: string; body: string; questions: string }
-export interface LessonInfo { level: number; lesson: number; title: string; wordCount: number }
+/** preview: vài từ đầu bài, để nhận ra bài không có chủ đề riêng. */
+export interface LessonInfo { level: number; lesson: number; title: string; preview: string; wordCount: number }
+/** Một tình huống giao tiếp: body = JSON [{ko, vi}]. */
+export interface Situation { id: number; grp: string; icon: string; title: string; titleKo: string; tip: string; body: string }
 export interface LevelCount { level: number; total: number }
 export interface WordPos { word: string; level: number; lesson: number }
 
@@ -173,4 +176,5 @@ export const content = {
   grammar: (id: number) => one<Grammar>('SELECT * FROM grammar WHERE id = ?', [id]),
   readingsAll: () => all<Reading>('SELECT * FROM readings ORDER BY level, afterLesson, orderNo'),
   reading: (id: number) => one<Reading>('SELECT * FROM readings WHERE id = ?', [id]),
+  situations: () => all<Situation>('SELECT * FROM phrases ORDER BY id'),
 }

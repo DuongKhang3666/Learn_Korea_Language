@@ -98,3 +98,53 @@ Nhấn mạnh hành động trước **đã hoàn tất**.
 - 나는 매일 아침 신문을 읽는다. = Tôi đọc báo mỗi sáng.
 - 한국의 겨울은 춥다. = Mùa đông Hàn Quốc lạnh.
 - 물은 생명에 꼭 필요한 것이다. = Nước là thứ thiết yếu với sự sống.
+## 421 | Đúng lúc đang định: -(으)려던 참이다 | V + (으)려던 참이었다
+Đúng lúc người khác nói thì mình **cũng vừa định** làm.
+- 저도 지금 나가려던 참이었어요. = Tôi cũng đang định ra ngoài đây.
+- 전화하려던 참인데 잘 왔어요. = Tôi vừa định gọi thì bạn đến, hay quá.
+- 막 점심을 먹으려던 참이에요. = Tôi đang định ăn trưa.
+## 422 | Coi như là: -(으)ㄴ/는 셈이다 | V + (으)ㄴ/는 셈이다 · N인 셈이다
+Không hẳn vậy nhưng **tính ra thì gần như thế**.
+- 숙제를 다 했으니 끝난 셈이에요. = Làm hết bài tập rồi nên coi như xong.
+- 하나를 사면 하나를 주니까 반값인 셈이다. = Mua một tặng một nên coi như nửa giá.
+- 매일 만나니까 같이 사는 셈이에요. = Ngày nào cũng gặp nên coi như sống chung.
+## 423 | Không đời nào: -(으)ㄹ 리(가) 없다 | V/A + (으)ㄹ 리가 없다
+Tin chắc điều đó **không thể xảy ra**. Câu hỏi: -(으)ㄹ 리가 있어요?
+- 그 사람이 거짓말을 할 리가 없어요. = Người đó không đời nào nói dối.
+- 벌써 도착했을 리가 없어요. = Không lý nào đã đến nơi rồi.
+- 이렇게 쉬운 문제를 틀릴 리가 있어요? = Câu dễ thế này lẽ nào lại sai?
+## 424 | Cứ tưởng là: -(으)ㄴ/는 줄 알았다 | V + 는/(으)ㄴ/(으)ㄹ 줄 알았다 · N인 줄 알았다
+Nói về điều mình **đã tưởng nhầm**. 몰랐다: không ngờ là.
+- 오늘이 휴일인 줄 알았어요. = Tôi cứ tưởng hôm nay là ngày nghỉ.
+- 비가 오는 줄 몰랐어요. = Tôi không biết là trời đang mưa.
+- 두 사람이 사귀는 줄 알았어요. = Tôi tưởng hai người đang hẹn hò.
+## 425 | Có làm cũng như không: -(으)나 마나 | V + (으)나 마나
+Kết quả đã rõ, **làm hay không cũng vậy**.
+- 물어보나 마나 안 된다고 할 거예요. = Hỏi cũng bằng thừa, chắc chắn sẽ bảo không được.
+- 이 약은 먹으나 마나예요. = Thuốc này uống cũng như không.
+- 보나 마나 우리 팀이 이길 거예요. = Khỏi xem cũng biết đội mình thắng.
+## 426 | Tuy… mà vẫn: -(으)면서도 | V/A + (으)면서도
+Hai việc **trái ngược nhau** cùng tồn tại ở một chủ ngữ.
+- 알면서도 모르는 척했어요. = Biết mà vẫn giả vờ không biết.
+- 그 가방은 가벼우면서도 튼튼해요. = Cái túi đó nhẹ mà vẫn chắc.
+- 힘들면서도 웃고 있었어요. = Mệt mà vẫn cười.
+## 427 | So với: -에 비해(서) | N에 비해(서) · V + 는 데 비해
+Lấy một chuẩn để **so sánh**.
+- 작년에 비해 물가가 많이 올랐다. = So với năm ngoái, giá cả tăng nhiều.
+- 나이에 비해 어려 보이네요. = Trông bạn trẻ so với tuổi.
+- 이 제품은 가격에 비해 품질이 좋다. = Sản phẩm này chất lượng tốt so với giá.
+## 428 | Do, bởi: -(으)로 인해(서) | N(으)로 인해(서) · N(으)로 인한 N
+Nguyên nhân, hay dùng trong **tin tức, văn viết**.
+- 폭설로 인해 길이 막혔다. = Do tuyết lớn nên đường bị tắc.
+- 사고로 인한 피해가 크다. = Thiệt hại do tai nạn rất lớn.
+- 부주의로 인해 불이 났다. = Hỏa hoạn xảy ra do bất cẩn.
+## 429 | Như bạn biết, gần như: -다시피 | V(알다, 보다…) + 다시피 · V + 다시피 하다
+Với 알다, 보다, 듣다: "**như bạn đã biết / thấy / nghe**". **-다시피 하다**: gần như là.
+- 아시다시피 요즘 경기가 안 좋습니다. = Như quý vị đã biết, dạo này kinh tế không tốt.
+- 보다시피 자리가 하나도 없어요. = Như bạn thấy đấy, không còn chỗ nào.
+- 시험 때문에 밤을 새우다시피 했어요. = Vì kỳ thi nên tôi gần như thức trắng đêm.
+## 430 | Trong việc, để: -는 데(에) | V + 는 데(에)
+Chữ 데 viết **cách ra**, chỉ "việc làm gì đó", thường đi với 도움이 되다, 좋다, (thời gian/tiền) 걸리다/들다.
+- 이 책은 한국어를 배우는 데 도움이 된다. = Cuốn sách này có ích cho việc học tiếng Hàn.
+- 집을 고치는 데 돈이 많이 들었어요. = Sửa nhà tốn nhiều tiền.
+- 여기까지 오는 데 한 시간 걸렸어요. = Đến đây mất một tiếng.

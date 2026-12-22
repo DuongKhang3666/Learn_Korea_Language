@@ -24,6 +24,7 @@ export function Reading({ id }: { id: number }) {
   const questions = useMemo(() => (r ? parse<Question>(r.questions) : []), [r])
   const [showRom, setShowRom] = useState(false)
   const [showVi, setShowVi] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const [answers, setAnswers] = useState<Record<number, number>>({})
   const [done, setDone] = useState(false)
   const [next, setNext] = useState<R.PathItem | null>(null)
@@ -73,12 +74,13 @@ export function Reading({ id }: { id: number }) {
       <div class="row gap wrap-row">
         <Chip selected={showRom} onClick={() => setShowRom(!showRom)}>Phiên âm</Chip>
         <Chip selected={showVi} onClick={() => setShowVi(!showVi)}>Bản dịch</Chip>
+        <Chip selected={hidden} onClick={() => setHidden(!hidden)}>Ẩn chữ để nghe</Chip>
         <span class="grow" />
         <button type="button" class="btn tonal sm" onClick={() => speakDialogue(paras.map((p) => [p.sp ?? '', paraText(p)] as [string, string]))}><Volume2 size={18} /> Nghe cả bài</button>
       </div>
 
       <Card>
-        <div class="reading">
+        <div class={`reading ${hidden ? 'veiled' : ''}`}>
           {paras.map((p, i) => (
             <div class="reading-para" key={i}>
               <div class="row gap align-top">
@@ -186,8 +188,8 @@ export function ReadingList() {
             {rs.map((r) => (
               <button type="button" class="list-row" key={r.id} onClick={() => nav.go(`/reading/${r.id}`)}>
                 <div class="grow">
-                  <div class="title-m" lang="ko">{r.titleKo}</div>
-                  <div class="small muted">{r.title} · sau bài {r.afterLesson}</div>
+                  <div class="title-m">{r.title}</div>
+                  <div class="small muted" lang="ko">{r.titleKo}</div>
                 </div>
                 {isRead(r) && <CircleCheck class="accent" aria-label="Đã đọc" />}
               </button>

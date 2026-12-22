@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import { Volume2 } from 'lucide-preact'
 import { content, type Reading } from '../data/content'
+import { answerFeedback } from '../data/feedback'
 import { decompose, toJamo } from '../data/hangul'
 import * as R from '../data/repo'
-import { speak, speakDialogue } from '../data/tts'
+import { canSpeak, speak, speakDialogue } from '../data/tts'
 import { Rom, shortMeaning } from '../ui/components'
 
 export type SKind = 'ORDER' | 'FILL' | 'LISTEN' | 'MEANING' | 'LISTEN_FILL' | 'DEFINE' | 'PASSAGE_LISTEN' | 'PASSAGE_READ'
@@ -131,6 +132,16 @@ function build(level: number, kind: SKind, n: number, used: Set<string>): SQuest
   return out
 }
 
+/** Bài luyện một tình huống giao tiếp: nghe, đọc hiểu và sắp xếp câu, mỗi câu một lần. */
+export function phraseQuestions(items: { ko: string; vi: string }[], n = 10): SQuestion[] {
+  return R.shuffle(items).slice(0, n).map(({ ko, vi }, i) => {
+    const tokens = ko.split(' ')
+    if (i % 3 === 2 && new Set(tokens).size >= 3) return { ...EMPTY, kind: 'ORDER', ko, vi, tokens }
+    const others = R.shuffle(items.filter((x) => x.vi !== vi)).slice(0, 3).map((x) => x.vi)
+    return { ...EMPTY, kind: i % 3 === 1 || !canSpeak() ? 'MEANING' : 'LISTEN', ko, vi, ...pickOptions(vi, others) }
+  })
+}
+
 /** `n` câu hỏi trộn đều các dạng đã chọn. Dạng nào thiếu câu thì bù bằng các dạng còn lại. */
 export function loadQuestions(level: number, kinds: SKind[], n: number, used = new Set<string>()): SQuestion[] {
   const share = Math.ceil(n / kinds.length)
@@ -143,6 +154,8 @@ export function loadQuestions(level: number, kinds: SKind[], n: number, used = n
 export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: {
   q: SQuestion; answered: boolean; chosen: number; reveal: boolean; onAnswer: (choice: number, ok: boolean) => void
 }) {
+  // Lúc thi không báo đúng sai.
+  const submit = (choice: number, ok: boolean) => { if (reveal) answerFeedback(ok); onAnswer(choice, ok) }
   const passage = q.kind === 'PASSAGE_LISTEN' || q.kind === 'PASSAGE_READ'
   const listen = q.kind === 'LISTEN' || q.kind === 'LISTEN_FILL'
   useEffect(() => { if (listen) speak(q.ko) }, [q])
@@ -151,7 +164,7 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
   return (
     <div class="question">
       <div class="label accent-primary center">{kindInfo(q.kind).title}</div>
-      {q.kind === 'ORDER' ? <OrderView q={q} answered={answered} reveal={reveal} onAnswer={onAnswer} /> : (
+      {q.kind === 'ORDER' ? <OrderView q={q} answered={answered} reveal={reveal} onAnswer={submit} /> : (
         <>
           <div class="q-prompt">
             {passage && (
@@ -192,7 +205,7 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
             {q.options.map((opt, i) => {
               const state = !answered ? '' : !reveal ? (i === chosen ? 'picked' : '') : i === q.answer ? 'correct' : i === chosen ? 'wrong' : ''
               return (
-                <button type="button" key={i} class={`option ${state}`} disabled={answered && !state} onClick={() => !answered && onAnswer(i, i === q.answer)}>
+                <button type="button" key={i} class={`option ${state}`} disabled={answered && !state} onClick={() => !answered && submit(i, i === q.answer)}>
                   {isKorean(opt) ? <span class="title-l" lang="ko">{opt}</span> : <span>{opt}</span>}
                 </button>
               )

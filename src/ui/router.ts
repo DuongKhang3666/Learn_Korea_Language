@@ -18,7 +18,7 @@ window.addEventListener('hashchange', () => {
   window.scrollTo(0, 0)
 })
 
-export const TABS = ['/', '/course', '/review', '/dict', '/more']
+export const TABS = ['/', '/course', '/review', '/practice', '/dict']
 
 export const nav = {
   go(path: string) {

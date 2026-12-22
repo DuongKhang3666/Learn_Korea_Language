@@ -3,7 +3,7 @@
  *   node tools/build-content.mjs [file tần suất phụ đề, mặc định tools/.cache/ko_50k.txt]
  * VERBOSE=1 để liệt kê từ TOPIK 1 chưa có câu dịch.
  */
-import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { initials, pronounce, romanize, syllables } from '../src/data/hangul.ts'
@@ -116,6 +116,26 @@ const readings = []
     }
   }
 }
+
+/** Mẫu câu giao tiếp theo tình huống. */
+const situations = []
+{
+  let group = ''
+  for (const l of lines('curated/phrases.txt')) {
+    const head = /^# -+ (.+)/.exec(l)
+    if (head) group = head[1].trim()
+    else if (l.startsWith('## ')) {
+      const [id, icon, title, titleKo] = l.slice(3).split(' | ').map((x) => x.trim())
+      if (!titleKo || situations.some((s) => s.id === Number(id))) throw new Error(`Tình huống sai đầu mục: ${l}`)
+      situations.push({ id: Number(id), group, icon, title, titleKo, tip: '', items: [] })
+    } else if (l.startsWith('! ')) situations.at(-1).tip = l.slice(2).trim()
+    else if (l.trim() && !l.startsWith('#')) {
+      const [ko, vi] = splitPair(l, 'phrases')
+      situations.at(-1).items.push({ ko, vi })
+    }
+  }
+}
+
 let section = 1
 for (const l of lines('curated/sentences.txt')) {
   const head = /^# -+ TOPIK (\d)/.exec(l)
@@ -124,6 +144,11 @@ for (const l of lines('curated/sentences.txt')) {
   const [ko, vi] = splitPair(l, 'sentences')
   sentences.push({ ko, vi, level: section })
 }
+
+/** Bản dịch cho câu ví dụ của từ điển (chọn bằng CANDIDATES=1); cấp tính theo từ khó nhất trong câu. */
+const dictVi = existsSync(join(here, 'curated/dict_vi.txt'))
+  ? lines('curated/dict_vi.txt').filter((l) => l.trim() && !l.startsWith('#')).map((l) => splitPair(l, 'dict_vi'))
+  : []
 
 // ================================================================ xếp hạng từ theo tần suất
 
@@ -267,6 +292,11 @@ function targets(ko) {
   return out
 }
 
+const hardest = (ko) => Math.max(1, ...targets(ko).map((t) => course.get(t.word).level))
+for (const [ko, vi] of dictVi) sentences.push({ ko, vi, level: hardest(ko) })
+// Bỏ câu một từ và câu có chú thích trong ngoặc: không hợp với bài sắp xếp, nghe hiểu.
+for (const s of situations) for (const { ko, vi } of s.items) if (ko.includes(' ') && !vi.includes('(')) sentences.push({ ko, vi, level: hardest(ko) })
+
 const exOf = new Map() // từ → [{ ko, vi, pos }]
 for (const s of [...sentences].sort((a, b) => a.ko.length - b.ko.length)) {
   for (const t of targets(s.ko)) {
@@ -340,13 +370,14 @@ db.exec(`
 PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA page_size=4096;
 CREATE TABLE words(id INTEGER PRIMARY KEY, word TEXT NOT NULL UNIQUE, pron TEXT NOT NULL, rom TEXT NOT NULL, ini TEXT NOT NULL, hanja TEXT NOT NULL, hanViet TEXT NOT NULL,
   meaningVi TEXT NOT NULL, pos TEXT NOT NULL, related TEXT NOT NULL, defKo TEXT NOT NULL, defVi TEXT NOT NULL, level INTEGER NOT NULL, lesson INTEGER NOT NULL, orderInLevel INTEGER NOT NULL);
-CREATE TABLE lessons(level INTEGER NOT NULL, lesson INTEGER NOT NULL, title TEXT NOT NULL, wordCount INTEGER NOT NULL, PRIMARY KEY(level, lesson)) WITHOUT ROWID;
+CREATE TABLE lessons(level INTEGER NOT NULL, lesson INTEGER NOT NULL, title TEXT NOT NULL, preview TEXT NOT NULL, wordCount INTEGER NOT NULL, PRIMARY KEY(level, lesson)) WITHOUT ROWID;
 CREATE TABLE examples(id INTEGER PRIMARY KEY, wordId INTEGER NOT NULL, ko TEXT NOT NULL, vi TEXT NOT NULL, pos INTEGER NOT NULL);
 CREATE TABLE sentences(id INTEGER PRIMARY KEY, level INTEGER NOT NULL, ko TEXT NOT NULL, vi TEXT NOT NULL, words TEXT NOT NULL);
 CREATE TABLE chars(ch TEXT PRIMARY KEY, hanViet TEXT NOT NULL, eum TEXT NOT NULL, meaningVi TEXT NOT NULL) WITHOUT ROWID;
 CREATE TABLE dict(id INTEGER PRIMARY KEY, word TEXT NOT NULL, hom INTEGER NOT NULL, pos TEXT NOT NULL, pron TEXT NOT NULL, rom TEXT NOT NULL, ini TEXT NOT NULL, hanja TEXT NOT NULL, hanViet TEXT NOT NULL, meaningVi TEXT NOT NULL, senses TEXT NOT NULL);
 CREATE TABLE grammar(id INTEGER PRIMARY KEY, level INTEGER NOT NULL, afterLesson INTEGER NOT NULL, orderNo INTEGER NOT NULL, title TEXT NOT NULL, pattern TEXT NOT NULL, body TEXT NOT NULL, examples TEXT NOT NULL);
 CREATE TABLE readings(id INTEGER PRIMARY KEY, level INTEGER NOT NULL, afterLesson INTEGER NOT NULL, orderNo INTEGER NOT NULL, title TEXT NOT NULL, titleKo TEXT NOT NULL, body TEXT NOT NULL, questions TEXT NOT NULL);
+CREATE TABLE phrases(id INTEGER PRIMARY KEY, grp TEXT NOT NULL, icon TEXT NOT NULL, title TEXT NOT NULL, titleKo TEXT NOT NULL, tip TEXT NOT NULL, body TEXT NOT NULL);
 BEGIN;`)
 
 const POS_VI = {
@@ -357,7 +388,7 @@ const plain = (s) => s.toLowerCase().replace(/[^a-z]/g, '')
 const cleanPron = (p) => (p && /^[\uac00-\ud7a3 ]+$/.test(p) ? p : '')
 
 const insW = db.prepare('INSERT INTO words VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-const insL = db.prepare('INSERT INTO lessons VALUES(?,?,?,?)')
+const insL = db.prepare('INSERT INTO lessons VALUES(?,?,?,?,?)')
 const insE = db.prepare('INSERT INTO examples(wordId, ko, vi, pos) VALUES(?,?,?,?)')
 const usedChars = new Map()
 let wid = 0
@@ -365,7 +396,7 @@ const stat = { noEx: [], noVi: [], translated: [0, 0, 0, 0, 0, 0, 0], total: [0,
 for (let level = 1; level <= 6; level++) {
   let order = 0
   for (const l of lessonsOut.filter((x) => x.level === level)) {
-    insL.run(level, l.lesson, l.title, l.words.length)
+    insL.run(level, l.lesson, l.title, l.words.slice(0, 4).join(' · '), l.words.length)
     for (const w of l.words) {
       const c = course.get(w)
       const entries = pickEntries(w)
@@ -423,6 +454,8 @@ for (const e of krdict) {
 const spread = (i, n, total) => Math.max(1, Math.min(total, Math.round(((i + 1) * total) / (n + 0.5))))
 const lessonCount = (level) => lessonsOut.filter((x) => x.level === level).length
 const insG = db.prepare('INSERT INTO grammar VALUES(?,?,?,?,?,?,?,?)')
+const insP = db.prepare('INSERT INTO phrases VALUES(?,?,?,?,?,?,?)')
+for (const s of situations) insP.run(s.id, s.group, s.icon, s.title, s.titleKo, s.tip, JSON.stringify(s.items))
 const insR = db.prepare('INSERT INTO readings VALUES(?,?,?,?,?,?,?,?)')
 for (let level = 1; level <= 6; level++) {
   const gs = grammar.filter((g) => g.level === level)
@@ -453,7 +486,7 @@ db.close()
 
 console.log('Từ:', wid, stat.total.slice(1).join('/'), '· bài:', [1, 2, 3, 4, 5, 6].map(lessonCount).join('/'))
 console.log('Từ có câu dịch:', stat.translated.slice(1).join('/'), '· câu ví dụ:', stat.examples, '· từ điển:', nd, '· chữ Hán:', usedChars.size)
-console.log('Ngữ pháp:', grammar.length, '· bài đọc:', readings.length, '· câu biên soạn:', sentences.length)
+console.log('Ngữ pháp:', grammar.length, '· bài đọc:', readings.length, '· tình huống giao tiếp:', situations.length, '· câu có bản dịch:', new Set(sentences.map((s) => s.ko)).size)
 console.log('Không có ví dụ:', stat.noEx.length, stat.noEx.slice(0, 60).join(' '))
 console.log('Không có nghĩa:', stat.noVi.length, stat.noVi.slice(0, 40).join(' '))
 if (process.env.VERBOSE) {
@@ -461,4 +494,42 @@ if (process.env.VERBOSE) {
     const missing = lessonsOut.filter((l) => l.level === lv).flatMap((l) => l.words).filter((w) => !exOf.has(w))
     console.log(`TOPIK ${lv} chưa có câu dịch:`, missing.length, missing.join(' '))
   }
+}
+
+// Chọn ít câu từ điển nhất mà phủ được các từ chưa có câu dịch: CANDIDATES=<cấp cao nhất> → tools/.cache/candidates.txt
+if (process.env.CANDIDATES) {
+  const top = Number(process.env.CANDIDATES)
+  const need = new Set([...course].filter(([w, c]) => c.level <= top && !exOf.has(w)).map(([w]) => w))
+  const all = need.size
+  const pool = new Map()
+  for (const w of need) for (const e of pickEntries(w)) for (const s of e.senses.slice(0, 2)) for (const x of s.ex) {
+    const t = x[0] === 's' ? tidy(x[1]) : ''
+    if (t.length < 9 || t.length > 36 || t.includes(' = ') || pool.has(t)) continue
+    const toks = t.split(' ').filter((k) => headOf(k) >= 0).map((k) => matcher.match(k)).filter(Boolean)
+    const hard = toks.filter((m) => (course.get(m.word)?.level ?? course.get(baseOf(m.word))?.level ?? 9) > top).length
+    if (hard <= 1) pool.set(t, { cover: [...new Set(targets(t).map((k) => k.word))], hard })
+  }
+  // Tham lam lười: điểm chỉ giảm dần nên chỉ tính lại câu đang đứng đầu.
+  const scoreOf = ([t, c]) => {
+    const n = c.cover.filter((w) => need.has(w)).length
+    return n ? n - t.length * 0.012 - c.hard * 0.3 : -Infinity
+  }
+  const heap = [...pool].map((e) => ({ e, v: scoreOf(e) })).filter((x) => x.v > -Infinity).sort((a, b) => a.v - b.v)
+  const out = []
+  while (need.size && heap.length) {
+    const x = heap.pop()
+    x.v = scoreOf(x.e)
+    if (x.v === -Infinity) continue
+    if (heap.length && x.v < heap.at(-1).v) {
+      let lo = 0
+      let hi = heap.length
+      while (lo < hi) { const m = (lo + hi) >> 1; if (heap[m].v < x.v) lo = m + 1; else hi = m }
+      heap.splice(lo, 0, x)
+      continue
+    }
+    out.push(x.e[0])
+    x.e[1].cover.forEach((w) => need.delete(w))
+  }
+  writeFileSync(join(here, '.cache/candidates.txt'), out.join('\n'))
+  console.log(`Câu cần dịch: ${out.length} cho ${all} từ, còn ${need.size} từ không có câu phù hợp`)
 }

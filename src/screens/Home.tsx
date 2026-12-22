@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks'
-import { BookOpen, Bookmark, FileText, Flame, ListChecks, Shuffle, Trophy, Network, PenLine, Plus, Share, Languages, X, Speech, NotebookPen } from 'lucide-preact'
+import { Check, FileText, Flame, MessagesSquare, Settings as SettingsIcon, Share, Shuffle, Speech, X } from 'lucide-preact'
 import type { ComponentChildren } from 'preact'
 import { daysSinceBackup, saveBackup, shouldRemindBackup, snoozeBackupReminder } from '../data/backup'
 import * as R from '../data/repo'
@@ -9,6 +9,7 @@ import { flags, persistent, userVersion } from '../data/user'
 import { Card, Progress, Slider, toast, TtsWarning } from '../ui/components'
 import { nav } from '../ui/router'
 import { xpInfo } from '../data/xp'
+import { applyStartLevel, Placement } from './Placement'
 
 function greeting() {
   const h = new Date().getHours()
@@ -61,35 +62,27 @@ function BackupReminder() {
   )
 }
 
-function QuickTile({ label, icon, onClick }: { label: string; icon: ComponentChildren; onClick: () => void }) {
+function QuickTile({ label, note, icon, onClick }: { label: string; note: string; icon: ComponentChildren; onClick: () => void }) {
   return (
     <Card onClick={onClick} class="tile">
       <span class="tile-icon">{icon}</span>
-      <span class="title-s">{label}</span>
+      <span><span class="title-s block">{label}</span><span class="small muted">{note}</span></span>
     </Card>
   )
 }
 
 export function Home() {
   userVersion.value // vẽ lại khi dữ liệu học đổi
-  const s = settings.value
-  const due = R.dueCount()
-  const streak = R.streak()
-  const reviewsToday = R.reviewsToday()
-  const newToday = R.newToday()
-  const next = R.nextItem()
   const hangulDone = flags.has('hangul_done')
-  const goal = Math.max(1, s.newPerDay)
-  const goalReached = newToday >= s.newPerDay
-
   return (
     <main class="page-body tab-page">
-      <div class="row">
+      <div class="row gap">
         <div class="grow">
-          <h1 class="headline">{greeting()} 👋</h1>
-          <div class="muted"><span lang="ko">화이팅!</span> — Cố lên!</div>
+          <h1 class="headline">{greeting()}</h1>
+          <div class="muted"><span lang="ko">화이팅!</span> Cố lên!</div>
         </div>
-        <div class="streak" title="Chuỗi ngày học liên tiếp"><Flame size={22} /> <b>{streak}</b> <span class="small">ngày</span></div>
+        <button type="button" class="streak" aria-label={`Chuỗi ${R.streak()} ngày học, xem thống kê`} onClick={() => nav.go('/stats')}><Flame size={20} /> <b>{R.streak()}</b></button>
+        <button type="button" class="icon-btn" aria-label="Cài đặt" onClick={() => nav.go('/settings')}><SettingsIcon size={22} /></button>
       </div>
 
       {!persistent.value && (
@@ -98,109 +91,136 @@ export function Home() {
           <p class="small">Tiến độ sẽ mất khi đóng trang (có thể do chế độ ẩn danh). Hãy mở bằng tab thường hoặc cài app lên màn hình chính.</p>
         </Card>
       )}
-      <InstallHint />
-      <BackupReminder />
-      <TtsWarning />
+
+      <TodayPlan hangulDone={hangulDone} />
       <XpCard />
 
-      <Card tone="primary">
-        <div class="title-m">Hôm nay</div>
-        <div class="mt8">Từ mới: {newToday} / {goal}</div>
-        <Progress value={newToday / goal} />
-        <div>Đã ôn: {reviewsToday} lượt · Còn cần ôn: {due} từ</div>
-        <button type="button" class="btn filled block mt12" disabled={due === 0} onClick={() => nav.tab('/review')}>
-          {due > 0 ? `Ôn tập (${due})` : 'Không có từ cần ôn'}
-        </button>
-      </Card>
-
-      {!hangulDone && (
-        <Card onClick={() => nav.go('/hangul')}>
-          <div class="row gap">
-            <span class="icon-circle tertiary"><Languages size={20} /></span>
-            <div class="grow">
-              <div class="title-m">Bước 1: Học bảng chữ Hangul</div>
-              <div class="small">Mới bắt đầu? Chỉ cần vài buổi là đọc được chữ Hàn.</div>
-            </div>
-          </div>
-        </Card>
-      )}
-
-      {next && (() => {
-        const rest = goalReached && next.kind === 'vocab'
-        return (
-          <Card onClick={() => nav.go(R.itemRoute(next))} tone={rest ? 'muted' : undefined}>
-            <div class="row gap">
-              <span class="icon-circle secondary">{next.kind === 'grammar' ? <Network size={20} /> : next.kind === 'reading' ? <FileText size={20} /> : <BookOpen size={20} />}</span>
-              <div class="grow">
-                <div class="label accent">
-                  {rest ? `Đã đủ ${newToday} từ mới hôm nay 🎯` : !hangulDone ? 'Bước 2: Học theo lộ trình' : 'Học tiếp'}
-                </div>
-                {next.kind === 'vocab' ? (
-                  <>
-                    <div class="title-m">{R.levelName(next.level)} · Bài {next.lesson}{next.title && ` · ${next.title}`}</div>
-                    <div class="small">{rest ? 'Nên ôn tập rồi để mai học tiếp — học dồn sẽ làm số từ cần ôn tăng vọt.' : `${next.wordCount} từ mới, kèm kiểm tra cuối bài`}</div>
-                  </>
-                ) : next.kind === 'grammar' ? (
-                  <>
-                    <div class="title-m">Ngữ pháp · {next.title}</div>
-                    <div class="small">{R.levelName(next.level)} · giải thích, ví dụ, bài tập sắp xếp câu</div>
-                  </>
-                ) : (
-                  <>
-                    <div class="title-m">Bài đọc · {next.title}</div>
-                    <div class="small">{R.levelName(next.level)} · {next.titleKo} · đọc hiểu, nghe, câu hỏi</div>
-                  </>
-                )}
-              </div>
-              <span class="btn tonal sm">{rest ? 'Vẫn học' : 'Học'}</span>
-            </div>
-          </Card>
-        )
-      })()}
-
-      <h2 class="section-title">Luyện tập</h2>
-      <div class="grid2">
-        <QuickTile label="Trắc nghiệm" icon={<ListChecks />} onClick={() => nav.go('/quiz')} />
-        <QuickTile label="Luyện viết" icon={<PenLine />} onClick={() => nav.go('/writing/')} />
-        <QuickTile label="Luyện câu" icon={<Shuffle />} onClick={() => nav.go('/sentences')} />
-        <QuickTile label="Thi thử TOPIK" icon={<Trophy />} onClick={() => nav.go('/exam')} />
-        <QuickTile label="Luyện nói" icon={<Speech />} onClick={() => nav.go('/speaking')} />
-        <QuickTile label="Viết câu" icon={<NotebookPen />} onClick={() => nav.go('/sentencewriting')} />
-        <QuickTile label="Bảng chữ Hangul" icon={<Languages />} onClick={() => nav.go('/hangul')} />
-        <QuickTile label="Thêm từ mới" icon={<Plus />} onClick={() => nav.go('/add/')} />
-        <QuickTile label="Từ của tôi" icon={<Bookmark />} onClick={() => nav.go('/mywords')} />
-        <QuickTile label="Bài đọc" icon={<FileText />} onClick={() => nav.go('/readings')} />
+      <div class="row between">
+        <h2 class="section-title">Luyện thêm</h2>
+        <button type="button" class="btn text sm" onClick={() => nav.tab('/practice')}>Tất cả</button>
       </div>
+      <div class="grid2">
+        <QuickTile label="Giao tiếp" note="30 tình huống" icon={<MessagesSquare />} onClick={() => nav.go('/phrases')} />
+        <QuickTile label="Bài đọc" note="Kèm câu hỏi" icon={<FileText />} onClick={() => nav.go('/readings')} />
+        <QuickTile label="Luyện câu" note="Sắp xếp, điền từ" icon={<Shuffle />} onClick={() => nav.go('/sentences')} />
+        <QuickTile label="Luyện nói" note="Chấm phát âm" icon={<Speech />} onClick={() => nav.go('/speaking')} />
+      </div>
+
+      <BackupReminder />
+      <InstallHint />
+      <TtsWarning />
     </main>
   )
 }
 
+interface PlanStep { title: string; note: string; done: boolean; cta: string; run: () => void }
+
+/** Việc nên làm hôm nay theo thứ tự; nút lớn luôn dẫn tới việc đầu tiên chưa xong. */
+function TodayPlan({ hangulDone }: { hangulDone: boolean }) {
+  const goal = Math.max(1, settings.value.newPerDay)
+  const due = R.dueCount()
+  const reviewed = R.reviewsToday() - R.newToday()
+  const newToday = R.newToday()
+  const next = R.nextItem()
+  const situation = R.situations().find((s) => !R.phrasesDone(s.id)) ?? R.situations()[0]
+
+  const steps: PlanStep[] = []
+  if (!hangulDone) steps.push({ title: 'Học bảng chữ Hangul', note: 'Vài buổi là đọc được chữ Hàn', done: false, cta: 'Học bảng chữ Hangul', run: () => nav.go('/hangul') })
+  if (due > 0 || reviewed > 0) {
+    steps.push({ title: 'Ôn tập', note: due > 0 ? `${due} từ đến hạn` : `Đã ôn ${reviewed} lượt`, done: due === 0, cta: `Ôn tập ${due} từ`, run: () => nav.tab('/review') })
+  }
+  if (next) {
+    const name = next.kind === 'vocab' ? `${R.levelName(next.level)} · Bài ${next.lesson}: ${R.lessonTitle(next)}` : `${next.kind === 'grammar' ? 'Ngữ pháp' : 'Bài đọc'}: ${next.title}`
+    steps.push({
+      title: 'Học bài mới', note: newToday >= goal ? `Đã học ${newToday} từ. Bài sau: ${name}` : name, done: newToday >= goal, cta: next.kind === 'vocab' ? 'Học bài mới' : next.kind === 'grammar' ? 'Học ngữ pháp' : 'Đọc bài mới', run: () => nav.go(R.itemRoute(next)),
+    })
+  }
+  if (hangulDone && situation) {
+    steps.push({ title: 'Giao tiếp', note: `${situation.icon} ${situation.title}`, done: R.phrasesToday(), cta: 'Luyện giao tiếp', run: () => nav.go(`/phrases/${situation.id}`) })
+  }
+  const current = steps.find((s) => !s.done)
+  const learn = steps.find((s) => s.title === 'Học bài mới')
+
+  return (
+    <Card tone="primary" class="today">
+      <div class="row between">
+        <div class="title-l">Hôm nay</div>
+        <span class="small">{Math.min(newToday, goal)}/{goal} từ mới</span>
+      </div>
+      <Progress value={newToday / goal} />
+      <ol class="plan">
+        {steps.map((s) => (
+          <li key={s.title}>
+            <button type="button" class={`plan-row ${s.done ? 'done' : ''} ${s === current ? 'now' : ''}`} onClick={s.run} disabled={s.done && s.title === 'Ôn tập'}>
+              <span class="node">{s.done ? <Check size={16} aria-label="Đã xong" /> : null}</span>
+              <span class="grow">
+                <span class="title-s block">{s.title}</span>
+                <span class="small ellipsis block">{s.note}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      {current
+        ? <button type="button" class="btn filled block lg" onClick={current.run}>{current.cta}</button>
+        : (
+          <>
+            <div class="title-s center">Xong mục tiêu hôm nay! 🎯</div>
+            {learn && <button type="button" class="btn sm on-primary block" onClick={learn.run}>Học thêm</button>}
+          </>
+        )}
+    </Card>
+  )
+}
+
+type Start = 'zero' | 'reads' | 'test'
+const STARTS: { id: Start; title: string; note: string; icon: string }[] = [
+  { id: 'zero', icon: '🌱', title: 'Tôi mới bắt đầu', note: 'Học từ bảng chữ Hangul' },
+  { id: 'reads', icon: '📖', title: 'Tôi đã đọc được chữ Hàn', note: 'Vào thẳng từ vựng TOPIK 1' },
+  { id: 'test', icon: '🧭', title: 'Tôi đã học một thời gian', note: 'Làm bài kiểm tra ngắn để chọn cấp' },
+]
+
 export function Onboarding() {
   const [perDay, setPerDay] = useState(10)
+  const [start, setStart] = useState<Start>('zero')
+  const [testing, setTesting] = useState(false)
+  const finish = (level: number, reads: boolean) => {
+    applyStartLevel(level, reads)
+    updateSettings({ newPerDay: perDay, onboarded: true })
+  }
+  if (testing) return <Placement onBack={() => setTesting(false)} onDone={(level) => finish(level, true)} />
   return (
+    <div class="page">
     <main class="page-body onboarding">
       <div class="logo" lang="ko">한국어</div>
       <h1 class="headline center">Học Tiếng Hàn</h1>
-      <p class="center lead">
-        Lộ trình từ con số 0 theo cấp TOPIK 1 → 6 (8.600 từ, 142 bài ngữ pháp), nghĩa tiếng Việt, âm Hán Việt, cách đọc thật của từng từ và ôn tập thông minh FSRS.
-      </p>
+      <p class="center lead">8.600 từ theo cấp TOPIK 1–6, ngữ pháp, bài đọc và mẫu câu giao tiếp, giải nghĩa bằng tiếng Việt.</p>
+
+      <h2 class="section-title">Bạn đang ở đâu?</h2>
+      <div class="choices" role="radiogroup" aria-label="Trình độ hiện tại">
+        {STARTS.map((s) => (
+          <button type="button" role="radio" aria-checked={start === s.id} class={`choice ${start === s.id ? 'on' : ''}`} key={s.id} onClick={() => setStart(s.id)}>
+            <span class="situation-icon" aria-hidden="true">{s.icon}</span>
+            <span class="grow"><span class="title-m block">{s.title}</span><span class="small muted">{s.note}</span></span>
+          </button>
+        ))}
+      </div>
+
       <Card>
-        <div class="title-m">Cách học</div>
-        <ol class="steps">
-          <li>Học bảng chữ Hangul và cách ghép chữ — nền móng để đọc đúng.</li>
-          <li>Mỗi ngày học số từ mới bạn chọn bên dưới, theo thứ tự TOPIK 1 → 6.</li>
-          <li>Ôn tập mỗi ngày: app xếp lịch ôn đúng lúc bạn sắp quên.</li>
-          <li>Luyện viết chữ, trắc nghiệm, và tự thêm từ gặp ngoài đời.</li>
-        </ol>
-      </Card>
-      <Card>
-        <div class="title-m">Số từ mới mỗi ngày: {perDay}</div>
+        <div class="row between"><span class="title-m">Từ mới mỗi ngày</span><b class="title-l accent-primary">{perDay}</b></div>
         <Slider label="Số từ mới mỗi ngày" value={perDay} min={5} max={30} step={5} onInput={setPerDay} />
-        <div class="small">Người mới nên chọn 10 từ/ngày. Có thể đổi trong Cài đặt.</div>
+        <div class="small muted">{perDay <= 10 ? 'Khoảng 10–15 phút mỗi ngày.' : perDay <= 20 ? 'Khoảng 20–30 phút mỗi ngày.' : 'Trên 30 phút mỗi ngày, cần ôn đều.'} Đổi được trong Cài đặt.</div>
       </Card>
       <TtsWarning />
-      <button type="button" class="btn filled block lg" onClick={() => updateSettings({ newPerDay: perDay, onboarded: true })}>Bắt đầu học</button>
     </main>
+    <div class="page-footer">
+      <button type="button" class="btn filled block lg" onClick={() => {
+        window.scrollTo(0, 0)
+        if (start === 'test') setTesting(true)
+        else finish(0, start === 'reads')
+      }}>{start === 'test' ? 'Làm bài kiểm tra' : 'Bắt đầu học'}</button>
+    </div>
+    </div>
   )
 }
 
@@ -211,14 +231,11 @@ function XpCard() {
   return (
     <Card onClick={() => nav.go('/stats')}>
       <div class="row between">
-        <div>
-          <div class="title-m">Cấp {x.level} · {x.title}</div>
-          <div class="small muted">{x.total} XP · hôm nay +{x.today} XP</div>
-        </div>
-        <span style={{ fontSize: '1.6rem' }}>⭐</span>
+        <div class="title-s">Cấp {x.level} · {x.title}</div>
+        <div class="small muted">+{x.today} XP hôm nay</div>
       </div>
       <Progress value={x.into / x.size} />
-      <div class="tiny">Còn {x.size - x.into} XP lên cấp {x.level + 1}</div>
+      <div class="small muted">Còn {x.size - x.into} XP lên cấp {x.level + 1}</div>
     </Card>
   )
 }

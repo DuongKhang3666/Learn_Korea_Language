@@ -29,6 +29,10 @@ export interface AppSettings {
   lastBackupAt: number
   /** Bấm "Để sau" ở lời nhắc sao lưu: ẩn đến thời điểm này. */
   backupSnoozeUntil: number
+  /** Cấp TOPIK người học chọn để bắt đầu; 0 = đi theo bài đã học xa nhất. */
+  startLevel: number
+  /** Âm báo đúng / sai và rung khi trả lời. */
+  soundFx: boolean
   /** App Android: giờ nhắc học mỗi ngày "HH:MM", rỗng = tắt. */
   reminder: string
 }
@@ -48,6 +52,8 @@ const DEFAULTS: AppSettings = {
   installHintDismissed: false,
   lastBackupAt: 0,
   backupSnoozeUntil: 0,
+  startLevel: 0,
+  soundFx: true,
   reminder: '',
 }
 

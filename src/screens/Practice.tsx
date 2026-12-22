@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks'
 import { content } from '../data/content'
 import * as R from '../data/repo'
 import { Card, Chip, Dialog, Page, Progress } from '../ui/components'
-import { nav, useKept } from '../ui/router'
+import { nav, route, useKept } from '../ui/router'
 import { flags, setFlag } from '../data/user'
 import { loadQuestions, passageQuestions, SentenceQuestionView, SKINDS, WrongList, type SKind, type SQuestion } from './sentences'
 
@@ -108,6 +108,11 @@ export function Exam() {
   }))
   const [now, setNow] = useState(Date.now())
   const [confirm, setConfirm] = useState(false)
+  // Mở từ lộ trình (/exam?level=3): chọn sẵn cấp đó.
+  useEffect(() => {
+    const asked = Number(/level=(\d)/.exec(route.value)?.[1])
+    if (asked && st.phase === 'setup') set({ level: asked })
+  }, [])
 
   const finish = () => {
     if (st.phase !== 'run') return

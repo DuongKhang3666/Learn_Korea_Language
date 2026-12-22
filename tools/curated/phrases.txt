@@ -1,0 +1,410 @@
+# Mẫu câu giao tiếp theo tình huống.
+#   # ---- <nhóm>
+#   ## <id> | <biểu tượng> | <tên tình huống> | <tên tiếng Hàn>
+#   câu = dịch            (một dòng "! ..." là mẹo dùng)
+# Không đổi id đã phát hành: cờ p:<id> lưu tiến độ của người học.
+# ---- Căn bản
+## 1 | 👋 | Chào hỏi | 인사
+! Chào trang trọng thì cúi nhẹ đầu. 안녕 chỉ dùng với bạn bè, người nhỏ tuổi.
+안녕하세요? = Xin chào.
+처음 뵙겠습니다. = Hân hạnh được gặp lần đầu.
+만나서 반갑습니다. = Rất vui được gặp bạn.
+잘 지냈어요? = Bạn khỏe chứ?
+덕분에 잘 지내요. = Nhờ trời tôi vẫn khỏe.
+오랜만이에요. = Lâu rồi không gặp.
+요즘 어떻게 지내세요? = Dạo này anh/chị thế nào?
+안녕히 가세요. = Tạm biệt (nói với người đi).
+안녕히 계세요. = Tạm biệt (nói với người ở lại).
+내일 봐요. = Mai gặp nhé.
+조심히 들어가세요. = Về cẩn thận nhé.
+안녕히 주무세요. = Chúc ngủ ngon.
+## 2 | 🙋 | Giới thiệu bản thân | 자기소개
+! Người Hàn hay hỏi tuổi để biết cách xưng hô, không phải tò mò.
+저는 란이라고 합니다. = Tôi tên là Lan.
+저는 베트남에서 왔어요. = Tôi đến từ Việt Nam.
+성함이 어떻게 되세요? = Xin hỏi quý danh của anh/chị?
+나이가 어떻게 되세요? = Anh/chị bao nhiêu tuổi ạ?
+저는 스물다섯 살이에요. = Tôi hai mươi lăm tuổi.
+무슨 일을 하세요? = Anh/chị làm nghề gì?
+저는 회사에 다녀요. = Tôi đi làm ở công ty.
+한국어를 배운 지 여섯 달 됐어요. = Tôi học tiếng Hàn được sáu tháng.
+취미가 뭐예요? = Sở thích của bạn là gì?
+제 취미는 영화 보기예요. = Sở thích của tôi là xem phim.
+말 편하게 하세요. = Cứ nói chuyện thoải mái (không cần kính ngữ) đi ạ.
+앞으로 잘 부탁드립니다. = Mong được anh/chị giúp đỡ.
+## 3 | 🙏 | Cảm ơn và xin lỗi | 감사와 사과
+감사합니다. = Cảm ơn (trang trọng).
+정말 고마워요. = Cảm ơn bạn nhiều nhé.
+도와주셔서 감사합니다. = Cảm ơn vì đã giúp tôi.
+아니에요, 괜찮아요. = Không có gì đâu.
+별말씀을요. = Anh/chị khách sáo quá.
+죄송합니다. = Xin lỗi (trang trọng).
+미안해요. = Xin lỗi nhé.
+늦어서 죄송합니다. = Xin lỗi vì đến muộn.
+제 잘못이에요. = Là lỗi của tôi.
+일부러 그런 건 아니에요. = Tôi không cố ý đâu.
+다음부터 조심할게요. = Lần sau tôi sẽ cẩn thận.
+신경 쓰지 마세요. = Đừng bận tâm.
+## 4 | 🤔 | Khi không hiểu | 못 알아들었을 때
+! Học thuộc nhóm này trước tiên: nó giúp bạn giữ được cuộc nói chuyện.
+다시 한번 말해 주세요. = Xin nói lại một lần nữa.
+천천히 말해 주세요. = Xin nói chậm thôi.
+잘 못 들었어요. = Tôi nghe không rõ.
+무슨 뜻이에요? = Nghĩa là gì ạ?
+이 단어를 모르겠어요. = Tôi không biết từ này.
+한국어로 뭐라고 해요? = Tiếng Hàn nói thế nào?
+여기에 써 주세요. = Viết vào đây giúp tôi.
+한국어를 조금 할 수 있어요. = Tôi nói được một chút tiếng Hàn.
+영어 할 수 있어요? = Bạn nói được tiếng Anh không?
+제가 맞게 이해했어요? = Tôi hiểu đúng chưa?
+아, 이제 알겠어요. = À, giờ tôi hiểu rồi.
+잠깐만요. = Chờ một chút.
+## 5 | ⏰ | Hẹn gặp và giờ giấc | 약속과 시간
+지금 몇 시예요? = Bây giờ là mấy giờ?
+오늘 시간 있어요? = Hôm nay bạn có rảnh không?
+언제 만날까요? = Khi nào mình gặp nhau?
+토요일은 어때요? = Thứ bảy thì sao?
+세 시에 역 앞에서 만나요. = Gặp nhau lúc ba giờ trước ga nhé.
+좀 늦을 것 같아요. = Chắc tôi đến hơi muộn.
+십 분 후에 도착해요. = Mười phút nữa tôi tới.
+지금 가고 있어요. = Tôi đang trên đường tới.
+많이 기다렸어요? = Bạn đợi lâu chưa?
+저도 방금 왔어요. = Tôi cũng vừa mới tới.
+약속을 다음으로 미룰까요? = Hay mình dời hẹn sang lần sau?
+그날은 다른 약속이 있어요. = Hôm đó tôi có hẹn khác rồi.
+# ---- Đi lại và du lịch
+## 6 | ✈️ | Ở sân bay | 공항에서
+여권을 보여 주세요. = Xin cho xem hộ chiếu.
+체크인은 어디에서 해요? = Làm thủ tục ở đâu ạ?
+창가 자리로 주세요. = Cho tôi chỗ cạnh cửa sổ.
+부칠 짐이 하나 있어요. = Tôi có một kiện hành lý ký gửi.
+탑승구가 어디예요? = Cửa lên máy bay ở đâu?
+비행기가 한 시간 늦어졌어요. = Chuyến bay bị trễ một tiếng.
+한국에 왜 오셨어요? = Anh/chị đến Hàn Quốc để làm gì?
+여행하러 왔어요. = Tôi đến du lịch.
+일주일 동안 있을 거예요. = Tôi sẽ ở một tuần.
+제 짐이 안 나왔어요. = Hành lý của tôi chưa ra.
+환전은 어디에서 할 수 있어요? = Đổi tiền ở đâu được ạ?
+시내까지 어떻게 가요? = Vào trung tâm đi thế nào?
+## 7 | 🚇 | Tàu điện và xe buýt | 지하철과 버스
+서울역에 가려면 몇 호선을 타야 해요? = Muốn đến ga Seoul phải đi tuyến số mấy?
+이 버스가 시청에 가요? = Xe buýt này có đến tòa thị chính không?
+어디에서 갈아타요? = Chuyển tàu ở đâu?
+다음 역에서 내리세요. = Xuống ở ga kế tiếp nhé.
+교통 카드를 충전하고 싶어요. = Tôi muốn nạp tiền thẻ giao thông.
+만 원 충전해 주세요. = Nạp cho tôi mười nghìn won.
+버스 정류장이 어디에 있어요? = Trạm xe buýt ở đâu?
+몇 정거장 남았어요? = Còn mấy trạm nữa?
+반대쪽에서 타야 해요. = Phải bắt xe ở phía đối diện.
+막차가 몇 시예요? = Chuyến cuối là mấy giờ?
+여기 앉으세요. = Mời bác ngồi đây.
+잠시만요, 내릴게요. = Xin nhường đường, tôi xuống đây.
+## 8 | 🚕 | Đi taxi | 택시 타기
+택시를 불러 주세요. = Gọi taxi giúp tôi.
+명동으로 가 주세요. = Cho tôi đến Myeongdong.
+이 주소로 가 주세요. = Cho tôi đến địa chỉ này.
+얼마나 걸려요? = Mất bao lâu ạ?
+여기에서 세워 주세요. = Dừng ở đây giúp tôi.
+저 앞에서 오른쪽으로 가 주세요. = Rẽ phải ở phía trước giúp tôi.
+조금 더 가 주세요. = Đi thêm một chút giúp tôi.
+급하니까 빨리 가 주세요. = Tôi đang vội, đi nhanh giúp tôi.
+트렁크 좀 열어 주세요. = Mở cốp xe giúp tôi.
+요금이 얼마예요? = Cước bao nhiêu ạ?
+카드로 해도 돼요? = Trả bằng thẻ được không?
+영수증 주세요. = Cho tôi hóa đơn.
+## 9 | 🗺️ | Hỏi đường | 길 묻기
+실례합니다. 길 좀 물어볼게요. = Xin lỗi, cho tôi hỏi đường.
+화장실이 어디예요? = Nhà vệ sinh ở đâu ạ?
+이 근처에 약국이 있어요? = Gần đây có hiệu thuốc không?
+여기에서 멀어요? = Có xa đây không?
+걸어서 갈 수 있어요? = Đi bộ được không?
+쭉 가세요. = Cứ đi thẳng.
+왼쪽으로 도세요. = Rẽ trái.
+횡단보도를 건너세요. = Qua vạch sang đường.
+은행 옆에 있어요. = Nó ở cạnh ngân hàng.
+걸어서 오 분쯤 걸려요. = Đi bộ khoảng năm phút.
+길을 잃었어요. = Tôi bị lạc đường.
+지도에서 보여 주세요. = Chỉ trên bản đồ giúp tôi.
+## 10 | 🏨 | Ở khách sạn | 호텔에서
+방을 예약했어요. = Tôi đã đặt phòng.
+제 이름으로 예약했습니다. = Tôi đặt bằng tên của tôi.
+빈방 있어요? = Còn phòng trống không ạ?
+하룻밤에 얼마예요? = Một đêm bao nhiêu tiền?
+이틀 묵을 거예요. = Tôi sẽ ở hai đêm.
+아침 식사가 포함되어 있어요? = Có bao gồm bữa sáng không?
+와이파이 비밀번호가 뭐예요? = Mật khẩu wifi là gì ạ?
+방이 너무 추워요. = Phòng lạnh quá.
+수건을 더 주세요. = Cho tôi thêm khăn.
+뜨거운 물이 안 나와요. = Không có nước nóng.
+체크아웃은 몇 시까지예요? = Trả phòng muộn nhất mấy giờ?
+짐을 맡겨도 될까요? = Tôi gửi hành lý được không?
+# ---- Ăn uống và mua sắm
+## 11 | 🍲 | Ở quán ăn | 식당에서
+! Ở nhiều quán có nút bấm trên bàn để gọi nhân viên; nước và món phụ thường miễn phí.
+몇 분이세요? = Quý khách đi mấy người ạ?
+두 명이에요. = Hai người.
+메뉴판 좀 주세요. = Cho tôi xin thực đơn.
+뭐가 제일 맛있어요? = Món nào ngon nhất ạ?
+이거 하나 주세요. = Cho tôi một phần này.
+안 맵게 해 주세요. = Làm không cay giúp tôi.
+고기는 빼 주세요. = Đừng cho thịt nhé.
+반찬 좀 더 주세요. = Cho tôi thêm món phụ.
+잘 먹겠습니다. = Tôi xin phép ăn (nói trước bữa).
+잘 먹었습니다. = Cảm ơn vì bữa ăn (nói sau bữa).
+여기 계산해 주세요. = Tính tiền giúp tôi.
+포장해 주세요. = Gói mang về giúp tôi.
+## 12 | ☕ | Ở quán cà phê | 카페에서
+주문하시겠어요? = Quý khách gọi món chưa ạ?
+아이스 아메리카노 한 잔 주세요. = Cho tôi một americano đá.
+따뜻한 걸로 주세요. = Cho tôi loại nóng.
+큰 사이즈로 주세요. = Cho tôi cỡ lớn.
+덜 달게 해 주세요. = Làm bớt ngọt giúp tôi.
+드시고 가세요? = Quý khách dùng tại đây ạ?
+가지고 갈 거예요. = Tôi mang đi.
+이 자리에 앉아도 돼요? = Tôi ngồi chỗ này được không?
+콘센트가 있는 자리가 있어요? = Có chỗ nào có ổ cắm không?
+얼음을 조금만 넣어 주세요. = Cho ít đá thôi nhé.
+진동벨이 울리면 오세요. = Khi thẻ rung thì quý khách đến lấy ạ.
+제가 살게요. = Để tôi trả.
+## 13 | 🛍️ | Mua quần áo | 옷 사기
+그냥 구경하는 거예요. = Tôi chỉ xem thôi ạ.
+이거 입어 봐도 돼요? = Tôi mặc thử được không?
+탈의실이 어디예요? = Phòng thử đồ ở đâu?
+좀 커요. 작은 사이즈 있어요? = Hơi rộng. Có cỡ nhỏ hơn không?
+다른 색도 있어요? = Có màu khác không?
+잘 어울려요? = Có hợp với tôi không?
+너무 비싸요. 좀 깎아 주세요. = Đắt quá. Bớt cho tôi chút đi.
+이거 세일해요? = Cái này có giảm giá không?
+이걸로 할게요. = Tôi lấy cái này.
+교환할 수 있어요? = Đổi hàng được không ạ?
+환불해 주세요. = Hoàn tiền cho tôi.
+선물이니까 포장해 주세요. = Đây là quà nên gói giúp tôi.
+## 14 | 🥬 | Đi chợ, siêu thị | 시장과 마트
+이거 어떻게 해요? = Cái này bán thế nào ạ?
+한 근에 얼마예요? = Một geun (600 g) bao nhiêu?
+사과 다섯 개 주세요. = Cho tôi năm quả táo.
+오늘 들어온 거예요? = Hàng về hôm nay ạ?
+조금만 더 주세요. = Cho thêm chút nữa đi ạ.
+우유는 어디에 있어요? = Sữa ở đâu ạ?
+유통 기한을 확인하세요. = Hãy xem hạn sử dụng.
+봉투 하나 주세요. = Cho tôi một cái túi.
+현금으로 할게요. = Tôi trả tiền mặt.
+배달도 돼요? = Có giao hàng không ạ?
+두 개를 사면 더 싸요. = Mua hai cái thì rẻ hơn.
+많이 파세요. = Chúc cửa hàng buôn may bán đắt.
+## 15 | 🛵 | Đặt đồ ăn | 배달 주문
+치킨 한 마리 배달해 주세요. = Giao cho tôi một con gà rán.
+얼마부터 배달이 돼요? = Đặt từ bao nhiêu thì được giao?
+배달비가 얼마예요? = Phí giao hàng bao nhiêu?
+시간이 얼마나 걸릴까요? = Mất khoảng bao lâu ạ?
+문 앞에 놓아 주세요. = Để trước cửa giúp tôi.
+도착하면 전화해 주세요. = Đến nơi thì gọi cho tôi.
+벨을 누르지 마세요. = Xin đừng bấm chuông.
+음식이 아직 안 왔어요. = Đồ ăn vẫn chưa tới.
+주문한 것과 달라요. = Không đúng món tôi đặt.
+음식이 다 식었어요. = Đồ ăn nguội hết rồi.
+젓가락은 필요 없어요. = Tôi không cần đũa.
+주문을 취소하고 싶어요. = Tôi muốn hủy đơn.
+# ---- Đời sống ở Hàn Quốc
+## 16 | 🏥 | Đi khám bệnh | 병원에서
+! Cấp cứu gọi 119, có phiên dịch tiếng Việt.
+어디가 아프세요? = Anh/chị đau ở đâu?
+머리가 아파요. = Tôi đau đầu.
+열이 나고 기침을 해요. = Tôi bị sốt và ho.
+언제부터 아팠어요? = Đau từ khi nào?
+어제부터 배가 아파요. = Tôi đau bụng từ hôm qua.
+소화가 안 돼요. = Tôi bị khó tiêu.
+목이 부었어요. = Họng tôi bị sưng.
+약 알레르기가 있어요. = Tôi bị dị ứng thuốc.
+주사를 맞아야 해요? = Có phải tiêm không ạ?
+푹 쉬고 물을 많이 드세요. = Nghỉ ngơi nhiều và uống nhiều nước nhé.
+진단서가 필요해요. = Tôi cần giấy chẩn đoán.
+건강 보험이 있어요. = Tôi có bảo hiểm y tế.
+## 17 | 💊 | Ở hiệu thuốc | 약국에서
+감기약 주세요. = Cho tôi thuốc cảm.
+처방전이 있어요. = Tôi có đơn thuốc.
+하루에 몇 번 먹어요? = Một ngày uống mấy lần?
+식사 후에 드세요. = Uống sau bữa ăn nhé.
+하루에 세 번, 한 알씩 드세요. = Ngày ba lần, mỗi lần một viên.
+이 약을 먹으면 졸려요? = Uống thuốc này có buồn ngủ không?
+소화제 있어요? = Có thuốc tiêu hóa không?
+진통제 하나 주세요. = Cho tôi thuốc giảm đau.
+반창고도 주세요. = Cho tôi cả băng cá nhân.
+아이가 먹어도 돼요? = Trẻ em uống được không?
+임신 중이에요. = Tôi đang mang thai.
+빨리 나으세요. = Chúc mau khỏe.
+## 18 | 🏦 | Ngân hàng và bưu điện | 은행과 우체국
+번호표를 뽑으세요. = Mời lấy số thứ tự.
+통장을 만들고 싶어요. = Tôi muốn mở tài khoản.
+외국인 등록증을 가져왔어요. = Tôi có mang thẻ người nước ngoài.
+돈을 찾으려고 해요. = Tôi muốn rút tiền.
+베트남으로 송금하고 싶어요. = Tôi muốn chuyển tiền về Việt Nam.
+수수료가 얼마예요? = Phí bao nhiêu ạ?
+여기에 서명해 주세요. = Xin ký vào đây.
+비밀번호를 눌러 주세요. = Xin bấm mật khẩu.
+카드를 잃어버렸어요. = Tôi bị mất thẻ.
+소포를 보내고 싶어요. = Tôi muốn gửi bưu phẩm.
+제일 빠른 걸로 보내 주세요. = Gửi loại nhanh nhất giúp tôi.
+언제 도착해요? = Khi nào thì tới ạ?
+## 19 | 🏠 | Thuê nhà | 집 구하기
+! 보증금 là tiền đặt cọc, 월세 là tiền thuê tháng, 관리비 là phí quản lý.
+원룸을 찾고 있어요. = Tôi đang tìm phòng studio.
+보증금이 얼마예요? = Tiền cọc bao nhiêu ạ?
+월세가 얼마예요? = Tiền thuê tháng bao nhiêu?
+관리비에 뭐가 포함돼요? = Phí quản lý gồm những gì?
+방을 볼 수 있을까요? = Tôi xem phòng được không?
+언제 들어올 수 있어요? = Khi nào dọn vào được?
+역에서 가까워요? = Có gần ga không?
+계약 기간은 일 년이에요. = Hợp đồng một năm.
+계약서를 확인하고 싶어요. = Tôi muốn xem hợp đồng.
+보일러가 고장 났어요. = Lò sưởi bị hỏng.
+물이 새요. = Nước bị rò rỉ.
+다음 달에 이사할 거예요. = Tháng sau tôi sẽ chuyển nhà.
+## 20 | 🚨 | Khi gặp sự cố | 긴급 상황
+! 112: cảnh sát · 119: cứu hỏa, cấp cứu · 1345: tổng đài người nước ngoài (có tiếng Việt).
+도와주세요! = Cứu tôi với!
+경찰을 불러 주세요. = Gọi cảnh sát giúp tôi.
+구급차를 불러 주세요. = Gọi xe cấp cứu giúp tôi.
+불이야! = Cháy!
+지갑을 도둑맞았어요. = Tôi bị trộm ví.
+여권을 잃어버렸어요. = Tôi bị mất hộ chiếu.
+교통사고가 났어요. = Có tai nạn giao thông.
+사람이 쓰러졌어요. = Có người bị ngất.
+여기 위치를 알려 드릴게요. = Tôi sẽ báo vị trí ở đây.
+다친 사람이 있어요. = Có người bị thương.
+베트남어 통역이 필요해요. = Tôi cần phiên dịch tiếng Việt.
+대사관에 연락해 주세요. = Liên lạc với đại sứ quán giúp tôi.
+# ---- Công việc và học tập
+## 21 | 💼 | Phỏng vấn xin việc | 면접
+자기소개를 해 주세요. = Mời bạn giới thiệu bản thân.
+저는 책임감이 강한 사람입니다. = Tôi là người có tinh thần trách nhiệm cao.
+왜 우리 회사에 지원했어요? = Vì sao bạn ứng tuyển vào công ty chúng tôi?
+이 일에 관심이 많습니다. = Tôi rất quan tâm đến công việc này.
+비슷한 일을 이 년 동안 했습니다. = Tôi đã làm việc tương tự trong hai năm.
+장점이 뭐라고 생각해요? = Bạn nghĩ điểm mạnh của mình là gì?
+빨리 배우는 편입니다. = Tôi thuộc kiểu học nhanh.
+언제부터 일할 수 있어요? = Bạn có thể đi làm từ khi nào?
+다음 주부터 가능합니다. = Từ tuần sau tôi làm được ạ.
+월급은 얼마입니까? = Lương tháng bao nhiêu ạ?
+궁금한 점이 있으세요? = Bạn có gì muốn hỏi không?
+좋은 소식 기다리겠습니다. = Tôi mong nhận được tin tốt.
+## 22 | 🏢 | Ở công ty | 회사에서
+! 수고하세요 không nên nói với cấp trên; khi về trước hãy nói 먼저 들어가겠습니다.
+좋은 아침입니다. = Chào buổi sáng.
+오늘 회의가 몇 시예요? = Hôm nay họp lúc mấy giờ?
+이 서류를 검토해 주세요. = Xem lại giấy tờ này giúp tôi.
+내일까지 끝내겠습니다. = Tôi sẽ làm xong trước ngày mai.
+이메일로 보내 드리겠습니다. = Tôi sẽ gửi qua email ạ.
+지금 통화 괜찮으세요? = Giờ anh/chị nói chuyện điện thoại được không?
+담당자가 누구세요? = Ai là người phụ trách ạ?
+잠깐 자리를 비웠습니다. = Người đó vừa ra ngoài một lát ạ.
+휴가를 쓰고 싶습니다. = Tôi muốn xin nghỉ phép.
+오늘 몸이 안 좋아서 못 갑니다. = Hôm nay tôi không khỏe nên không đi làm được.
+먼저 들어가겠습니다. = Tôi xin phép về trước ạ.
+수고하셨습니다. = Mọi người vất vả rồi.
+## 23 | 🏭 | Ở nhà máy | 공장에서
+안전모를 쓰세요. = Hãy đội mũ bảo hộ.
+장갑을 끼고 일하세요. = Hãy đeo găng tay khi làm việc.
+이 기계는 어떻게 써요? = Máy này dùng thế nào ạ?
+여기를 누르면 멈춰요. = Bấm vào đây thì máy dừng.
+기계가 고장 났어요. = Máy bị hỏng rồi.
+위험하니까 만지지 마세요. = Nguy hiểm, đừng chạm vào.
+이거 어디에 놓을까요? = Cái này để ở đâu ạ?
+저쪽으로 옮겨 주세요. = Chuyển sang đằng kia giúp tôi.
+오늘 야근해요? = Hôm nay có làm thêm giờ không?
+쉬는 시간이 언제예요? = Giờ nghỉ là khi nào?
+손을 다쳤어요. = Tôi bị thương ở tay.
+월급날이 언제예요? = Ngày trả lương là hôm nào?
+## 24 | 🏫 | Trong lớp học | 교실에서
+질문이 있어요. = Em có câu hỏi ạ.
+이 문법을 잘 모르겠어요. = Em không hiểu rõ ngữ pháp này.
+예를 들어 주세요. = Cho em ví dụ với ạ.
+칠십 쪽을 펴세요. = Mở trang bảy mươi.
+따라 읽으세요. = Hãy đọc theo.
+숙제가 뭐예요? = Bài tập là gì ạ?
+언제까지 내야 해요? = Hạn nộp là khi nào ạ?
+발음을 고쳐 주세요. = Sửa phát âm giúp em ạ.
+화장실에 가도 돼요? = Em đi vệ sinh được không ạ?
+볼펜 좀 빌려주세요. = Cho tôi mượn bút bi.
+시험을 잘 봤어요? = Bạn thi tốt không?
+같이 공부할까요? = Mình học cùng nhé?
+## 25 | 📱 | Điện thoại và tin nhắn | 전화와 문자
+여보세요? = Alo?
+김민수 씨 계세요? = Có anh Kim Minsu ở đó không ạ?
+실례지만 누구세요? = Xin lỗi, ai đấy ạ?
+잠시만 기다려 주세요. = Xin chờ một lát.
+지금 전화를 받을 수 없어요. = Giờ tôi không nghe máy được.
+나중에 다시 전화할게요. = Lát nữa tôi gọi lại.
+잘못 거셨어요. = Anh/chị gọi nhầm số rồi.
+소리가 잘 안 들려요. = Tôi nghe không rõ.
+문자로 보내 주세요. = Nhắn tin cho tôi nhé.
+전화번호 좀 알려 주세요. = Cho tôi xin số điện thoại.
+배터리가 없어요. = Tôi hết pin rồi.
+사진 보내 줄게요. = Tôi sẽ gửi ảnh cho.
+# ---- Bạn bè và cảm xúc
+## 26 | 😊 | Nói về cảm xúc | 감정 표현
+기분이 정말 좋아요. = Tôi vui lắm.
+너무 행복해요. = Tôi hạnh phúc quá.
+좀 우울해요. = Tôi hơi buồn.
+걱정이 많아요. = Tôi có nhiều điều lo lắng.
+스트레스를 많이 받았어요. = Tôi bị căng thẳng nhiều.
+화가 났어요. = Tôi đang giận.
+깜짝 놀랐어요. = Tôi giật cả mình.
+정말 부러워요. = Tôi ghen tị với bạn thật đấy.
+떨려요. = Tôi hồi hộp quá.
+고향이 그리워요. = Tôi nhớ quê.
+심심해요. = Tôi chán quá.
+마음이 편해졌어요. = Lòng tôi nhẹ hẳn.
+## 27 | 💪 | Động viên và chúc mừng | 격려와 축하
+화이팅! = Cố lên!
+축하해요! = Chúc mừng nhé!
+생일 축하합니다. = Chúc mừng sinh nhật.
+결혼 축하드려요. = Chúc mừng đám cưới.
+새해 복 많이 받으세요. = Chúc mừng năm mới.
+잘할 수 있을 거예요. = Bạn sẽ làm được thôi.
+걱정하지 마세요. 다 잘될 거예요. = Đừng lo. Mọi chuyện sẽ ổn thôi.
+힘내세요. = Cố gắng lên nhé.
+정말 잘했어요. = Bạn làm tốt lắm.
+너무 무리하지 마세요. = Đừng quá sức nhé.
+시험 잘 보세요. = Thi tốt nhé.
+제가 도와줄게요. = Tôi sẽ giúp bạn.
+## 28 | ❤️ | Hẹn hò | 데이트
+남자 친구 있어요? = Bạn có bạn trai chưa?
+첫눈에 반했어요. = Tôi yêu từ cái nhìn đầu tiên.
+우리 사귈래요? = Mình hẹn hò nhé?
+좋아해요. = Anh/em thích em/anh.
+사랑해요. = Anh/em yêu em/anh.
+보고 싶어요. = Anh/em nhớ em/anh.
+오늘 정말 예뻐요. = Hôm nay em đẹp lắm.
+주말에 데이트할까요? = Cuối tuần mình hẹn hò nhé?
+집에 데려다줄게요. = Anh sẽ đưa em về.
+우리 그만 헤어져요. = Mình chia tay thôi.
+좋은 친구로 지내요. = Mình cứ làm bạn tốt nhé.
+부모님께 인사드리고 싶어요. = Em/anh muốn ra mắt bố mẹ.
+## 29 | 🎤 | Rủ đi chơi | 놀러 가기
+같이 노래방에 갈래요? = Đi karaoke cùng không?
+뭐 하고 싶어요? = Bạn muốn làm gì?
+영화 보러 갈까요? = Đi xem phim nhé?
+좋은 생각이에요! = Ý hay đấy!
+저는 아무거나 괜찮아요. = Tôi thì gì cũng được.
+오늘은 좀 피곤해요. = Hôm nay tôi hơi mệt.
+다음에 같이 가요. = Lần sau mình cùng đi nhé.
+어느 팀을 응원해요? = Bạn cổ vũ đội nào?
+사진 좀 찍어 주세요. = Chụp ảnh giúp tôi với.
+한 잔 할까요? = Làm một ly nhé?
+건배! = Cạn ly!
+오늘 정말 재미있었어요. = Hôm nay vui thật đấy.
+## 30 | 🎬 | Câu hay nghe trong phim | 드라마 표현
+! Phần lớn là lối nói thân mật (반말): nghe hiểu là chính, đừng dùng với người lớn tuổi.
+진짜? = Thật á?
+대박! = Đỉnh quá!
+말도 안 돼. = Vô lý.
+어떡해! = Làm sao bây giờ!
+왜 그래? = Sao thế?
+괜찮아? = Có sao không?
+빨리 와! = Đến nhanh lên!
+가지 마. = Đừng đi.
+내가 지켜 줄게. = Anh sẽ bảo vệ em.
+그만해. = Thôi đi.
+잘 자. = Ngủ ngon nhé.
+너 때문에 못 살겠다. = Khổ vì cậu quá đi mất.

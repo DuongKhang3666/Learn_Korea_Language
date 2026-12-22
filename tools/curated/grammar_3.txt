@@ -117,3 +117,53 @@ Khiến người khác làm: 먹다 → 먹**이**다 (cho ăn), 입다 → 입*
 - 아무리 바빠도 아침은 꼭 먹어요. = Dù bận đến mấy tôi cũng ăn sáng.
 - 비가 와도 갈 거예요. = Dù mưa tôi vẫn đi.
 - 약을 먹어도 안 나아요. = Uống thuốc rồi mà không khỏi.
+## 325 | Thuộc loại, khá là: -(으)ㄴ/는 편이다 | A + (으)ㄴ 편이다 · V + 는 편이다
+Đánh giá **tương đối**, không khẳng định tuyệt đối: "thuộc loại…, khá là…".
+- 저는 키가 큰 편이에요. = Tôi thuộc loại cao.
+- 우리 가족은 일찍 자는 편이에요. = Nhà tôi thường ngủ khá sớm.
+- 이 식당은 값이 싼 편이에요. = Quán này giá khá rẻ.
+## 326 | Là vì (giải thích thêm): -거든요 | V/A + 거든요 · N + (이)거든요
+Đặt cuối câu để đưa ra **lý do người nghe chưa biết**. Chỉ dùng trong lời nói.
+- 오늘은 일찍 갈게요. 약속이 있거든요. = Hôm nay tôi về sớm nhé. Tại tôi có hẹn.
+- 저는 커피를 안 마셔요. 잠을 못 자거든요. = Tôi không uống cà phê. Tại uống là không ngủ được.
+- 많이 드세요. 제가 만들었거든요. = Ăn nhiều vào nhé. Tôi tự làm đấy.
+## 327 | Chẳng phải… sao: -잖아요 | V/A + 잖아요 · N + (이)잖아요
+Nhắc lại điều **người nghe cũng đã biết**: "… mà, … còn gì". Không nên dùng với người lớn tuổi khi giải thích điều mới.
+- 오늘 일요일이잖아요. = Hôm nay chủ nhật mà.
+- 제가 어제 말했잖아요. = Hôm qua tôi nói rồi còn gì.
+- 그 가게는 비싸잖아요. = Cửa hàng đó đắt mà.
+## 328 | Đang tính sẽ: -(으)ㄹ까 하다 | V + (으)ㄹ까 해요
+Ý định **chưa chắc chắn**: "đang tính, định bụng".
+- 주말에 등산을 갈까 해요. = Cuối tuần tôi đang tính đi leo núi.
+- 점심에 냉면을 먹을까 해요. = Trưa nay tôi định ăn mì lạnh.
+- 머리를 짧게 자를까 해요. = Tôi đang tính cắt tóc ngắn.
+## 329 | Trông có vẻ: -아/어 보이다 | A + 아/어 보여요
+Nhận xét dựa vào **vẻ ngoài**.
+- 오늘 피곤해 보여요. = Hôm nay trông bạn mệt.
+- 이 케이크가 맛있어 보여요. = Cái bánh này trông ngon quá.
+- 그 옷을 입으니까 젊어 보여요. = Mặc áo đó trông bạn trẻ hơn.
+## 330 | Để nguyên trạng thái: -(으)ㄴ 채(로) | V + (으)ㄴ 채로
+Làm việc sau trong khi **giữ nguyên trạng thái** của việc trước.
+- 안경을 쓴 채로 잤어요. = Tôi ngủ mà vẫn đeo kính.
+- 창문을 연 채로 나갔어요. = Tôi ra ngoài mà để cửa sổ mở.
+- 신발을 신은 채로 들어오지 마세요. = Đừng đi cả giày vào nhà.
+## 331 | Cứ làm rồi sẽ: -다 보면, -다 보니(까) | V + 다 보면 / 다 보니까
+**-다 보면**: cứ làm hoài thì sẽ (kết quả tương lai). **-다 보니까**: làm hoài rồi nhận ra (kết quả đã có).
+- 매일 연습하다 보면 잘하게 될 거예요. = Cứ luyện mỗi ngày rồi sẽ giỏi.
+- 자주 만나다 보니까 친해졌어요. = Gặp nhau thường xuyên nên thân nhau lúc nào không hay.
+- 살다 보면 힘든 일도 있어요. = Sống ở đời cũng có lúc gặp chuyện khó.
+## 332 | Chắc là… (nên, nhưng): -(으)ㄹ 텐데 | V/A + (으)ㄹ 텐데
+Phỏng đoán làm **bối cảnh** cho lời nói sau: lo lắng, đề nghị, tiếc nuối.
+- 배가 고플 텐데 이것 좀 드세요. = Chắc bạn đói rồi, ăn chút này đi.
+- 길이 미끄러울 텐데 조심하세요. = Đường chắc trơn đấy, cẩn thận nhé.
+- 같이 갔으면 좋았을 텐데 아쉬워요. = Giá mà đi cùng thì hay biết mấy, tiếc quá.
+## 333 | Trên đường: -는 길에 | V(가다/오다) + 는 길에
+Đi cùng 가다, 오다 và các từ ghép: **tiện đường** thì làm việc khác.
+- 집에 오는 길에 빵을 샀어요. = Trên đường về nhà tôi mua bánh mì.
+- 출근하는 길에 친구를 만났어요. = Trên đường đi làm tôi gặp bạn.
+- 가는 길에 우체국에 들러 주세요. = Tiện đường ghé bưu điện giúp tôi nhé.
+## 334 | Giống như, bằng: 처럼, 만큼 | N처럼 · N만큼
+**처럼**: giống như (cách thức, vẻ ngoài). **만큼**: ngang bằng (mức độ).
+- 한국 사람처럼 말하고 싶어요. = Tôi muốn nói như người Hàn.
+- 동생이 형만큼 키가 커요. = Em cao bằng anh.
+- 오늘은 어제만큼 춥지 않아요. = Hôm nay không lạnh bằng hôm qua.

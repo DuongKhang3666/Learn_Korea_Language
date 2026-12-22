@@ -10,6 +10,8 @@ import { settings } from './settings'
 
 export type TtsStatus = 'loading' | 'ready' | 'missing' | 'unavailable'
 export const ttsStatus = signal<TtsStatus>('loading')
+/** Máy đọc được tiếng Hàn (đang tìm giọng thì cứ coi là được). */
+export const canSpeak = () => ttsStatus.value === 'ready' || ttsStatus.value === 'loading'
 export const ttsVoiceName = signal('')
 /** Các giọng tiếng Hàn có trên máy (để chọn trong Cài đặt, chỉ bản web). */
 export const voiceList = signal<{ name: string; label: string }[]>([])

@@ -177,7 +177,7 @@ export function TtsWarning() {
   const s = ttsStatus.value
   if (s !== 'missing' && s !== 'unavailable') return null
   return (
-    <details class="card card-tertiary tts-warning">
+    <details class="card card-muted tts-warning">
       <summary class="title-s">Máy chưa có giọng đọc tiếng Hàn · xem cách cài</summary>
       {s === 'unavailable'
         ? <p class="small">Trình duyệt này không hỗ trợ đọc văn bản. Hãy mở bằng Safari (iPhone) hoặc Chrome (Android).</p>

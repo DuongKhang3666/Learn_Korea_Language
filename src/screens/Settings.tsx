@@ -1,6 +1,4 @@
 import { useRef, useState } from 'preact/hooks'
-import { ChartLine, Bookmark, TriangleAlert, FileText, ListChecks, Shuffle, Trophy, PenLine, Languages, Speech, NotebookPen, Settings as SettingsIcon } from 'lucide-preact'
-import type { ComponentChildren } from 'preact'
 import { daysSinceBackup, importJson, saveBackup } from '../data/backup'
 import { settings, updateSettings } from '../data/settings'
 import { isNative } from '../data/platform'
@@ -8,6 +6,8 @@ import { setReminder } from '../data/reminder'
 import { refreshVoice, speak, ttsStatus, ttsVoiceName, voiceList } from '../data/tts'
 import { persistent } from '../data/user'
 import { Card, Chip, Dialog, Page, Segmented, Slider, Switch, toast } from '../ui/components'
+import * as R from '../data/repo'
+import { answerFeedback } from '../data/feedback'
 import { nav } from '../ui/router'
 
 declare const __APP_VERSION__: string
@@ -37,6 +37,13 @@ export function Settings() {
         <Switch label="Hiện âm Hán Việt" checked={s.showHanViet} onChange={(v) => updateSettings({ showHanViet: v })} />
         <Switch label="Hiện phiên âm La-tinh" checked={s.showRom} onChange={(v) => updateSettings({ showRom: v })} />
         <p class="small muted">Khi đã đọc quen Hangul, nên tắt phiên âm để nhớ mặt chữ nhanh hơn.</p>
+        <div>Cấp bắt đầu</div>
+        <div class="chips">
+          <Chip selected={s.startLevel === 0} onClick={() => updateSettings({ startLevel: 0 })}>Tự động</Chip>
+          {R.LEVELS.map((l) => <Chip key={l} selected={s.startLevel === l} onClick={() => updateSettings({ startLevel: l })}>{R.levelName(l)}</Chip>)}
+        </div>
+        <p class="small muted">Bài tiếp theo lấy từ cấp này trở lên. "Tự động": học tiếp sau bài xa nhất đã xong.</p>
+        <button type="button" class="btn outlined" onClick={() => nav.go('/placement')}>Kiểm tra trình độ</button>
         <Switch label="Gõ từ khi ôn tập" checked={s.typeAnswer} onChange={(v) => updateSettings({ typeAnswer: v })} />
       </Card>
 
@@ -67,6 +74,7 @@ export function Settings() {
           {status === 'unavailable' && '⚠️ Trình duyệt không hỗ trợ đọc văn bản'}
         </div>
         <Switch label="Tự động phát âm" checked={s.autoPlayAudio} onChange={(v) => updateSettings({ autoPlayAudio: v })} />
+        <Switch label="Âm báo và rung khi trả lời" checked={s.soundFx} onChange={(v) => { updateSettings({ soundFx: v }); answerFeedback(true) }} />
         <div>Tốc độ đọc: <b>{s.ttsRate.toFixed(1).replace('.', ',')}×</b></div>
         <Slider label="Tốc độ đọc" value={s.ttsRate} min={0.5} max={1.3} step={0.1} onInput={(v) => updateSettings({ ttsRate: Math.round(v * 10) / 10 })} />
         {voiceList.value.length > 1 && (
@@ -142,39 +150,5 @@ export function Settings() {
         />
       )}
     </Page>
-  )
-}
-
-function Entry({ icon, title, subtitle, to }: { icon: ComponentChildren; title: string; subtitle: string; to: string }) {
-  return (
-    <Card onClick={() => nav.go(to)}>
-      <div class="row gap">
-        <span class="accent-primary">{icon}</span>
-        <div class="grow">
-          <div class="title-m">{title}</div>
-          <div class="small muted">{subtitle}</div>
-        </div>
-      </div>
-    </Card>
-  )
-}
-
-export function More() {
-  return (
-    <main class="page-body tab-page">
-      <h1 class="headline">Thêm</h1>
-      <Entry icon={<ChartLine />} title="Thống kê" subtitle="Chuỗi ngày học, số từ đã thuộc, dự báo ôn tập" to="/stats" />
-      <Entry icon={<TriangleAlert />} title="Từ hay quên" subtitle="Từ đã quên nhiều lần: ôn riêng hoặc tạm ẩn" to="/leeches" />
-      <Entry icon={<Bookmark />} title="Từ của tôi" subtitle="Những từ bạn tự thêm khi gặp ngoài đời" to="/mywords" />
-      <Entry icon={<FileText />} title="Bài đọc" subtitle="Đoạn văn, hội thoại ngắn theo cấp TOPIK, có câu hỏi đọc hiểu" to="/readings" />
-      <Entry icon={<Shuffle />} title="Luyện câu" subtitle="Sắp xếp câu, điền từ, nghe hiểu, đọc hiểu" to="/sentences" />
-      <Entry icon={<Trophy />} title="Thi thử TOPIK" subtitle="Đề Nghe – Đọc – Viết có tính giờ, chấm điểm ngay" to="/exam" />
-      <Entry icon={<Speech />} title="Luyện nói" subtitle="Đọc to câu mẫu, máy nhận giọng và chấm từng âm tiết" to="/speaking" />
-      <Entry icon={<NotebookPen />} title="Viết câu" subtitle="Dịch Việt → Hàn và đặt câu với từ, có chấm điểm" to="/sentencewriting" />
-      <Entry icon={<ListChecks />} title="Trắc nghiệm" subtitle="Ôn nhanh bằng câu hỏi nhiều lựa chọn" to="/quiz" />
-      <Entry icon={<PenLine />} title="Luyện viết chữ" subtitle="Xem thứ tự nét và tự viết theo" to="/writing/" />
-      <Entry icon={<Languages />} title="Bảng chữ Hangul" subtitle="Nguyên âm, phụ âm, ghép chữ, patchim, biến âm, luyện nghe" to="/hangul" />
-      <Entry icon={<SettingsIcon />} title="Cài đặt" subtitle="Giọng đọc, sao lưu, giao diện" to="/settings" />
-    </main>
   )
 }

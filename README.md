@@ -14,25 +14,25 @@ App học tiếng Hàn cho người Việt, chạy trên Android và iPhone. L�
 Hướng dẫn chi tiết ở mục [Cài đặt](#cài-đặt).
 
 <p align="center">
-  <img src="docs/screenshots/lo-trinh.png" width="200" alt="Lộ trình học theo cấp TOPIK">
-  <img src="docs/screenshots/tu-vung.png" width="200" alt="Thẻ từ có cách đọc thật, âm Hán Việt và câu ví dụ">
-  <img src="docs/screenshots/bai-doc.png" width="200" alt="Bài đọc có câu hỏi, nghe từng đoạn">
-  <img src="docs/screenshots/luyen-viet.png" width="200" alt="Luyện viết theo thứ tự nét">
+  <img src="docs/screenshots/trang-chu.png" width="200" alt="Trang chủ với việc cần làm hôm nay">
+  <img src="docs/screenshots/lo-trinh.png" width="200" alt="Lộ trình chia thành từng chặng">
+  <img src="docs/screenshots/bai-hoc.png" width="200" alt="Bài học: ghép âm tiết thành từ">
+  <img src="docs/screenshots/giao-tiep.png" width="200" alt="Mẫu câu giao tiếp theo tình huống">
 </p>
 
 ## Nội dung theo cấp
 
-| Cấp | Từ vựng | Ngữ pháp | Bài đọc |
-|---|---:|---:|---:|
-| TOPIK 1 | 600 | 36 | 8 |
-| TOPIK 2 | 1.000 | 36 | 7 |
-| TOPIK 3 | 1.400 | 24 | 4 |
-| TOPIK 4 | 1.600 | 20 | 3 |
-| TOPIK 5 | 1.900 | 14 | 2 |
-| TOPIK 6 | 2.100 | 12 | 2 |
-| **Tổng** | **8.600** | **142** | **26** |
+| Cấp | Từ vựng | Bài từ vựng | Ngữ pháp | Bài đọc |
+|---|---:|---:|---:|---:|
+| TOPIK 1 | 600 | 60 | 36 | 16 |
+| TOPIK 2 | 1.000 | 100 | 36 | 15 |
+| TOPIK 3 | 1.400 | 140 | 34 | 12 |
+| TOPIK 4 | 1.600 | 160 | 30 | 11 |
+| TOPIK 5 | 1.900 | 190 | 24 | 8 |
+| TOPIK 6 | 2.100 | 210 | 22 | 8 |
+| **Tổng** | **8.600** | **860** | **182** | **70** |
 
-Ngoài ra có hơn 21.000 câu ví dụ, khoảng 1.800 chữ Hán gốc có âm Hán Việt và từ điển Hàn – Việt gần 55.000 mục.
+Ngoài ra có **30 tình huống giao tiếp** (360 mẫu câu), khoảng 23.000 câu ví dụ, hơn 4.000 câu có bản dịch, khoảng 1.800 chữ Hán gốc có âm Hán Việt và từ điển Hàn – Việt gần 55.000 mục.
 
 TOPIK không công bố danh sách từ chính thức. Cấp của từ trong app được xếp theo ba bậc sơ – trung – cao cấp của từ điển 한국어기초사전 kết hợp tần suất sử dụng, nên chỉ mang tính tham khảo.
 
@@ -40,10 +40,14 @@ TOPIK không công bố danh sách từ chính thức. Cấp của từ trong ap
 
 ### Học
 - **Bảng chữ Hangul**: nguyên âm, phụ âm, âm căng và nguyên âm ghép, ghép chữ, patchim, 8 quy tắc biến âm và bài luyện nghe âm dễ nhầm.
-- **Lộ trình TOPIK 1 → 6**: 860 bài từ vựng, bài ngữ pháp và bài đọc xen giữa. Nút **Học tiếp** đưa thẳng đến mục tiếp theo.
+- **Lộ trình TOPIK 1 → 6**: 860 bài từ vựng chia thành chặng 5 bài, ngữ pháp và bài đọc xen giữa.
+- **Chọn điểm bắt đầu**: học từ đầu, vào thẳng TOPIK 1, hoặc làm bài kiểm tra ngắn để app gợi ý cấp.
+- **Hôm nay**: trang chủ xếp sẵn việc cần làm (ôn tập → bài mới → giao tiếp) với một nút đi thẳng tới việc tiếp theo.
+- **Mỗi bài** học từng nhóm 5 từ rồi luyện ngay: chọn nghĩa, nghe, nối cặp, ghép âm tiết, điền từ vào câu. Câu sai được hỏi lại ngay trong bài.
 - Mỗi từ có nghĩa tiếng Việt, **cách đọc thật** (학교 đọc là [학꾜]), phiên âm La-tinh (tắt được), **âm Hán Việt** và nghĩa từng chữ Hán gốc (學 HỌC + 校 HIỆU), câu ví dụ, phát âm.
 - **Từ cùng gốc Hán**: chạm vào một chữ Hán để xem mọi từ trong giáo trình có chung chữ đó.
-- **Bài đọc**: hội thoại và đoạn văn, có bản dịch, nghe cả bài, chạm vào từ để tra nghĩa và câu hỏi đọc hiểu.
+- **Giao tiếp**: mẫu câu theo tình huống (quán ăn, tàu điện, bệnh viện, phỏng vấn…), nghe nhanh / chậm và bài luyện.
+- **Bài đọc**: hội thoại và đoạn văn, có bản dịch, nghe cả bài, ẩn chữ để luyện nghe, chạm vào từ để tra nghĩa và câu hỏi đọc hiểu.
 
 ### Luyện tập
 - **Ôn tập ngắt quãng** theo thuật toán **FSRS-5**, ba chiều hỏi (Hàn → Nghĩa, Nghĩa → Hàn, Nghe) hoặc trộn cả ba. Có tuỳ chọn gõ từ tiếng Hàn trước khi lật thẻ, gợi ý và nút Hoàn tác.
@@ -73,7 +77,7 @@ TOPIK không công bố danh sách từ chính thức. Cấp của từ trong ap
 
 1. Mở **https://duongkhang3666.github.io/Learn_Korea_Language/** bằng **Safari**.
 2. Bấm nút **Chia sẻ** → **Thêm vào MH chính**.
-3. Mở app từ màn hình chính. Lần đầu app tải khoảng 7 MB dữ liệu, sau đó dùng được khi không có mạng.
+3. Mở app từ màn hình chính. Lần đầu app tải khoảng 8 MB dữ liệu, sau đó dùng được khi không có mạng.
 
 Lưu ý:
 - Nên tải giọng **Yuna** (Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Hàn).
@@ -92,7 +96,7 @@ Cần Node.js 24.
 ```sh
 npm install
 npm run dev        # chạy thử
-npm test           # quy tắc đọc, chia từ, chấm nói, nét viết
+npm test           # quy tắc đọc, chia từ, chấm nói, nét viết, trình tự bài học
 npm run build      # bản build ở dist/
 ```
 
@@ -124,12 +128,12 @@ node tools/parse-krdict.mjs <thư mục chứa các file XML>
 npm run data
 ```
 
-Nội dung soạn tay nằm trong `tools/curated/`: từ TOPIK 1 theo chủ đề, ngữ pháp, bài đọc, câu có bản dịch, nghĩa chữ Hán.
+Nội dung soạn tay nằm trong `tools/curated/`: từ TOPIK 1 theo chủ đề, ngữ pháp, bài đọc, tình huống giao tiếp, câu có bản dịch, bản dịch câu ví dụ của từ điển (`dict_vi.txt`), nghĩa chữ Hán.
 
 ## Giới hạn
 
-- Câu ví dụ kèm bản dịch tập trung ở TOPIK 1–2. Từ TOPIK 3 trở lên phần lớn dùng câu ví dụ gốc của từ điển, chưa có bản dịch tiếng Việt; khoảng 230 từ chưa có câu ví dụ.
-- Bài ngữ pháp, bài đọc và câu có bản dịch được soạn với sự hỗ trợ của AI, chưa qua giáo viên hiệu đính. Nếu thấy chỗ sai, hãy mở [Issue](https://github.com/DuongKhang3666/Learn_Korea_Language/issues).
+- Ở TOPIK 1–4, hơn 85% số từ có ít nhất một câu ví dụ kèm bản dịch. Ở TOPIK 5–6 tỉ lệ này khoảng một nửa, các từ còn lại chỉ có câu gốc của từ điển; khoảng 190 từ chưa có câu ví dụ.
+- Bài ngữ pháp, bài đọc, mẫu câu giao tiếp và câu có bản dịch được soạn với sự hỗ trợ của AI, chưa qua giáo viên hiệu đính. Nếu thấy chỗ sai, hãy mở [Issue](https://github.com/DuongKhang3666/Learn_Korea_Language/issues).
 - Âm Hán Việt được ghép tự động từ chữ Hán gốc nên có thể còn sót lỗi.
 
 ## Nguồn dữ liệu và giấy phép

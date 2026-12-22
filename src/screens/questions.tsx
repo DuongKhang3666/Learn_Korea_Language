@@ -1,5 +1,6 @@
 import { useEffect } from 'preact/hooks'
 import { Volume2 } from 'lucide-preact'
+import { answerFeedback } from '../data/feedback'
 import { confusables, pronounce } from '../data/hangul'
 import { shuffle, type StudyItem } from '../data/repo'
 import { speak } from '../data/tts'
@@ -70,7 +71,13 @@ export function QuestionView({ q, chosen, onChoose }: { q: Question; chosen: num
         {q.options.map((opt, i) => {
           const state = chosen < 0 ? '' : i === q.answerIndex ? 'correct' : i === chosen ? 'wrong' : ''
           return (
-            <button type="button" key={opt.key} class={`option ${state}`} disabled={chosen >= 0 && !state} onClick={() => chosen < 0 && onChoose(i)}>
+            <button type="button" key={opt.key} class={`option ${state}`} disabled={chosen >= 0 && !state} onClick={() => {
+              if (chosen >= 0) return
+              answerFeedback(i === q.answerIndex)
+              // Đọc từ sau khi trả lời để nhớ âm (câu nghe đã đọc rồi).
+              if (!listen) speak(q.item.word)
+              onChoose(i)
+            }}>
               {q.type === 'WORD_TO_MEANING' ? <span class="clamp2">{shortMeaning(opt.meaning)}</span> : (
                 <span class="opt-word">
                   <span class="title-l" lang="ko">{opt.word}</span>

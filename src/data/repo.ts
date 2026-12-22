@@ -1,4 +1,4 @@
-import { content, type BlankRow, type CharInfo, type DictEntry, type SentenceRow, type Word } from './content'
+import { content, type BlankRow, type CharInfo, type DictEntry, type SentenceRow, type Situation, type Word } from './content'
 import { DAY_MS, Fsrs, MIN_MS, newCard, STATE_LEARNING, STATE_NEW, STATE_RELEARNING, STATE_REVIEW, type Card } from './fsrs'
 import { hasHangul, isSyllable, romanize } from './hangul'
 import { lemmaCandidates } from './lemma'
@@ -26,7 +26,7 @@ export interface StudyItem {
 export interface SearchHit { word: string; pron: string; hanja: string; meaning: string; level: number | null; dictId: number | null }
 
 export type PathItem =
-  | { kind: 'vocab'; level: number; lesson: number; title: string; wordCount: number }
+  | { kind: 'vocab'; level: number; lesson: number; title: string; preview: string; wordCount: number }
   | { kind: 'grammar'; level: number; id: number; afterLesson: number; title: string }
   | { kind: 'reading'; level: number; id: number; afterLesson: number; title: string; titleKo: string }
 
@@ -34,6 +34,7 @@ export const LEVELS = [1, 2, 3, 4, 5, 6]
 export const levelName = (level: number) => `TOPIK ${level}`
 export const grammarFlag = (id: number) => `g:${id}`
 export const readingFlag = (id: number) => `r:${id}`
+export const phraseFlag = (id: number) => `p:${id}`
 export const examFlag = (level: number) => `exam:${level}`
 export const wordKey = (s: string) => `w:${s}`
 export const customKey = (id: number) => `c:${id}`
@@ -109,7 +110,7 @@ export function path(): PathItem[] {
   content.readingsAll().forEach((r) => add({ kind: 'reading', level: r.level, id: r.id, afterLesson: r.afterLesson, title: r.title, titleKo: r.titleKo }))
   const out: PathItem[] = []
   content.lessons().forEach((l) => {
-    out.push({ kind: 'vocab', level: l.level, lesson: l.lesson, title: l.title, wordCount: l.wordCount })
+    out.push({ kind: 'vocab', level: l.level, lesson: l.lesson, title: l.title, preview: l.preview, wordCount: l.wordCount })
     out.push(...(extra.get(`${l.level}:${l.lesson}`) ?? []))
   })
   return (pathCache = out)
@@ -125,11 +126,45 @@ export function isDone(p: PathItem) {
  * (khi cập nhật nội dung) không kéo người học quay lại; chúng vẫn hiện chưa học trên lộ trình.
  */
 export function nextItem(): PathItem | null {
-  const p = path()
-  let last = -1
-  p.forEach((x, i) => { if (isDone(x)) last = i })
-  return p.slice(last + 1).find((x) => !isDone(x)) ?? p.find((x) => !isDone(x)) ?? null
+  return pickNext(path(), isDone, settings.value.startLevel)
 }
+
+/** startLevel > 0: người học tự chọn cấp bắt đầu, tìm bài chưa học lần lượt từ cấp đó trở lên. */
+export function pickNext(p: PathItem[], done: (x: PathItem) => boolean, startLevel: number): PathItem | null {
+  const after = (list: PathItem[]) => {
+    let last = -1
+    list.forEach((x, i) => { if (done(x)) last = i })
+    return list.slice(last + 1).find((x) => !done(x))
+  }
+  if (startLevel > 0) {
+    for (const level of LEVELS) {
+      const hit = level >= startLevel && after(p.filter((x) => x.level === level))
+      if (hit) return hit
+    }
+  }
+  return after(p) ?? p.find((x) => !done(x)) ?? null
+}
+
+/** Số bài từ vựng trong một chặng của lộ trình. */
+export const UNIT_SIZE = 5
+export interface Unit { level: number; index: number; from: number; to: number; items: PathItem[] }
+
+/** Chia một cấp thành các chặng 5 bài từ vựng, kèm ngữ pháp và bài đọc nằm giữa. */
+export function units(level: number): Unit[] {
+  const out: Unit[] = []
+  for (const x of path()) {
+    if (x.level !== level) continue
+    const lesson = x.kind === 'vocab' ? x.lesson : x.afterLesson
+    const index = Math.floor((lesson - 1) / UNIT_SIZE)
+    const u = (out[index] ??= { level, index, from: index * UNIT_SIZE + 1, to: 0, items: [] })
+    u.items.push(x)
+    if (x.kind === 'vocab') u.to = x.lesson
+  }
+  return out
+}
+
+/** Tên hiển thị của bài từ vựng: chủ đề, hoặc vài từ đầu bài. */
+export const lessonTitle = (p: { title: string; preview: string }) => p.title || p.preview
 export const nextLesson = () =>
   (path().find((p) => p.kind === 'vocab' && !isDone(p)) as Extract<PathItem, { kind: 'vocab' }> | undefined) ?? null
 
@@ -137,6 +172,18 @@ export const lessonWords = (level: number, lesson: number) => content.lessonWord
 
 export const completeGrammar = (id: number) => U.setFlag(grammarFlag(id))
 export const completeReading = (id: number) => U.setFlag(readingFlag(id))
+export const completePhrases = (id: number) => U.setFlag(phraseFlag(id))
+
+let situationCache: Situation[] | null = null
+export const situations = () => (situationCache ??= content.situations())
+export const phrasesDone = (id: number) => U.flags.has(phraseFlag(id))
+export const phrasesOf = (s: Situation) => JSON.parse(s.body) as { ko: string; vi: string }[]
+
+/** Có tình huống giao tiếp nào học trong hôm nay chưa. */
+export function phrasesToday() {
+  const start = new Date().setHours(0, 0, 0, 0)
+  return [...U.flags].some(([k, v]) => k.startsWith('p:') && v >= start)
+}
 
 /**
  * Hoàn thành bài học. Kết quả kiểm tra cuối bài là lần ôn đầu tiên:

@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact'
-import { Ellipsis, House, Layers, Map as MapIcon, Search } from 'lucide-preact'
+import { Dumbbell, House, Layers, Map as MapIcon, Search } from 'lucide-preact'
 import * as R from './data/repo'
 import { settings } from './data/settings'
 import { userVersion } from './data/user'
@@ -17,7 +17,10 @@ import { Exam, SentencePractice } from './screens/Practice'
 import { Reading, ReadingList } from './screens/Reading'
 import { SentenceWriting, Speaking } from './screens/Skills'
 import { Review } from './screens/Review'
-import { More, Settings } from './screens/Settings'
+import { Hub } from './screens/Hub'
+import { PhraseList, PhrasePage } from './screens/Phrases'
+import { applyStartLevel, Placement } from './screens/Placement'
+import { Settings } from './screens/Settings'
 import { Stats } from './screens/Stats'
 import { Leeches } from './screens/Leeches'
 import { Writing } from './screens/Writing'
@@ -29,7 +32,10 @@ const SCREENS: Screen[] = [
   ['/course', () => <Course />],
   ['/review', () => <Review />],
   ['/dict', () => <Dict />],
-  ['/more', () => <More />],
+  ['/practice', () => <Hub />],
+  ['/phrases', () => <PhraseList />],
+  ['/phrases/:id', (p) => <PhrasePage key={p.id} id={Number(p.id)} />],
+  ['/placement', () => <Placement onBack={() => nav.back()} onDone={(level) => { applyStartLevel(level, true); nav.tab('/course') }} />],
   ['/lesson/:level/:lesson', (p) => <Lesson key={`${p.level}/${p.lesson}`} level={Number(p.level)} lesson={Number(p.lesson)} />],
   ['/grammar/:id', (p) => <Grammar key={p.id} id={Number(p.id)} />],
   ['/reading/:id', (p) => <Reading key={p.id} id={Number(p.id)} />],
@@ -62,8 +68,8 @@ const NAV_ITEMS = [
   { path: '/', label: 'Trang chủ', icon: House },
   { path: '/course', label: 'Lộ trình', icon: MapIcon },
   { path: '/review', label: 'Ôn tập', icon: Layers },
+  { path: '/practice', label: 'Luyện tập', icon: Dumbbell },
   { path: '/dict', label: 'Tra từ', icon: Search },
-  { path: '/more', label: 'Thêm', icon: Ellipsis },
 ]
 
 function BottomNav({ active }: { active: string }) {
