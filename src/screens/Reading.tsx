@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import { Check, CircleCheck, Volume2, X } from 'lucide-preact'
 import { content, type Reading as ReadingRow } from '../data/content'
+import { answerFeedback, finishFeedback } from '../data/feedback'
 import * as R from '../data/repo'
 import { hasHangul, romanize, syllables } from '../data/hangul'
-import { speak, speakDialogue, stopSpeaking } from '../data/tts'
+import { canSpeak, speak, speakDialogue, stopSpeaking } from '../data/tts'
 import { userVersion } from '../data/user'
-import { Card, Chip, HanViet, LevelBadge, Page, Pron, TtsWarning } from '../ui/components'
+import { Card, Chip, HanViet, LevelBadge, Page, Pron, TtsWarning, Modal, ResultHero } from '../ui/components'
 import { nav } from '../ui/router'
 
 type Tok = [string, string]
@@ -39,9 +40,7 @@ export function Reading({ id }: { id: number }) {
     return (
       <Page title={title}>
         <div class="result">
-          <div class="emoji">🎉</div>
-          <div class="title-l center">Hoàn thành: {r.title}</div>
-          {questions.length > 0 && <div class="title-m">Trả lời đúng {correct}/{questions.length} câu</div>}
+          <ResultHero right={questions.length ? correct : undefined} total={questions.length} title={`Hoàn thành: ${r.title}`} />
           {next && <button type="button" class="btn filled block" onClick={() => nav.replace(R.itemRoute(next))}>Tiếp theo: {R.itemLabel(next)}</button>}
           <button type="button" class="btn outlined block" onClick={() => { setAnswers({}); setDone(false) }}>Đọc lại bài</button>
           <button type="button" class="btn outlined block" onClick={() => nav.back()}>Xong</button>
@@ -57,7 +56,7 @@ export function Reading({ id }: { id: number }) {
     <Page title={title} footer={
       <button
         type="button" class="btn filled block lg" disabled={!allAnswered}
-        onClick={() => { R.completeReading(r.id); setNext(R.nextItem()); setDone(true); window.scrollTo(0, 0) }}
+        onClick={() => { R.completeReading(r.id); finishFeedback(); setNext(R.nextItem()); setDone(true); window.scrollTo(0, 0) }}
       >
         {allAnswered ? 'Hoàn thành bài đọc' : 'Trả lời hết câu hỏi để hoàn thành'}
       </button>
@@ -87,7 +86,7 @@ export function Reading({ id }: { id: number }) {
                 <div class={`reading-text ${showRom ? 'ruby' : ''}`} lang="ko">
                   {p.sp && <TokenView tok={[`${p.sp}:`, '']} showRom={showRom} bold />}
                   {p.t.map((t, j) => (
-                    <TokenView key={j} tok={t} showRom={showRom} onClick={t[1] ? () => { setLookup(t); speak(t[0]) } : undefined} />
+                    <TokenView key={j} tok={t} showRom={showRom} onClick={t[1] ? () => { setLookup(t); if (canSpeak(t[0])) speak(t[0]) } : undefined} />
                   ))}
                 </div>
                 <button type="button" class="icon-btn" aria-label="Nghe đoạn này" onClick={() => speak(paraText(p))}><Volume2 size={20} /></button>
@@ -110,7 +109,7 @@ export function Reading({ id }: { id: number }) {
                 return (
                   <button
                     type="button" key={oi} class={`option left ${state}`} disabled={chosen !== undefined && !state}
-                    onClick={() => chosen === undefined && setAnswers({ ...answers, [qi]: oi })}
+                    onClick={() => { if (chosen === undefined) { answerFeedback(oi === q.a); setAnswers({ ...answers, [qi]: oi }) } }}
                   >
                     <span class="grow">{String.fromCharCode(65 + oi)}. {opt}</span>
                     {state === 'correct' && <Check size={20} aria-label="Đáp án đúng" />}
@@ -149,8 +148,8 @@ function WordLookup({ tok, onClose }: { tok: Tok; onClose: () => void }) {
   const item = useMemo(() => content.word(word), [word])
   const surface = tok[0].replace(/[.,!?~"“”‘’…]/g, '')
   return (
-    <div class="scrim" onClick={onClose}>
-      <div class="dialog" role="dialog" aria-modal="true" aria-label={word} onClick={(e) => e.stopPropagation()}>
+    <Modal label={word} onClose={onClose}>
+      {(close) => <>
         {surface !== word && <div class="small muted" lang="ko">{surface} →</div>}
         <div class="row gap">
           <span class="word-face lg" lang="ko">{word}</span>
@@ -160,11 +159,11 @@ function WordLookup({ tok, onClose }: { tok: Tok; onClose: () => void }) {
         {item && <HanViet hanja={item.hanja} hanViet={item.hanViet} left />}
         <p>{hit ? hit.meaning : 'Không tìm thấy trong từ điển (có thể là tên riêng).'}</p>
         <div class="row end gap">
-          {hit && <button type="button" class="btn text" onClick={() => { onClose(); nav.go(`/word/${word}`) }}>Chi tiết</button>}
-          <button type="button" class="btn text" onClick={onClose}>Đóng</button>
+          {hit && <button type="button" class="btn text" onClick={() => close(() => { onClose(); nav.go(`/word/${word}`) })}>Chi tiết</button>}
+          <button type="button" class="btn text" onClick={() => close()}>Đóng</button>
         </div>
-      </div>
-    </div>
+      </>}
+    </Modal>
   )
 }
 

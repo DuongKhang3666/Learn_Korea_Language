@@ -1,5 +1,8 @@
-import { content, type BlankRow, type CharInfo, type DictEntry, type SentenceRow, type Situation, type Word } from './content'
+import { GAP_FLAG } from './migrate'
+import { content, type BlankRow, type CharInfo, type DictEntry, type Grammar, type SentenceRow, type Situation, type Word, type WordBrief } from './content'
 import { DAY_MS, Fsrs, MIN_MS, newCard, STATE_LEARNING, STATE_NEW, STATE_RELEARNING, STATE_REVIEW, type Card } from './fsrs'
+import { canConjugate } from './conjugate'
+import { boxFlag, dueAt, dueFlag, grade } from './grammarReview'
 import { hasHangul, isSyllable, romanize } from './hangul'
 import { lemmaCandidates } from './lemma'
 import { settings } from './settings'
@@ -23,7 +26,7 @@ export interface StudyItem {
   customId?: number
 }
 
-export interface SearchHit { word: string; pron: string; hanja: string; meaning: string; level: number | null; dictId: number | null }
+export interface SearchHit { word: string; pron: string; hanja: string; meaning: string; pos: string; level: number | null; topic: string; dictId: number | null }
 
 export type PathItem =
   | { kind: 'vocab'; level: number; lesson: number; title: string; preview: string; wordCount: number }
@@ -35,6 +38,7 @@ export const levelName = (level: number) => `TOPIK ${level}`
 export const grammarFlag = (id: number) => `g:${id}`
 export const readingFlag = (id: number) => `r:${id}`
 export const phraseFlag = (id: number) => `p:${id}`
+export const dialogueFlag = (id: number) => `dl:${id}`
 export const examFlag = (level: number) => `exam:${level}`
 export const wordKey = (s: string) => `w:${s}`
 export const customKey = (id: number) => `c:${id}`
@@ -80,10 +84,25 @@ function customToItem(c: U.CustomWord): StudyItem {
   }
 }
 
+function dictToItem(word: string, list: DictEntry[]): StudyItem {
+  const uniq = (f: (d: DictEntry) => string) => [...new Set(list.map(f).filter(Boolean))].slice(0, 2)
+  return {
+    key: wordKey(word), word, pron: list[0].pron, hanja: uniq((d) => d.hanja).join(' / '), hanViet: uniq((d) => d.hanViet).join(' / '),
+    meaning: uniq((d) => d.meaningVi).join('; '), pos: uniq((d) => d.pos).join(', '), related: '', defKo: '', defVi: '', level: 0,
+  }
+}
+
 export function itemsFor(keys: string[]): Map<string, StudyItem> {
   const out = new Map<string, StudyItem>()
   const names = keys.filter((k) => k.startsWith('w:')).map((k) => k.slice(2))
   content.words(names).forEach((w) => out.set(wordKey(w.word), wordToItem(w)))
+  // Từ đã học nhưng không còn trong giáo trình: lấy nghĩa từ từ điển để vẫn ôn được.
+  const rest = names.filter((n) => !out.has(wordKey(n)))
+  if (rest.length) {
+    const found = new Map<string, DictEntry[]>()
+    for (const d of content.dictAny(rest)) found.set(d.word, [...(found.get(d.word) ?? []), d])
+    found.forEach((list, word) => out.set(wordKey(word), dictToItem(word, list)))
+  }
   keys.filter((k) => k.startsWith('c:')).forEach((k) => {
     const c = U.customs.get(Number(k.slice(2)))
     if (c) out.set(k, customToItem(c))
@@ -126,12 +145,17 @@ export function isDone(p: PathItem) {
  * (khi cập nhật nội dung) không kéo người học quay lại; chúng vẫn hiện chưa học trên lộ trình.
  */
 export function nextItem(): PathItem | null {
-  return pickNext(path(), isDone, settings.value.startLevel)
+  return pickNext(path(), isDone, settings.value.startLevel, U.flags.has(GAP_FLAG))
 }
 
-/** startLevel > 0: người học tự chọn cấp bắt đầu, tìm bài chưa học lần lượt từ cấp đó trở lên. */
-export function pickNext(p: PathItem[], done: (x: PathItem) => boolean, startLevel: number): PathItem | null {
+
+/**
+ * startLevel > 0: người học tự chọn cấp bắt đầu, tìm bài chưa học lần lượt từ cấp đó trở lên.
+ * gaps: lấy bài chưa học đầu tiên, không nhảy tới sau bài xa nhất.
+ */
+export function pickNext(p: PathItem[], done: (x: PathItem) => boolean, startLevel: number, gaps = false): PathItem | null {
   const after = (list: PathItem[]) => {
+    if (gaps) return list.find((x) => !done(x))
     let last = -1
     list.forEach((x, i) => { if (done(x)) last = i })
     return list.slice(last + 1).find((x) => !done(x))
@@ -170,19 +194,52 @@ export const nextLesson = () =>
 
 export const lessonWords = (level: number, lesson: number) => content.lessonWords(level, lesson).map(wordToItem)
 
-export const completeGrammar = (id: number) => U.setFlag(grammarFlag(id))
-export const completeReading = (id: number) => U.setFlag(readingFlag(id))
-export const completePhrases = (id: number) => U.setFlag(phraseFlag(id))
+/** Ghi nhận có học trong hôm nay (để tính chuỗi ngày) dù không ôn thẻ nào. */
+export function markDay() {
+  const key = `day:${today()}`
+  if (!U.flags.has(key)) U.setFlag(key)
+}
+const complete = (flag: string) => { U.setFlag(flag); markDay() }
+export const completeGrammar = (id: number) => complete(grammarFlag(id))
+export const completeReading = (id: number) => complete(readingFlag(id))
+export const completePhrases = (id: number) => complete(phraseFlag(id))
+export const completeDialogue = (id: number) => complete(dialogueFlag(id))
+export const dialogueDone = (id: number) => U.flags.has(dialogueFlag(id))
+
+// ---------------------------------------------------------------- ôn ngữ pháp
+
+let grammarCache: Grammar[] | null = null
+export const grammarList = () => (grammarCache ??= content.grammarAll())
+
+/** Bài ngữ pháp đã học và đến hạn ôn, quá hạn lâu nhất trước. */
+export function dueGrammar(now = Date.now()) {
+  return grammarList().flatMap((g) => {
+    const learned = U.flags.get(grammarFlag(g.id))
+    if (learned === undefined) return []
+    const due = dueAt(learned, U.flags.get(dueFlag(g.id)))
+    return due <= now ? [{ g, due }] : []
+  }).sort((a, b) => a.due - b.due).map((x) => x.g)
+}
+
+export const grammarReviewedToday = () => (U.flags.get('grammar_reviewed') ?? 0) >= new Date().setHours(0, 0, 0, 0)
+
+export function gradeGrammar(id: number, ok: boolean) {
+  const r = grade(U.flags.get(boxFlag(id)) ?? 0, ok, Date.now())
+  U.setFlag(boxFlag(id), r.box)
+  U.setFlag(dueFlag(id), r.due)
+  U.setFlag('grammar_reviewed')
+}
 
 let situationCache: Situation[] | null = null
 export const situations = () => (situationCache ??= content.situations())
 export const phrasesDone = (id: number) => U.flags.has(phraseFlag(id))
 export const phrasesOf = (s: Situation) => JSON.parse(s.body) as { ko: string; vi: string }[]
+export const dialogueOf = (s: Situation) => JSON.parse(s.dialogue || '[]') as { sp: string; ko: string; vi: string }[]
 
 /** Có tình huống giao tiếp nào học trong hôm nay chưa. */
 export function phrasesToday() {
   const start = new Date().setHours(0, 0, 0, 0)
-  return [...U.flags].some(([k, v]) => k.startsWith('p:') && v >= start)
+  return [...U.flags].some(([k, v]) => (k.startsWith('p:') || k.startsWith('dl:')) && v >= start)
 }
 
 /**
@@ -302,10 +359,20 @@ export const isInReview = (key: string) => U.cards.has(key)
 /** Các từ đã học để làm câu hỏi; nếu chưa đủ thì lấy từ TOPIK 1. */
 export function practicePool(n: number): StudyItem[] {
   const picked = shuffle(activeCards()).slice(0, n)
-  const items = [...itemsFor(picked.map((c) => c.key)).values()]
+  // Câu tự lưu dài quá một cụm từ thì không hợp với câu hỏi mức từ.
+  const items = [...itemsFor(picked.map((c) => c.key)).values()].filter((i) => i.word.split(' ').length <= 2)
   if (items.length < 4) items.push(...content.randomWords(1, n - items.length).map(wordToItem))
   const seen = new Set<string>()
   return items.filter((i) => !seen.has(i.word) && !!seen.add(i.word))
+}
+
+/** Động từ, tính từ để luyện chia. level 0 = từ đã học, thiếu thì bù bằng TOPIK 1. */
+export function verbs(level: number, n: number): StudyItem[] {
+  if (level > 0) return content.randomVerbs(level, n).map(wordToItem)
+  const keys = shuffle(activeCards()).map((c) => c.key).filter((k) => k.startsWith('w:') && canConjugate(k.slice(2))).slice(0, n)
+  const out = [...itemsFor(keys).values()].filter((i) => /động từ|tính từ/.test(i.pos))
+  if (out.length < n) out.push(...content.randomVerbs(1, n).map(wordToItem).filter((w) => !out.some((o) => o.word === w.word)).slice(0, n - out.length))
+  return out
 }
 
 /** Độ dài câu tối đa (ký tự, kể cả dấu cách) cho bài mức câu. */
@@ -353,8 +420,8 @@ export const distractors = (level: number, n: number) => content.randomWords(Mat
 
 // ---------------------------------------------------------------- tra từ
 
-const wordHit = (w: Word): SearchHit => ({ word: w.word, pron: w.pron, hanja: w.hanja, meaning: w.meaningVi, level: w.level, dictId: null })
-const dictHit = (d: DictEntry): SearchHit => ({ word: d.word, pron: d.pron, hanja: d.hanja, meaning: d.meaningVi, level: null, dictId: d.id })
+const wordHit = (w: WordBrief): SearchHit => ({ word: w.word, pron: w.pron, hanja: w.hanja, meaning: w.meaningVi, pos: w.pos, level: w.level, topic: w.topic, dictId: null })
+const dictHit = (d: DictEntry): SearchHit => ({ word: d.word, pron: d.pron, hanja: d.hanja, meaning: d.meaningVi, pos: d.pos, level: null, topic: '', dictId: d.id })
 const plainRom = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '')
 /** Không khớp mục nào (để bỏ qua một vế của câu LIKE). */
 const NONE = '\u0001'
@@ -364,7 +431,12 @@ export function search(raw: string): SearchHit[] {
   const q = raw.trim()
   if (!q) return []
   const hits = new Map<string, SearchHit>()
-  const put = (h: SearchHit) => { if (!hits.has(h.word)) hits.set(h.word, h) }
+  const put = (h: SearchHit) => {
+    const old = hits.get(h.word)
+    if (!old) hits.set(h.word, { ...h })
+    // Từ đồng âm trong từ điển gộp một dòng, nên giữ loại từ của mọi mục để lọc không sót.
+    else if (old.dictId && h.pos && !old.pos.split(', ').includes(h.pos)) old.pos = old.pos ? `${old.pos}, ${h.pos}` : h.pos
+  }
   const korean = hasHangul(q)
   const onlyInitials = /^[ㄱ-ㅎ]{2,}$/.test(q)
   const rom = korean || /[^\x20-\x7e]/.test(q) ? '' : plainRom(q)
@@ -374,8 +446,10 @@ export function search(raw: string): SearchHit[] {
     const words = content.searchWords(word, rom || NONE, onlyInitials ? q : NONE)
     words.filter((w) => w.word === q).forEach((w) => put(wordHit(w)))
     exact.forEach(put)
+    const dict = content.searchDict(word, rom || NONE, onlyInitials ? q : NONE)
+    dict.filter((d) => d.word === q).forEach((d) => put(dictHit(d)))
     words.forEach((w) => put(wordHit(w)))
-    content.searchDict(word, rom || NONE, onlyInitials ? q : NONE).forEach((d) => put(dictHit(d)))
+    dict.forEach((d) => put(dictHit(d)))
   }
   if (!korean && !HAN.test(q) && q.length >= 2) {
     const vi = q.toLowerCase()
@@ -388,8 +462,12 @@ export function search(raw: string): SearchHit[] {
       old.forEach(put)
     } else byMeaning.forEach(put)
   }
-  return [...hits.values()].slice(0, 80)
+  return [...hits.values()]
 }
+
+let brief: SearchHit[] | null = null
+/** Mọi từ trong giáo trình, để duyệt theo loại từ và mức TOPIK. */
+export const courseWords = () => (brief ??= content.wordsBrief().map(wordHit))
 
 /** Dạng từ điển của một từ đã chia hoặc gắn tiểu từ: 먹었어요 → 먹다. */
 export function dictionaryForms(q: string): SearchHit[] {
@@ -463,6 +541,17 @@ export function addCustom(word: string, pron: string, meaning: string, note: str
   return id
 }
 
+/** Từ tự thêm trùng với câu này, nếu đã lưu. */
+export const savedCustom = (word: string) => [...U.customs.values()].find((c) => c.word === word)
+
+/** Lưu một câu vào Từ của tôi để ôn, hoặc bỏ lưu. Trả về trạng thái mới. */
+export function toggleSaved(ko: string, vi: string) {
+  const old = savedCustom(ko)
+  if (old) { deleteCustom(old.id); return false }
+  addCustom(ko, '', vi, '', true)
+  return true
+}
+
 export function deleteCustom(id: number) {
   U.deleteCustom(id)
   U.deleteCard(customKey(id))
@@ -473,9 +562,19 @@ export function deleteCustom(id: number) {
 export const reviewsToday = () => { const d = today(); return U.logs.filter((l) => l.day === d).length }
 export const newToday = () => { const d = today(); return U.logs.filter((l) => l.day === d && l.stateBefore === 0).length }
 
-/** Chuỗi ngày học liên tiếp (tính cả hôm nay nếu đã học, nếu không thì tính đến hôm qua). */
-export function streak() {
+/** Những ngày có học (yyyy-mm-dd). */
+export function learnedDays() {
   const days = new Set(U.logs.map((l) => l.day))
+  U.flags.forEach((v, k) => {
+    if (k.startsWith('day:')) days.add(k.slice(4))
+    // Bản cũ chưa có cờ day: thì lấy ngày hoàn thành ngữ pháp, bài đọc, tình huống.
+    else if (/^[grp]:/.test(k)) days.add(dayString(new Date(v)))
+  })
+  return days
+}
+
+/** Chuỗi ngày học liên tiếp (tính cả hôm nay nếu đã học, nếu không thì tính đến hôm qua). */
+export function streak(days = learnedDays()) {
   const d = new Date()
   if (!days.has(dayString(d))) d.setDate(d.getDate() - 1)
   let n = 0

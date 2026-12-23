@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Học Tiếng Hàn</title>
     <meta name="description" content="Học tiếng Hàn từ con số 0 theo cấp TOPIK: Hangul, từ vựng, ngữ pháp, bài đọc, ôn tập FSRS, luyện nói và luyện viết. Chạy offline." />
-    <meta name="theme-color" content="#2F4B8F" />
+    <meta name="theme-color" content="#f1f5f7" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -13,6 +13,11 @@
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" type="image/png" href="icons/favicon.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <script>
+      // Chọn nền sáng/tối trước khi vẽ để không chớp trắng; settings.ts tiếp quản sau đó.
+      try { var t = (JSON.parse(localStorage.getItem('hoctienghan-settings')) || {}).theme } catch (e) {}
+      document.documentElement.dataset.theme = t === 2 || (t !== 1 && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'
+    </script>
   </head>
   <body>
     <div id="app"></div>

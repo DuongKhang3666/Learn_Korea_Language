@@ -167,3 +167,213 @@ Phỏng đoán làm **bối cảnh** cho lời nói sau: lo lắng, đề nghị
 - 한국 사람처럼 말하고 싶어요. = Tôi muốn nói như người Hàn.
 - 동생이 형만큼 키가 커요. = Em cao bằng anh.
 - 오늘은 어제만큼 춥지 않아요. = Hôm nay không lạnh bằng hôm qua.
+## 335 | Phải… thôi: -아/어야겠다 | V + 아/어야겠어요
+Vừa **nhận ra** là cần làm và **quyết tâm** làm.
+- 요즘 살이 쪄서 운동해야겠어요. = Dạo này béo lên, tôi phải tập thể dục thôi.
+- 피곤해서 오늘은 일찍 자야겠어요. = Mệt quá, hôm nay phải ngủ sớm thôi.
+- 비가 올 것 같으니까 우산을 가져가야겠다. = Có vẻ sắp mưa, phải mang ô thôi.
+## 336 | Làm xong rồi lại: -았/었다가 | V + 았/었다가
+Hành động trước **đã xong**, rồi xảy ra việc ngược lại hoặc việc khác. Khác **-다가** (đang làm dở).
+- 창문을 열었다가 추워서 다시 닫았어요. = Tôi mở cửa sổ rồi lạnh quá lại đóng.
+- 가게에 갔다가 친구를 만났어요. = Tôi ra cửa hàng thì gặp bạn.
+- 표를 예매했다가 취소했어요. = Tôi đã đặt vé rồi lại hủy.
+## 337 | Biết đâu, có thể: -(으)ㄹ지도 모르다 | V/A + (으)ㄹ지도 몰라요
+Phỏng đoán **không chắc**, khả năng thấp hơn -(으)ㄹ 것 같다.
+- 내일 비가 올지도 몰라요. = Biết đâu mai trời mưa.
+- 길이 막혀서 늦을지도 몰라요. = Đường tắc nên có thể tôi sẽ muộn.
+- 그 사람은 벌써 떠났을지도 모른다. = Có thể người đó đã đi rồi.
+## 338 | Có biết… không: -는지 알다/모르다 | V + 는지 · A + (으)ㄴ지 · 았/었는지 알아요/몰라요
+Lồng **câu hỏi** vào trong câu khác.
+- 화장실이 어디에 있는지 알아요? = Bạn có biết nhà vệ sinh ở đâu không?
+- 그 사람이 왜 화가 났는지 모르겠어요. = Tôi không biết vì sao người đó giận.
+- 회의가 언제 끝나는지 물어봤어요. = Tôi đã hỏi khi nào họp xong.
+## 339 | Biết bao nhiêu: 얼마나 -는지 모르다 | 얼마나 + V/A + 는지/(으)ㄴ지 몰라요
+Nói "không biết" nhưng nghĩa là **rất, vô cùng**.
+- 아이가 얼마나 귀여운지 몰라요. = Đứa bé dễ thương lắm cơ.
+- 시험에 합격해서 얼마나 기뻤는지 몰라요. = Đỗ kỳ thi, tôi vui biết bao nhiêu.
+- 그 영화가 얼마나 재미있는지 몰라요. = Phim đó hay không biết để đâu cho hết.
+## 340 | Có vẻ như (quan sát): -는/(으)ㄴ 모양이다 | V + 는 모양이다 · A + (으)ㄴ 모양이다
+Đoán từ **dấu hiệu nhìn thấy, nghe thấy**. Không dùng cho việc chính mình.
+- 불이 꺼진 걸 보니 집에 아무도 없는 모양이에요. = Thấy đèn tắt, chắc trong nhà không có ai.
+- 사람들이 우산을 쓴 걸 보니 비가 오는 모양이다. = Thấy mọi người che ô, chắc trời đang mưa.
+- 많이 피곤한 모양이에요. = Có vẻ anh ấy mệt lắm.
+## 341 | Một phần vì: -고 해서 | V/A + 고 해서
+Nêu **một trong nhiều lý do**, nghe nhẹ hơn -아/어서.
+- 피곤하고 해서 집에서 쉬었어요. = Phần vì mệt nên tôi nghỉ ở nhà.
+- 날씨도 춥고 해서 안 나갔어요. = Trời cũng lạnh nên tôi không ra ngoài.
+- 돈도 없고 해서 여행을 안 갔어요. = Một phần không có tiền nên tôi không đi du lịch.
+## 342 | Hỏi nhẹ nhàng: -나요?, -(으)ㄴ가요? | V + 나요? · A + (으)ㄴ가요? · N인가요?
+Câu hỏi **mềm và lịch sự** hơn -아/어요?.
+- 이 버스가 시청에 가나요? = Xe buýt này có đi tòa thị chính không ạ?
+- 회의실이 넓은가요? = Phòng họp có rộng không ạ?
+- 여기가 접수처인가요? = Đây có phải chỗ đăng ký không ạ?
+## 343 | Đến mức bằng: -(으)ㄹ 만큼 | V/A + (으)ㄹ 만큼
+"**Đến mức, đủ để**", gần giống -(으)ㄹ 정도로.
+- 눈물이 날 만큼 기뻤어요. = Tôi vui đến mức chảy nước mắt.
+- 혼자 다 못 먹을 만큼 음식이 많아요. = Đồ ăn nhiều đến mức một mình không ăn hết.
+- 이해할 수 있을 만큼 쉽게 설명해 주세요. = Xin giải thích đủ dễ để tôi hiểu được.
+## 344 | Mặc dù: -는데도, -(으)ㄴ데도 | V + 는데도 · A + (으)ㄴ데도
+Kết quả **trái với dự đoán**.
+- 약을 먹었는데도 머리가 아파요. = Uống thuốc rồi mà vẫn đau đầu.
+- 열심히 공부하는데도 성적이 안 올라요. = Học chăm mà điểm vẫn không lên.
+- 비가 오는데도 사람이 많았어요. = Trời mưa mà vẫn đông người.
+## 345 | Đúng là… nhưng: -기는 하지만 | V/A + 기는 하지만 (긴 하지만)
+**Công nhận** một điều rồi nói điều trái lại.
+- 이 가방은 예쁘기는 하지만 너무 비싸요. = Cái túi này đẹp thì đẹp nhưng đắt quá.
+- 매운 음식을 먹기는 하지만 좋아하지는 않아요. = Đồ cay thì tôi có ăn nhưng không thích.
+- 한국어를 하긴 하지만 잘 못해요. = Tôi có nói tiếng Hàn nhưng không giỏi.
+## 346 | Bất cứ: (이)든지 | 누구든지 · 언제든지 · 뭐든지 · 어디든지
+"**Ai / lúc nào / gì / đâu… cũng được**".
+- 언제든지 전화하세요. = Cứ gọi điện bất cứ lúc nào nhé.
+- 누구든지 참가할 수 있어요. = Ai cũng tham gia được.
+- 먹고 싶은 게 있으면 뭐든지 말해요. = Muốn ăn gì cứ nói nhé.
+## 347 | Đáng lẽ phải: -았/었어야 하다 | V + 았/었어야 했어요
+**Tiếc hoặc trách** vì đã không làm.
+- 미리 예약했어야 했어요. = Đáng lẽ phải đặt chỗ trước.
+- 어제 숙제를 했어야 했는데 잊어버렸어요. = Đáng lẽ hôm qua phải làm bài tập mà tôi quên mất.
+- 그 말을 하지 말았어야 했다. = Đáng lẽ tôi không nên nói câu đó.
+## 348 | Hỏi lại cho chắc: -다고요?, -(이)라고요? | V + ㄴ/는다고요? · A + 다고요? · N(이)라고요?
+Nhắc lại lời vừa nghe để **xác nhận** hoặc tỏ ý **ngạc nhiên**.
+- 뭐라고요? 다시 말해 주세요. = Gì cơ ạ? Xin nói lại giúp tôi.
+- 내일 떠난다고요? = Mai anh đi á?
+- 이게 만 원이라고요? = Cái này mười nghìn won cơ á?
+## 349 | Giống như (so sánh ví von): 같이 | N + 같이
+Gắn liền sau danh từ, nghĩa như **처럼**. Khác với 같이 đứng riêng (= cùng nhau).
+- 눈같이 하얀 옷을 입었어요. = Tôi mặc bộ đồ trắng như tuyết.
+- 그 사람은 바보같이 웃기만 했어요. = Người đó chỉ cười như kẻ ngốc.
+- 매일같이 도서관에 가요. = Hầu như ngày nào tôi cũng đến thư viện.
+## 350 | Cái gì cũng, cả… lẫn…: (이)고 | N(이)고 N(이)고
+Liệt kê vài thứ với ý **tất cả, không trừ gì**.
+- 밥이고 빵이고 다 잘 먹어요. = Cơm hay bánh mì tôi đều ăn tốt.
+- 주말이고 휴일이고 일만 해요. = Cuối tuần hay ngày nghỉ cũng chỉ làm việc.
+- 산이고 바다고 다 좋아요. = Núi hay biển đều thích.
+## 351 | Theo đúng, riêng rẽ: 대로 | N + 대로
+**1.** Làm theo đúng N. **2.** N대로 N대로: ai việc nấy, tách riêng.
+- 약속대로 일찍 왔어요. = Tôi đến sớm đúng như đã hẹn.
+- 마음대로 고르세요. = Hãy chọn tùy ý.
+- 너는 너대로, 나는 나대로 가자. = Cậu đi đường cậu, tớ đi đường tớ.
+## 352 | Từ phía ai, từ đâu: (으)로부터 | N + (으)로부터
+Chỉ **nguồn gốc, điểm xuất phát**, trang trọng hơn 에게서 / 에서.
+- 친구로부터 편지를 받았습니다. = Tôi nhận được thư từ người bạn.
+- 학교로부터 연락이 왔어요. = Có liên lạc từ nhà trường.
+- 지금으로부터 십 년 전의 일입니다. = Đó là chuyện của mười năm trước.
+## 353 | Nói với ai: 보고 | N(người) + 보고
+Nghĩa như **에게/한테**, chỉ dùng khi nói, đi với 말하다, 묻다, 하다 (bảo).
+- 누가 너보고 가라고 했어? = Ai bảo cậu đi?
+- 동생보고 문을 닫으라고 했어요. = Tôi bảo em đóng cửa.
+- 저보고 한국 사람 같다고 해요. = Người ta nói tôi giống người Hàn.
+## 354 | Chỉ có, không gì khác: 뿐 | N + 뿐이다
+Chỉ có **đúng một thứ**. Thường đi với 이다 hoặc 아니다.
+- 믿을 사람은 너뿐이야. = Người tôi tin được chỉ có cậu thôi.
+- 지금 가진 돈은 이것뿐이에요. = Tiền tôi có bây giờ chỉ chừng này.
+- 한국어뿐만 아니라 영어도 잘해요. = Không chỉ tiếng Hàn mà tiếng Anh cũng giỏi.
+## 355 | Gọi tên: 아/야, và 요 | Tên + 아/야 · N + 요
+Gọi bạn bè, người nhỏ hơn: có patchim + **아**, không patchim + **야**. Thêm **요** sau một từ bất kỳ để câu ngắn vẫn lịch sự.
+- 민수야, 어디 가? = Minsu ơi, đi đâu đấy?
+- 지훈아, 빨리 와! = Jihoon ơi, đến nhanh lên!
+- 뭐 드릴까요? 커피요. = Anh dùng gì ạ? Cà phê ạ.
+## 356 | Trích nguyên lời: (이)라고 하다 | "Câu nói" + (이)라고 했어요
+Đặt sau **lời nói nguyên văn** trong ngoặc kép. Cũng dùng để nói tên gọi.
+- 친구가 "고마워."라고 했어요. = Bạn tôi nói: "Cảm ơn nhé."
+- 문에 "들어오지 마세요."라고 써 있어요. = Trên cửa có ghi: "Xin đừng vào."
+- 이 꽃은 무궁화라고 해요. = Hoa này gọi là mugunghwa.
+## 357 | Đã từng (nay khác rồi): -았/었었- | V/A + 았/었었어요
+Việc **xảy ra trong quá khứ và nay không còn như vậy**.
+- 어릴 때 부산에 살았었어요. = Hồi nhỏ tôi từng sống ở Busan.
+- 여기에 큰 나무가 있었었어요. = Ở đây từng có một cây to.
+- 전에는 담배를 피웠었어요. = Trước đây tôi từng hút thuốc.
+## 358 | Nếu… thì hãy: -거든 | V/A + 거든
+Điều kiện, vế sau là **mệnh lệnh, rủ rê, ý định**. Hay dùng khi nói với người dưới hoặc thân thiết.
+- 집에 도착하거든 전화해. = Về đến nhà thì gọi nhé.
+- 바쁘거든 안 와도 돼요. = Nếu bận thì không đến cũng được.
+- 모르는 게 있거든 물어보세요. = Nếu có gì không biết thì cứ hỏi.
+## 359 | Nào là… nào là: -ㄴ/는다거나, -다거나 | V + ㄴ/는다거나 · A + 다거나
+**Nêu vài ví dụ** hoặc vài khả năng có thể chọn.
+- 머리가 아프다거나 열이 난다거나 하면 병원에 가세요. = Nếu đau đầu hay sốt thì hãy đi bệnh viện.
+- 쉬는 날에는 책을 읽는다거나 영화를 본다거나 해요. = Ngày nghỉ tôi hay đọc sách, xem phim gì đó.
+- 약속을 바꾼다거나 할 때는 미리 알려 주세요. = Khi muốn đổi hẹn thì hãy báo trước.
+## 360 | Vì nói là, viện cớ: -다고, -(으)라고, -자고 | V + ㄴ/는다고 · A + 다고 · V + (으)라고
+Nêu **lý do hoặc mục đích** của hành động. Dạng -(으)라고: để cho ai làm gì.
+- 바쁘다고 식사를 안 하면 안 돼요. = Không được bỏ bữa vì lý do bận.
+- 시험을 잘 보라고 엿을 줬어요. = Tôi tặng kẹo mạch nha để chúc thi tốt.
+- 살을 뺀다고 저녁을 안 먹어요. = Cô ấy không ăn tối để giảm cân.
+## 361 | Nhưng, tuy (văn viết): -(으)나 | V/A + (으)나
+Nghĩa như **-지만**, trang trọng, hay gặp trong bài đọc TOPIK.
+- 값은 비싸나 품질이 좋습니다. = Giá tuy đắt nhưng chất lượng tốt.
+- 열심히 했으나 결과가 나빴다. = Đã cố gắng nhưng kết quả không tốt.
+- 비가 왔으나 경기는 계속되었다. = Trời mưa nhưng trận đấu vẫn tiếp tục.
+## 362 | Làm rồi mang đi: -아/어다가 | V + 아/어다가 + V
+Làm việc trước ở **một nơi**, rồi mang kết quả sang nơi khác để làm việc sau.
+- 도서관에서 책을 빌려다가 읽었어요. = Tôi mượn sách ở thư viện về đọc.
+- 김밥을 사다가 집에서 먹었어요. = Tôi mua kimbap về nhà ăn.
+- 물 좀 떠다가 주세요. = Lấy giúp tôi ít nước với.
+## 363 | Có… thì mới: -아/어야 | V/A + 아/어야 (만)
+Vế trước là **điều kiện bắt buộc** của vế sau. Nhấn mạnh hơn: **-아/어야만**.
+- 표가 있어야 들어갈 수 있어요. = Phải có vé mới vào được.
+- 연습을 많이 해야 잘할 수 있어요. = Phải luyện nhiều mới giỏi được.
+- 내일 비가 안 와야 등산을 가요. = Mai trời không mưa thì mới đi leo núi.
+## 364 | Phải… thì mới: -아/어야지 | V/A + 아/어야지
+Nghĩa như -아/어야, dùng khi nói để **nhấn mạnh điều nên làm**. Vế sau không dùng mệnh lệnh.
+- 밥을 먹어야지 힘이 나지요. = Phải ăn cơm mới có sức chứ.
+- 직접 가 봐야지 알 수 있어요. = Phải đến tận nơi mới biết được.
+- 일찍 자야지 일찍 일어나요. = Phải ngủ sớm mới dậy sớm được.
+## 365 | Làm rồi thì thấy: -았/었더니 | V + 았/었더니
+**Tôi làm** việc trước, rồi phát hiện ra hoặc nhận kết quả ở vế sau. Khác -더니 (nói về người khác).
+- 약을 먹었더니 다 나았어요. = Uống thuốc xong thì khỏi hẳn.
+- 창문을 열었더니 눈이 오고 있었어요. = Mở cửa sổ ra thì thấy tuyết đang rơi.
+- 어제 많이 걸었더니 다리가 아파요. = Hôm qua đi bộ nhiều nên giờ đau chân.
+## 366 | Vì, thì thấy (văn viết): -(으)니 | V/A + (으)니
+Dạng ngắn của **-(으)니까**, thường ở văn viết hoặc lời khuyên trang trọng.
+- 위험하니 들어가지 마십시오. = Nguy hiểm nên xin đừng vào.
+- 집에 가니 아무도 없었다. = Về nhà thì chẳng có ai.
+- 시간이 없으니 서두릅시다. = Không có thời gian nên hãy khẩn trương lên.
+## 367 | Ồ, thì ra (thân mật): -는구나, -구나 | V + 는구나 · A + 구나 · N(이)구나
+**Vừa nhận ra** điều gì, nói với bạn bè hoặc nói một mình. Lịch sự: -(는)군요.
+- 키가 많이 컸구나! = Lớn hẳn rồi đấy nhỉ!
+- 너도 한국어를 배우는구나. = Hóa ra cậu cũng học tiếng Hàn à.
+- 오늘이 네 생일이구나! = Hôm nay là sinh nhật cậu à!
+## 368 | Tôi thấy thế mà: -던데(요) | V/A + 던데(요)
+Kể điều **chính mình đã thấy** để gợi chuyện, phản bác nhẹ hoặc làm nền cho vế sau.
+- 그 식당 음식이 맛있던데요. = Tôi thấy đồ ăn quán đó ngon mà.
+- 아까 민수가 널 찾던데 만났어? = Lúc nãy Minsu tìm cậu, gặp chưa?
+- 밖에 비가 오던데 우산 가져가세요. = Tôi thấy ngoài trời đang mưa, anh mang ô đi.
+## 369 | Rủ và hỏi thân mật: -자, -니? | V + 자 · V/A + 니?
+Nói với **bạn bè, người nhỏ tuổi hơn**. -자 = nào, đi thôi; -니? = câu hỏi nhẹ nhàng.
+- 같이 밥 먹자. = Cùng ăn cơm đi.
+- 지금 뭐 하니? = Đang làm gì thế?
+- 우리 내일 만나자. = Mai mình gặp nhau đi.
+## 370 | Kết quả của việc: -(으)ㄴ 결과 | V + (으)ㄴ 결과
+Nêu **kết quả** sau một quá trình, dùng trong bài viết, báo cáo.
+- 조사한 결과 문제가 없었습니다. = Kết quả điều tra cho thấy không có vấn đề.
+- 매일 연습한 결과 대회에서 이겼어요. = Nhờ luyện tập mỗi ngày nên đã thắng cuộc thi.
+- 회의를 한 결과 계획을 바꾸기로 했다. = Sau khi họp, chúng tôi quyết định đổi kế hoạch.
+## 371 | Sau khi, rồi thì: -(으)ㄴ 다음에 | V + (으)ㄴ 다음에
+Nghĩa như **-(으)ㄴ 후에**, dùng nhiều khi nói.
+- 손을 씻은 다음에 밥을 먹어요. = Rửa tay xong rồi ăn cơm.
+- 생각해 본 다음에 말해 줄게요. = Tôi nghĩ xong rồi sẽ nói cho anh.
+- 졸업한 다음에 취직할 거예요. = Tốt nghiệp xong tôi sẽ đi làm.
+## 372 | Nếu không phải vì: 만 아니면 | N + 만 아니면
+Giá mà **không có N** thì đã tốt. Cũng nói: N만 아니라면.
+- 시험만 아니면 여행을 갔을 거예요. = Nếu không phải vì kỳ thi thì tôi đã đi du lịch rồi.
+- 비만 아니면 밖에서 놀 텐데. = Nếu không mưa thì đã chơi ngoài trời rồi.
+- 너만 아니면 안 왔어. = Nếu không phải vì cậu thì tớ đã không đến.
+## 373 | Rồi, vì (khi nói): -아/어 가지고 | V/A + 아/어 가지고
+Khẩu ngữ của **-아/어서**: chỉ trình tự hoặc lý do. Hay đọc nhanh thành 갖고.
+- 돈을 모아 가지고 차를 샀어요. = Tôi dành dụm tiền rồi mua xe.
+- 너무 피곤해 가지고 일찍 잤어요. = Mệt quá nên tôi ngủ sớm.
+- 과일을 씻어 가지고 오세요. = Rửa trái cây rồi mang ra đây nhé.
+## 374 | Làm giúp người trên: -아/어 드리다 | V + 아/어 드리다
+Dạng **kính trọng** của -아/어 주다 khi người nhận là bậc trên, khách.
+- 할머니께 책을 읽어 드렸어요. = Tôi đọc sách cho bà nghe.
+- 제가 도와 드릴까요? = Để tôi giúp anh nhé?
+- 부모님께 저녁을 만들어 드리고 싶어요. = Tôi muốn nấu bữa tối cho bố mẹ.
+## 375 | … gì chứ, đâu có: -기는요 | V/A + 기는요
+**Phủ nhận nhẹ nhàng** lời người khác, hay dùng để khiêm tốn. Rút gọn: **-긴요**.
+- 한국말을 잘하시네요. 잘하기는요. = Anh nói tiếng Hàn giỏi quá. Giỏi gì đâu ạ.
+- 바쁘기는요. 하나도 안 바빠요. = Bận gì đâu. Chẳng bận chút nào.
+- 고맙기는요. 당연한 일인데요. = Ơn huệ gì chứ. Việc nên làm mà.
+## 376 | Định làm thì lại thôi: -(으)려다가 | V + (으)려다가
+**Định làm** nhưng đổi ý hoặc bị việc khác xen vào. Rút gọn: -(으)려다.
+- 버스를 타려다가 걸어왔어요. = Định đi xe buýt nhưng rồi tôi đi bộ đến.
+- 전화하려다가 문자를 보냈어요. = Định gọi điện nhưng lại nhắn tin.
+- 사려다가 너무 비싸서 안 샀어요. = Định mua nhưng đắt quá nên thôi.

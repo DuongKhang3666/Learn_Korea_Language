@@ -12,12 +12,12 @@ export function MyWords() {
   return (
     <Page title="Từ của tôi" footer={<button type="button" class="btn filled block" onClick={() => nav.go('/add/')}><Plus size={18} /> Thêm từ</button>}>
       {words.length === 0 && (
-        <EmptyState title="Chưa có từ nào" body="Gặp từ mới khi xem phim, đọc truyện hay đi du lịch? Thêm vào đây, app sẽ đưa vào lịch ôn tập cho bạn." />
+        <EmptyState title="Chưa có từ nào" body="Gặp từ mới khi xem phim, đọc truyện hay đi du lịch? Thêm vào đây, app sẽ đưa vào lịch ôn tập cho bạn. Câu bạn lưu bằng dấu trang ở phần Giao tiếp và Ngữ pháp cũng nằm ở đây." />
       )}
       <div class="list">
         {words.map((w) => (
           <div class="list-row" key={w.id}>
-            <span class="word-col title-l" lang="ko">{w.word}</span>
+            <span class={`word-col title-l ${w.word.length > 8 ? 'sentence' : ''}`} lang="ko">{w.word}</span>
             <span class="grow">
               <Pron word={w.word} pron={w.pron} />
               <span class="small block clamp2">{w.meaning}</span>
@@ -30,7 +30,7 @@ export function MyWords() {
       </div>
       {toDelete && (
         <Dialog
-          title={`Xoá "${toDelete.word}"?`} body="Từ này và lịch ôn của nó sẽ bị xoá." confirm="Xoá"
+          title={`Xoá "${toDelete.word}"?`} body="Mục này và lịch ôn của nó sẽ bị xoá." confirm="Xoá"
           onCancel={() => setToDelete(null)}
           onConfirm={() => { R.deleteCustom(toDelete.id); setToDelete(null) }}
         />

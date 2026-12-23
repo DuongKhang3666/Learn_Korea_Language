@@ -2,9 +2,11 @@ import { render } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
 import { App } from './app'
 import { openContent } from './data/content'
+import { migrateCourse } from './data/migrate'
 import { isNative } from './data/platform'
 import { initTts } from './data/tts'
 import { openUser } from './data/user'
+import { Logo } from './ui/components'
 import { handleHardwareBack } from './ui/router'
 import './styles.css'
 
@@ -23,6 +25,7 @@ function Root() {
       openContent((p) => { if (alive) setBoot({ phase: 'loading', progress: p }) }),
       openUser(),
     ])
+      .then(migrateCourse)
       .then(() => { if (alive) setBoot({ phase: 'ready' }) })
       .catch((e: Error) => { if (alive) setBoot({ phase: 'error', message: e.message || String(e) }) })
     return () => { alive = false }
@@ -33,7 +36,7 @@ function Root() {
   const mb = Math.round(__CONTENT_GZ_SIZE__ / 1_000_000)
   return (
     <main class="splash">
-      <div class="logo" lang="ko">한국어</div>
+      <Logo ready={boot.phase === 'loading' ? (boot.progress || 1) : 1} />
       <h1 class="headline">Học Tiếng Hàn</h1>
       {boot.phase === 'loading' ? (
         <>

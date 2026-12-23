@@ -3,3 +3,4 @@
 *.db binary
 *.png binary
 *.jar binary
+public/audio/*.bin binary

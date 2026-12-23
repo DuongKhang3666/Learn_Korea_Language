@@ -17,6 +17,8 @@ export interface Word {
   /** Các dạng khác (N하다, N되다…), cách nhau bằng ", ". */
   related: string
   defKo: string; defVi: string; level: number; lesson: number; orderInLevel: number
+  /** Id nhóm nhỏ trong `topics.ts`. */
+  topic: string
 }
 /** vi rỗng = câu của từ điển, không có bản dịch. pos ≥ 0: vị trí từ trong câu (khoét được chỗ trống). */
 export interface Example { id: number; wordId: number; ko: string; vi: string; pos: number }
@@ -35,12 +37,17 @@ export interface Grammar { id: number; level: number; afterLesson: number; order
 export interface Reading { id: number; level: number; afterLesson: number; orderNo: number; title: string; titleKo: string; body: string; questions: string }
 /** preview: vài từ đầu bài, để nhận ra bài không có chủ đề riêng. */
 export interface LessonInfo { level: number; lesson: number; title: string; preview: string; wordCount: number }
-/** Một tình huống giao tiếp: body = JSON [{ko, vi}]. */
-export interface Situation { id: number; grp: string; icon: string; title: string; titleKo: string; tip: string; body: string }
+/** Một tình huống giao tiếp: body = JSON [{ko, vi}], dialogue = JSON [{sp, ko, vi}] (sp "나" là vai người học). */
+export interface Situation { id: number; grp: string; icon: string; title: string; titleKo: string; tip: string; body: string; dialogue: string }
+/** Một mục trong ngân hàng đề thi thử; body: xem `UnitBody` trong exam.ts. */
+export interface ExamRow { id: number; type: string; body: string }
 export interface LevelCount { level: number; total: number }
+export type WordBrief = Pick<Word, 'word' | 'pron' | 'hanja' | 'meaningVi' | 'pos' | 'level' | 'topic'>
 export interface WordPos { word: string; level: number; lesson: number }
 
 const CACHE = 'hoctienghan-content'
+/** Lấy rộng để đếm và lọc theo nhóm không sót từ; màn hình chỉ vẽ dần từng đoạn. */
+const SEARCH_MAX = 2000
 
 async function gunzip(data: Uint8Array): Promise<Uint8Array> {
   // Một số máy chủ gửi kèm Content-Encoding: gzip nên trình duyệt đã tự giải nén.
@@ -143,7 +150,12 @@ export const content = {
     inChunks(list, (m, c) => all<LevelCount>(`SELECT level, COUNT(*) AS total FROM words WHERE word IN (${m}) GROUP BY level`, c)),
   randomWords: (maxLevel: number, n: number) => all<Word>('SELECT * FROM words WHERE level <= ? ORDER BY RANDOM() LIMIT ?', [maxLevel, n]),
   randomWordsAt: (level: number, n: number) => all<Word>('SELECT * FROM words WHERE level = ? ORDER BY RANDOM() LIMIT ?', [level, n]),
+  /** Động từ và tính từ của một cấp, để luyện chia. */
+  randomVerbs: (level: number, n: number) =>
+    all<Word>(`SELECT * FROM words WHERE level = ? AND word LIKE '%다' AND (pos LIKE '%động từ%' OR pos LIKE '%tính từ%') ORDER BY RANDOM() LIMIT ?`, [level, n]),
   wordsWithHanja: (ch: string) => all<Word>(`SELECT * FROM words WHERE hanja LIKE '%' || ? || '%' ORDER BY level, orderInLevel LIMIT 80`, [ch]),
+  /** Mọi từ trong giáo trình theo thứ tự học, để duyệt theo nhóm. */
+  wordsBrief: () => all<WordBrief>('SELECT word, pron, hanja, meaningVi, pos, level, topic FROM words ORDER BY level, orderInLevel'),
   wordPositions: () => all<WordPos>('SELECT word, level, lesson FROM words ORDER BY level, orderInLevel'),
 
   sentencesAll: () => all<SentenceRow>('SELECT * FROM sentences ORDER BY id'),
@@ -156,17 +168,17 @@ export const content = {
   searchWords: (q: string, rom: string, ini: string) =>
     all<Word>(
       `SELECT * FROM words WHERE word LIKE ?1 || '%' OR hanja LIKE ?1 || '%' OR rom LIKE ?2 || '%' OR ini LIKE ?3 || '%'
-       ORDER BY word != ?1, length(word), level LIMIT 30`, [q, rom, ini]),
+       ORDER BY word != ?1, length(word), level LIMIT ${SEARCH_MAX}`, [q, rom, ini]),
   searchWordsMeaning: (q: string) =>
     all<Word>(`SELECT * FROM words WHERE meaningVi LIKE '%' || ?1 || '%' OR hanViet LIKE ?1 || '%'
-      ORDER BY (meaningVi = ?1 OR meaningVi LIKE ?1 || ',%' OR meaningVi LIKE ?1 || ';%') DESC, level, length(meaningVi) LIMIT 40`, [q]),
+      ORDER BY (meaningVi = ?1 OR meaningVi LIKE ?1 || ',%' OR meaningVi LIKE ?1 || ';%') DESC, level, length(meaningVi) LIMIT ${SEARCH_MAX}`, [q]),
   searchDict: (q: string, rom: string, ini: string) =>
     all<DictEntry>(
       `SELECT ${DICT_COLS} FROM dict WHERE word LIKE ?1 || '%' OR hanja LIKE ?1 || '%' OR rom LIKE ?2 || '%' OR ini LIKE ?3 || '%'
-       ORDER BY word != ?1, length(word), id LIMIT 60`, [q, rom, ini]),
+       ORDER BY word != ?1, length(word), id LIMIT ${SEARCH_MAX}`, [q, rom, ini]),
   searchDictMeaning: (q: string) =>
     all<DictEntry>(`SELECT ${DICT_COLS} FROM dict WHERE meaningVi LIKE '%' || ?1 || '%' OR hanViet LIKE ?1 || '%'
-      ORDER BY (meaningVi LIKE ?1 || '%') DESC, length(meaningVi), id LIMIT 60`, [q]),
+      ORDER BY (meaningVi LIKE ?1 || '%') DESC, length(meaningVi), id LIMIT ${SEARCH_MAX}`, [q]),
   dictExact: (w: string) => all<DictEntry>(`SELECT ${DICT_COLS} FROM dict WHERE word = ? ORDER BY id`, [w]),
   dictAny: (list: string[]) => inChunks(list, (m, c) => all<DictEntry>(`SELECT ${DICT_COLS} FROM dict WHERE word IN (${m}) ORDER BY id`, c)),
   /** Quán ngữ, tục ngữ bắt đầu bằng từ này. */
@@ -176,5 +188,7 @@ export const content = {
   grammar: (id: number) => one<Grammar>('SELECT * FROM grammar WHERE id = ?', [id]),
   readingsAll: () => all<Reading>('SELECT * FROM readings ORDER BY level, afterLesson, orderNo'),
   reading: (id: number) => one<Reading>('SELECT * FROM readings WHERE id = ?', [id]),
+  counts: () => one<{ words: number; sentences: number }>('SELECT (SELECT COUNT(*) FROM words) AS words, (SELECT COUNT(*) FROM sentences) AS sentences')!,
+  exam: () => all<ExamRow>('SELECT * FROM exam ORDER BY id'),
   situations: () => all<Situation>('SELECT * FROM phrases ORDER BY id'),
 }

@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
-import { Volume2 } from 'lucide-preact'
 import { content, type Reading } from '../data/content'
 import { answerFeedback } from '../data/feedback'
 import { decompose, toJamo } from '../data/hangul'
 import * as R from '../data/repo'
-import { canSpeak, speak, speakDialogue } from '../data/tts'
-import { Rom, shortMeaning } from '../ui/components'
+import { canSpeak, speak, speakDialogue, dialogueKey } from '../data/tts'
+import { Rom, shortMeaning, ListenButton } from '../ui/components'
 
 export type SKind = 'ORDER' | 'FILL' | 'LISTEN' | 'MEANING' | 'LISTEN_FILL' | 'DEFINE' | 'PASSAGE_LISTEN' | 'PASSAGE_READ'
 export const SKINDS: { id: SKind; title: string; short: string }[] = [
@@ -138,7 +137,7 @@ export function phraseQuestions(items: { ko: string; vi: string }[], n = 10): SQ
     const tokens = ko.split(' ')
     if (i % 3 === 2 && new Set(tokens).size >= 3) return { ...EMPTY, kind: 'ORDER', ko, vi, tokens }
     const others = R.shuffle(items.filter((x) => x.vi !== vi)).slice(0, 3).map((x) => x.vi)
-    return { ...EMPTY, kind: i % 3 === 1 || !canSpeak() ? 'MEANING' : 'LISTEN', ko, vi, ...pickOptions(vi, others) }
+    return { ...EMPTY, kind: i % 3 === 1 || !canSpeak(ko) ? 'MEANING' : 'LISTEN', ko, vi, ...pickOptions(vi, others) }
   })
 }
 
@@ -163,14 +162,14 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
   const show = answered && reveal
   return (
     <div class="question">
-      <div class="label accent-primary center">{kindInfo(q.kind).title}</div>
+      <h2 class="q-title">{kindInfo(q.kind).title}</h2>
       {q.kind === 'ORDER' ? <OrderView q={q} answered={answered} reveal={reveal} onAnswer={submit} /> : (
         <>
           <div class="q-prompt">
             {passage && (
               <>
                 {q.kind === 'PASSAGE_LISTEN' && (
-                  <button type="button" class="icon-btn tonal xl" aria-label="Nghe lại" onClick={() => q.passage && speakDialogue(q.passage)}><Volume2 size={40} /></button>
+                  <ListenButton sound={dialogueKey(q.passage ?? [])} onPlay={() => q.passage && speakDialogue(q.passage)} />
                 )}
                 {(q.kind === 'PASSAGE_READ' || show) && (
                   <div class="passage" lang="ko">{q.ko.split('\n').map((l, i) => <div key={i}>{l}</div>)}</div>
@@ -181,7 +180,7 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
             )}
             {listen && (
               <div class="row-c">
-                <button type="button" class="icon-btn tonal xl" aria-label="Nghe lại" onClick={() => speak(q.ko)}><Volume2 size={40} /></button>
+                <ListenButton sound={q.ko} />
                 <button type="button" class="btn text" onClick={() => speak(q.ko, true)}>Nghe chậm</button>
               </div>
             )}
@@ -251,7 +250,7 @@ function OrderView({ q, answered, reveal, onAnswer }: { q: SQuestion; answered: 
         </div>
       ) : reveal && (
         <div class="center">
-          <div class={`title-m ${ok ? 'accent-ok' : 'accent-error'}`}>{ok ? 'Chính xác!' : 'Câu mẫu:'}</div>
+          {!ok && <div class="label">Câu mẫu</div>}
           <div class="title-l" lang="ko">{q.ko}</div>
           <Rom text={q.ko} class="small" />
           {!ok && <div class="tiny muted">Tiếng Hàn khá tự do về trật tự từ; động từ luôn đứng cuối câu.</div>}

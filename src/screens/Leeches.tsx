@@ -13,11 +13,11 @@ export function Leeches() {
         Những từ bạn đã quên từ {R.LEECH_LAPSES} lần trở lên. Mẹo: xem gốc Hán Việt và các từ cùng gốc, đọc to câu ví dụ,
         tự đặt một câu với từ, hoặc luyện viết. Từ quá khó có thể tạm ẩn khỏi lịch ôn.
       </p>
-      {list.length === 0 && <EmptyState title="Chưa có từ nào hay quên 👍" body="Khi một từ bị quên nhiều lần, nó sẽ hiện ở đây." />}
+      {list.length === 0 && <EmptyState title="Chưa có từ nào hay quên" body="Khi một từ bị quên nhiều lần, nó sẽ hiện ở đây." />}
       <div class="list">
         {list.map(({ card, item }) => (
           <div class="list-row" key={card.key}>
-            <button type="button" class="word-col title-l link-like" lang="ko" onClick={() => nav.go(`/word/${item.word}`)}>{item.word}</button>
+            <button type="button" class={`word-col title-l link-like ${item.word.length > 8 ? 'sentence' : ''}`} lang="ko" onClick={() => nav.go(`/word/${item.word}`)}>{item.word}</button>
             <span class="grow">
               <Pron word={item.word} pron={item.pron} />
               <span class="small block clamp2">{item.meaning}</span>

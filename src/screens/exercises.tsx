@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
-import { Volume2 } from 'lucide-preact'
 import { answerFeedback } from '../data/feedback'
 import { shuffle, type StudyItem } from '../data/repo'
 import { speak } from '../data/tts'
-import { Pron, Rom, shortMeaning } from '../ui/components'
+import { Pron, Rom, shortMeaning, SpeakButton } from '../ui/components'
 
 /** Ghép các âm tiết thành từ theo nghĩa. */
 export function BuildView({ item, tiles, answered, onAnswer }: { item: StudyItem; tiles: string[]; answered: boolean; onAnswer: (ok: boolean) => void }) {
@@ -21,7 +20,7 @@ export function BuildView({ item, tiles, answered, onAnswer }: { item: StudyItem
   }
   return (
     <div class="question">
-      <div class="label accent-primary">Ghép âm tiết thành từ</div>
+      <h2 class="q-title">Ghép âm tiết thành từ</h2>
       <div class="q-prompt">
         <div class="title-l center">{shortMeaning(item.meaning)}</div>
         <div class="slots" lang="ko">
@@ -76,7 +75,7 @@ export function MatchView({ items, onDone }: { items: StudyItem[]; onDone: () =>
 
   return (
     <div class="question">
-      <div class="label accent-primary">Nối từ với nghĩa</div>
+      <h2 class="q-title">Nối từ với nghĩa</h2>
       <div class="match">
         {left.map((l, i) => [
           <button type="button" key={`l${l.key}`} class={`option ${cls(0, l.key)}`} disabled={solved.includes(l.key)} onClick={() => tap(0, l)}>
@@ -98,7 +97,7 @@ export function FillView({ ko, vi, pos, word, options, answer, chosen, onChoose 
   const answered = chosen >= 0
   return (
     <div class="question">
-      <div class="label accent-primary">Điền từ vào câu</div>
+      <h2 class="q-title">Điền từ vào câu</h2>
       <div class="q-prompt">
         <div class="sent-l" lang="ko">
           {ko.slice(0, pos)}
@@ -107,7 +106,7 @@ export function FillView({ ko, vi, pos, word, options, answer, chosen, onChoose 
         </div>
         {answered && <Rom text={ko} class="small" />}
         <div class="muted center">{vi}</div>
-        {answered && <button type="button" class="icon-btn tonal sm" aria-label="Nghe câu" onClick={() => speak(ko)}><Volume2 size={18} /></button>}
+        {answered && <SpeakButton text={ko} small label="Nghe câu" />}
       </div>
       <div class="options two">
         {options.map((opt, i) => {

@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks'
 import * as R from '../data/repo'
 import { updateSettings } from '../data/settings'
 import { setFlag } from '../data/user'
-import { Chip, Page, Progress } from '../ui/components'
+import { Chip, Page, WordFace } from '../ui/components'
 import { buildQuestions, QuestionView, type Question } from './questions'
 
 const PER_LEVEL = 5
@@ -25,7 +25,7 @@ export function Placement({ onDone, onBack }: { onDone: (level: number) => void;
     return (
       <Page title="Kết quả" onBack={onBack} footer={<button type="button" class="btn filled block lg" onClick={() => onDone(result)}>Bắt đầu từ TOPIK {result}</button>}>
         <div class="result">
-          <div class="emoji pop">🧭</div>
+          <WordFace text={`${result}급`} />
           <div class="headline">Nên bắt đầu từ TOPIK {result}</div>
           <p class="muted center">
             {result === 1 ? 'Học lại từ đầu cho chắc. Bài nào đã biết, bấm "Kiểm tra luôn" để qua nhanh.' : `Bạn đã vững phần lớn từ dưới TOPIK ${result}. Các cấp trước vẫn mở để xem lại lúc cần.`}
@@ -53,11 +53,9 @@ export function Placement({ onDone, onBack }: { onDone: (level: number) => void;
     setWrong(0)
   }
   return (
-    <Page title="Kiểm tra trình độ" onBack={onBack} footer={chosen === -1
+    <Page title="Kiểm tra trình độ" onBack={onBack} progress={{ at: (level - 1) * PER_LEVEL + index + (chosen === -1 ? 0 : 1), of: R.LEVELS.length * PER_LEVEL, count: `Cấp ${level}` }} footer={chosen === -1
       ? <button type="button" class="btn outlined block lg" onClick={() => answer(-2)}>Tôi không biết từ này</button>
       : <button type="button" class="btn filled block lg" onClick={next}>Tiếp tục</button>}>
-      <div class="row between label"><span>{R.levelName(level)}</span><span>Câu {index + 1}/{qs.length}</span></div>
-      <Progress value={((level - 1) * PER_LEVEL + index + 1) / (R.LEVELS.length * PER_LEVEL)} />
       <div class="step" key={`${level}-${index}`}>
         <QuestionView q={qs[index]} chosen={chosen === -2 ? qs[index].answerIndex : chosen} onChoose={answer} />
       </div>

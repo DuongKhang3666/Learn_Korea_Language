@@ -1,33 +1,36 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
-import { Check, Lightbulb, Volume2 } from 'lucide-preact'
+import { Check, ChevronRight, Drama, Lightbulb, Volume2 } from 'lucide-preact'
 import type { Situation } from '../data/content'
 import { finishFeedback } from '../data/feedback'
 import * as R from '../data/repo'
 import { speak, speakDialogue, stopSpeaking } from '../data/tts'
 import { userVersion } from '../data/user'
 import { XP } from '../data/xp'
-import { Card, Chip, Page, Progress, Rom, SpeakButton, TtsWarning } from '../ui/components'
+import { Card, Chip, Page, Rom, SaveButton, SpeakButton, TtsWarning, AnswerBar, CountUp, ResultHero } from '../ui/components'
+import { IconTile } from '../ui/icons'
 import { forget, nav, useKept } from '../ui/router'
 import { phraseQuestions, SentenceQuestionView, WrongList, type SQuestion } from './sentences'
 
-/** Danh sách tình huống giao tiếp, chia theo nhóm. */
-export function PhraseList() {
+/** Danh sách tình huống giao tiếp, chia theo nhóm. roleplay: mở phần đóng vai thay vì mẫu câu. */
+export function PhraseList({ roleplay = false }: { roleplay?: boolean }) {
   userVersion.value
   const list = R.situations()
   const groups = [...new Set(list.map((s) => s.grp))]
+  const done = roleplay ? R.dialogueDone : R.phrasesDone
+  const count = list.filter((s) => done(s.id)).length
   return (
-    <Page title="Giao tiếp">
-      <p class="muted">Mẫu câu dùng được ngay. Đã học {list.filter((s) => R.phrasesDone(s.id)).length}/{list.length} tình huống.</p>
+    <Page title={roleplay ? 'Đóng vai hội thoại' : 'Giao tiếp'}>
+      <p class="muted">{roleplay ? `App nói một vai, bạn nói vai còn lại. Đã xong ${count}/${list.length} hội thoại.` : `Mẫu câu dùng được ngay. Đã học ${count}/${list.length} tình huống.`}</p>
       {groups.map((g) => (
         <section key={g}>
           <h2 class="section-title">{g}</h2>
           <div class="grid2">
             {list.filter((s) => s.grp === g).map((s) => (
-              <Card key={s.id} class="situation" onClick={() => nav.go(`/phrases/${s.id}`)}>
-                <span class="situation-icon" aria-hidden="true">{s.icon}</span>
+              <Card key={s.id} class="situation" onClick={() => nav.go(`/${roleplay ? 'roleplay' : 'phrases'}/${s.id}`)}>
+                <IconTile name={s.icon} tone="secondary" />
                 <span class="title-s">{s.title}</span>
                 <span class="small muted" lang="ko">{s.titleKo}</span>
-                {R.phrasesDone(s.id) && <span class="situation-done"><Check size={16} aria-label="Đã học" /></span>}
+                {done(s.id) && <span class="situation-done"><Check size={16} aria-label="Đã học" /></span>}
               </Card>
             ))}
           </div>
@@ -63,12 +66,10 @@ export function PhrasePage({ id }: { id: number }) {
 
   if (st.phase === 'quiz') {
     return (
-      <Page title={s.title} onBack={() => set({ phase: 'read' })} footer={st.answered && (
-        <button type="button" class="btn filled block lg" onClick={next}>{st.index + 1 < st.questions.length ? 'Tiếp tục' : 'Xem kết quả'}</button>
-      )}>
-        <Progress value={(st.index + (st.answered ? 1 : 0)) / st.questions.length} />
-        <SentenceQuestionView key={st.index} q={st.questions[st.index]} answered={st.answered} chosen={st.chosen} reveal
-          onAnswer={(c, ok) => set({ chosen: c, answered: true, wrong: ok ? st.wrong : [...st.wrong, st.questions[st.index]] })} />
+      <Page title={s.title} onBack={() => set({ phase: 'read' })} progress={{ at: st.index + (st.answered ? 1 : 0), of: st.questions.length, count: `${st.index + 1}/${st.questions.length}` }}
+        footer={st.answered && <AnswerBar ok={!st.wrong.includes(st.questions[st.index])} label={st.index + 1 < st.questions.length ? 'Tiếp tục' : 'Xem kết quả'} onNext={next} />}>
+        <div class="step" key={st.index}><SentenceQuestionView q={st.questions[st.index]} answered={st.answered} chosen={st.chosen} reveal
+          onAnswer={(c, ok) => set({ chosen: c, answered: true, wrong: ok ? st.wrong : [...st.wrong, st.questions[st.index]] })} /></div>
       </Page>
     )
   }
@@ -78,11 +79,11 @@ export function PhrasePage({ id }: { id: number }) {
     return (
       <Page title={s.title} onBack={leave}>
         <div class="result">
-          <div class="emoji pop">{st.wrong.length ? '💬' : '🎉'}</div>
-          <div class="headline">Xong tình huống này!</div>
-          <div class="title-m">Đúng {st.questions.length - st.wrong.length}/{st.questions.length} câu{st.gained > 0 && ` · +${st.gained} XP`}</div>
+          <ResultHero right={st.questions.length - st.wrong.length} total={st.questions.length} title="Xong tình huống này" />
+          {st.gained > 0 && <div class="stat gold" style={{ alignSelf: 'stretch' }}><b>+<CountUp to={st.gained} /></b><span>XP</span></div>}
           <WrongList items={st.wrong} />
-          {following && <button type="button" class="btn filled block lg" onClick={() => { forget(`phrases-${id}`); nav.replace(`/phrases/${following.id}`) }}>Tiếp theo: {following.icon} {following.title}</button>}
+          {!R.dialogueDone(s.id) && <button type="button" class="btn filled block lg" onClick={() => nav.go(`/roleplay/${s.id}`)}><Drama size={20} /> Đóng vai hội thoại này</button>}
+          {following && <button type="button" class={`btn block lg ${R.dialogueDone(s.id) ? 'filled' : 'tonal'}`} onClick={() => { forget(`phrases-${id}`); nav.replace(`/phrases/${following.id}`) }}>Tiếp theo: {following.title}</button>}
           <button type="button" class="btn outlined block" onClick={() => set({ phase: 'read' })}>Xem lại mẫu câu</button>
           <button type="button" class="btn text block" onClick={leave}>Xong</button>
         </div>
@@ -97,9 +98,12 @@ function ReadPhrases({ s, onStart, onBack }: { s: Situation; onStart: () => void
   const [hide, setHide] = useState(false)
   const [shown, setShown] = useState<number[]>([])
   return (
-    <Page title={`${s.icon} ${s.title}`} onBack={onBack} footer={<button type="button" class="btn filled block lg" onClick={onStart}>Luyện các câu này</button>}>
+    <Page title={s.title} onBack={onBack} footer={<button type="button" class="btn filled block lg" onClick={onStart}>Luyện các câu này</button>}>
       <TtsWarning />
       {s.tip && <Card tone="secondary"><div class="row gap align-top"><Lightbulb size={20} /><div class="small grow">{s.tip}</div></div></Card>}
+      <Card tone="muted" onClick={() => nav.go(`/roleplay/${s.id}`)}>
+        <div class="row gap"><Drama size={22} /><div class="grow"><div class="title-s">Đóng vai hội thoại</div><div class="small muted">Dùng các câu này trong một cuộc nói chuyện</div></div><ChevronRight size={20} /></div>
+      </Card>
       <div class="row gap wrap-row">
         <Chip selected={hide} onClick={() => { setHide(!hide); setShown([]) }}>Ẩn nghĩa</Chip>
         <span class="grow" />
@@ -114,12 +118,13 @@ function ReadPhrases({ s, onStart, onBack }: { s: Situation; onStart: () => void
                 <Rom text={x.ko} class="small" />
                 <span class={`small block ${hide && !shown.includes(i) ? 'veiled' : ''}`}>{x.vi}</span>
               </button>
+              <SaveButton ko={x.ko} vi={x.vi} />
               <SpeakButton text={x.ko} small slow label="Nghe chậm" />
             </div>
           ))}
         </div>
       </Card>
-      <p class="small muted center">Chạm vào câu để nghe, bấm loa để nghe chậm.</p>
+      <p class="small muted center">Chạm vào câu để nghe, bấm loa để nghe chậm, bấm dấu trang để đưa câu vào lịch ôn.</p>
     </Page>
   )
 }

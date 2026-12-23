@@ -30,6 +30,9 @@ const { version } = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8
 export default defineConfig({
   // Đường dẫn tương đối: chạy được cả trên GitHub Pages lẫn trong app Android.
   base: './',
+  // Âm thanh tạm và bản Android có hàng chục nghìn file, theo dõi hết thì server treo.
+  server: { watch: { ignored: ['**/tools/.cache/**', '**/android/**', '**/dist/**'] } },
+  optimizeDeps: { entries: ['index.html'] },
   define: {
     __CONTENT_URL__: JSON.stringify(data.url),
     __CONTENT_GZ_SIZE__: String(data.size),
@@ -59,8 +62,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,wasm,png,svg,ico}'],
-        // File dữ liệu lớn do app tự quản lý trong Cache Storage.
+        globPatterns: ['**/*.{js,css,html,wasm,png,svg,ico,woff2}', 'audio/index.bin'],
+        // File dữ liệu lớn và âm thanh do app tự quản lý trong Cache Storage.
         globIgnores: ['data/**'],
         navigateFallback: 'index.html',
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,

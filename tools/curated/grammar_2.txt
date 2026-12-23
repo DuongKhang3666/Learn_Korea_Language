@@ -214,3 +214,80 @@ Khoảng thời gian **đã trôi qua kể từ khi** làm gì.
 - 한국에서 살면 좋겠어요. = Được sống ở Hàn thì tốt quá.
 - 시험을 잘 봤으면 좋겠어요. = Mong là tôi thi tốt.
 - 내일 눈이 오면 좋겠어요. = Ước gì mai có tuyết.
+## 237 | Kính ngữ bằng từ riêng: 께서, 께, 드리다 | N께서 · N께 · 드시다, 계시다, 주무시다
+Với người lớn, trợ từ cũng đổi: 이/가 → **께서**, 에게 → **께**. Một số động từ có từ kính ngữ riêng: 먹다 → **드시다**, 있다 → **계시다**, 자다 → **주무시다**, 주다 → **드리다** (mình đưa cho người trên).
+- 할머니께서 방에서 주무세요. = Bà đang ngủ trong phòng.
+- 선생님께 선물을 드렸어요. = Tôi đã tặng quà cho thầy.
+- 아버지는 지금 집에 안 계세요. = Bố tôi bây giờ không có nhà.
+## 238 | Muốn… không?: -(으)ㄹ래요? | V + (으)ㄹ래요(?)
+Hỏi hoặc nói **ý muốn** một cách thân mật. Không dùng với người trên trong hoàn cảnh trang trọng.
+- 커피 마실래요? = Uống cà phê không?
+- 저는 비빔밥 먹을래요. = Tôi ăn cơm trộn.
+- 우리 같이 영화 볼래요? = Mình đi xem phim cùng nhau không?
+## 239 | Nếu muốn… thì: -(으)려면 | V + (으)려면
+"**Muốn… thì**" (phải, nên). Vế sau thường là -아야 하다, -(으)세요, -(으)면 되다.
+- 시청에 가려면 몇 번 버스를 타야 돼요? = Muốn đến tòa thị chính phải đi xe buýt số mấy?
+- 한국어를 잘하려면 매일 연습해야 해요. = Muốn giỏi tiếng Hàn phải luyện tập mỗi ngày.
+- 기차를 타려면 지금 출발하세요. = Muốn kịp tàu thì hãy đi ngay bây giờ.
+## 240 | Cảm xúc của người khác: -아/어하다 | A + 아/어해요
+Tính từ cảm xúc (춥다, 무섭다, 싶다…) chỉ nói về **mình**. Nói về người thứ ba thì thêm **-아/어하다**.
+- 동생은 개를 무서워해요. = Em tôi sợ chó.
+- 친구가 한국에 가고 싶어 해요. = Bạn tôi muốn đi Hàn Quốc.
+- 아이가 새 옷을 좋아하고 기뻐했어요. = Đứa bé thích và vui vì áo mới.
+## 241 | Từ ai: 에게서/한테서 | N(người) + 에게서/한테서
+"**Từ** (ai đó)": nhận, nghe, học. 한테서 dùng khi nói. Với nơi chốn, tổ chức thì dùng 에서.
+- 친구한테서 선물을 받았어요. = Tôi nhận được quà từ bạn.
+- 선생님에게서 한국어를 배워요. = Tôi học tiếng Hàn từ cô giáo.
+- 어머니한테서 전화가 왔어요. = Mẹ tôi gọi điện đến.
+## 242 | Nói thân mật (반말) | V/A + 아/어 · N(이)야 · V + 자
+Bỏ **요**: 가요 → **가**. 이에요 → **(이)야**. 네/아니요 → **응/아니**. 저 → **나**. Chỉ dùng với bạn thân, người nhỏ tuổi.
+- 지금 뭐 해? = Đang làm gì đấy?
+- 나는 아직 학생이야. = Tớ vẫn còn là sinh viên.
+- 우리 내일 같이 가자. = Mai mình đi cùng nhau đi.
+- 응, 알았어. = Ừ, biết rồi.
+## 243 | Giải thích, chờ phản hồi: -는데요, -(으)ㄴ데요 | V + 는데요 · A + (으)ㄴ데요 · N인데요
+Đuôi câu nói **mềm, để ngỏ**: đưa thông tin rồi đợi người nghe đáp.
+- 지금 안 계시는데요. = Bây giờ anh ấy không có ở đây ạ.
+- 저는 처음 듣는데요. = Tôi mới nghe lần đầu đấy.
+- 여보세요, 저 민수인데요. = Alo, tôi là Min-su đây.
+## 244 | Bắt đầu: -기 시작하다 | V + 기 시작했어요
+"**Bắt đầu** (làm gì, xảy ra)".
+- 갑자기 비가 오기 시작했어요. = Trời bỗng bắt đầu mưa.
+- 작년부터 한국어를 배우기 시작했어요. = Tôi bắt đầu học tiếng Hàn từ năm ngoái.
+- 아기가 걷기 시작했어요. = Em bé bắt đầu biết đi.
+## 245 | Bất kỳ, chẳng… nào: 아무 | 아무 N도 + phủ định · 아무 N(이)나
+**아무 N도** + phủ định: chẳng… nào. **아무 N(이)나**: … nào cũng được.
+- 집에 아무도 없어요. = Trong nhà không có ai.
+- 저는 아무거나 다 잘 먹어요. = Tôi ăn gì cũng được.
+- 어제는 아무것도 안 했어요. = Hôm qua tôi chẳng làm gì cả.
+## 246 | Bất quy tắc 르, ㅎ, ㅅ | 빠르다 → 빨라요 · 하얗다 → 하얘요 · 낫다 → 나아요
+**르**: gặp 아/어 thì gấp đôi ㄹ (모르다 → 몰라요, 부르다 → 불러요).
+**ㅎ** (từ chỉ màu, 어떻다): mất ㅎ (빨갛다 → 빨간, 빨개요). **ㅅ**: mất ㅅ trước nguyên âm (짓다 → 지어요, 낫다 → 나아요).
+- 지하철이 버스보다 빨라요. = Tàu điện nhanh hơn xe buýt.
+- 얼굴이 왜 빨개요? = Sao mặt đỏ thế?
+- 약을 먹고 감기가 나았어요. = Uống thuốc rồi tôi khỏi cảm.
+## 247 | Từ đâu, đến chỗ ai: 에서부터, 에게로 | N(nơi chốn) + 에서부터 · N(người) + 에게로
+**에서부터** nhấn mạnh điểm xuất phát. **에게로** nhấn mạnh hướng về phía một người.
+- 집에서부터 학교까지 걸어서 가요. = Tôi đi bộ từ nhà đến trường.
+- 여기에서부터 사람이 많아요. = Từ chỗ này trở đi đông người.
+- 아이가 엄마에게로 뛰어갔어요. = Đứa bé chạy về phía mẹ.
+## 248 | Vào chỗ nào: 에다가 | N + 에다가
+Nhấn mạnh **chỗ đặt, chỗ thêm vào**. Hay rút gọn thành **에다**.
+- 이름을 여기에다가 쓰세요. = Hãy viết tên vào đây.
+- 책상 위에다가 가방을 놓았어요. = Tôi để cặp lên bàn.
+- 커피에다가 우유를 넣었어요. = Tôi cho sữa vào cà phê.
+## 249 | Danh từ hoá khi viết: -(으)ㅁ | V/A + (으)ㅁ
+Biến động từ, tính từ thành danh từ. Hay gặp trong **ghi chú, thông báo** và các từ quen: 꿈, 웃음, 슬픔, 도움.
+- 오늘 회의 있음. = Hôm nay có họp.
+- 도움이 필요하면 말해 주세요. = Nếu cần giúp đỡ thì hãy nói nhé.
+- 여기에 주차할 수 없음. = Không được đỗ xe ở đây.
+## 250 | Quy định bằng văn bản: -(으)ㄹ 것 | V + (으)ㄹ 것
+Đứng cuối câu để **ra chỉ dẫn, quy định** trên giấy tờ, bảng thông báo. Phủ định: **-지 말 것**.
+- 내일까지 숙제를 낼 것. = Nộp bài tập trước ngày mai.
+- 교실에서 음식을 먹지 말 것. = Không ăn uống trong lớp học.
+- 약은 식사 후에 먹을 것. = Uống thuốc sau bữa ăn.
+## 251 | Chắc là phải, hay là: -(으)ㄹ까 보다 | V + (으)ㄹ까 봐요
+Người nói **đang nghiêng về** một ý định nhưng chưa quyết hẳn.
+- 오늘은 집에서 쉴까 봐요. = Chắc hôm nay tôi nghỉ ở nhà.
+- 머리를 짧게 자를까 봐요. = Có lẽ tôi cắt tóc ngắn.
+- 너무 비싸서 다음에 살까 봐요. = Đắt quá, chắc để lần sau tôi mua.

@@ -3,12 +3,14 @@ import { daysSinceBackup, importJson, saveBackup } from '../data/backup'
 import { settings, updateSettings } from '../data/settings'
 import { isNative } from '../data/platform'
 import { setReminder } from '../data/reminder'
+import { audioReady } from '../data/audio'
 import { refreshVoice, speak, ttsStatus, ttsVoiceName, voiceList } from '../data/tts'
 import { persistent } from '../data/user'
 import { Card, Chip, Dialog, Page, Segmented, Slider, Switch, toast } from '../ui/components'
 import * as R from '../data/repo'
 import { answerFeedback } from '../data/feedback'
 import { nav } from '../ui/router'
+import { AudioPacks } from './AudioPacks'
 
 declare const __APP_VERSION__: string
 
@@ -68,20 +70,17 @@ export function Settings() {
       <h2 class="section-title">Phát âm</h2>
       <Card>
         <div>
-          {status === 'ready' && `✅ Sẵn sàng · ${ttsVoiceName.value}`}
-          {status === 'loading' && 'Đang tìm giọng đọc…'}
-          {status === 'missing' && '⚠️ Chưa có giọng tiếng Hàn'}
-          {status === 'unavailable' && '⚠️ Trình duyệt không hỗ trợ đọc văn bản'}
+          {audioReady() && !s.ttsVoice ? 'Giọng có sẵn của app' : status === 'ready' ? `Giọng của máy · ${ttsVoiceName.value}` : status === 'loading' ? 'Đang tìm giọng đọc…' : 'Chưa có giọng tiếng Hàn'}
         </div>
         <Switch label="Tự động phát âm" checked={s.autoPlayAudio} onChange={(v) => updateSettings({ autoPlayAudio: v })} />
         <Switch label="Âm báo và rung khi trả lời" checked={s.soundFx} onChange={(v) => { updateSettings({ soundFx: v }); answerFeedback(true) }} />
         <div>Tốc độ đọc: <b>{s.ttsRate.toFixed(1).replace('.', ',')}×</b></div>
         <Slider label="Tốc độ đọc" value={s.ttsRate} min={0.5} max={1.3} step={0.1} onInput={(v) => updateSettings({ ttsRate: Math.round(v * 10) / 10 })} />
-        {voiceList.value.length > 1 && (
+        {voiceList.value.length > 0 && (
           <>
             <div>Giọng đọc</div>
             <div class="chips">
-              <Chip selected={!s.ttsVoice} onClick={() => { updateSettings({ ttsVoice: '' }); refreshVoice() }}>Tự chọn</Chip>
+              <Chip selected={!s.ttsVoice} onClick={() => { updateSettings({ ttsVoice: '' }); refreshVoice(); speak('안녕하세요. 만나서 반갑습니다!') }}>Giọng của app</Chip>
               {voiceList.value.map((v) => (
                 <Chip key={v.name} selected={s.ttsVoice === v.name} onClick={() => { updateSettings({ ttsVoice: v.name }); refreshVoice(); speak('안녕하세요. 저는 한국어 선생님이에요.') }}>{v.label}</Chip>
               ))}
@@ -90,14 +89,19 @@ export function Settings() {
         )}
         <button type="button" class="btn outlined" onClick={() => speak('안녕하세요. 만나서 반갑습니다!')}>Nghe thử</button>
         <p class="small muted">
-          Thiếu giọng? iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Hàn → tải "Yuna" (bản Nâng cao nghe tự nhiên hơn).
-          Android: cài giọng Tiếng Hàn cho "Dịch vụ lời nói của Google".
+          Từ và câu trong giáo trình đã có sẵn âm thanh (giọng do máy tạo). Từ ngoài giáo trình và câu bạn tự gõ thì đọc bằng giọng tiếng Hàn của máy, nếu có.
+          Cài thêm giọng cho máy: iPhone vào Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Hàn → tải "Yuna" (bản Nâng cao nghe tự nhiên hơn).
+          Android cài giọng Tiếng Hàn cho "Dịch vụ lời nói của Google".
         </p>
       </Card>
+
+      <AudioPacks />
 
       <h2 class="section-title">Giao diện</h2>
       <Card>
         <Segmented value={s.theme} options={[{ id: 0, label: 'Theo máy' }, { id: 1, label: 'Sáng' }, { id: 2, label: 'Tối' }]} onChange={(v) => updateSettings({ theme: v })} />
+        <Switch label="Giảm chuyển động" checked={s.reduceMotion} onChange={(v) => updateSettings({ reduceMotion: v })} />
+        <p class="small muted">Bật khi thấy hiệu ứng gây xao nhãng hoặc chóng mặt. Nếu máy đã bật giảm chuyển động thì app tự theo.</p>
       </Card>
 
       <h2 class="section-title">Dữ liệu</h2>
@@ -128,11 +132,11 @@ export function Settings() {
 
       <h2 class="section-title">Nguồn dữ liệu</h2>
       <p class="small muted">
-        Từ vựng, nghĩa, ví dụ và từ điển: 한국어기초사전 (Từ điển tiếng Hàn cơ bản) của Viện Quốc ngữ Hàn Quốc (CC BY-SA 2.0 KR) ·
-        Tần suất từ: FrequencyWords (CC BY-SA 4.0) · Âm Hán Việt: Wiktionary (CC BY-SA), Unicode Unihan · Ôn tập: thuật toán FSRS-5.
+        Danh mục từ và ngữ pháp theo cấp: 국제 통용 한국어 표준 교육과정, bản 11/2020, của Viện Quốc ngữ Hàn Quốc (KOGL loại 1) · Cấu trúc đề thi: NIIED · Nghĩa, ví dụ và từ điển: 한국어기초사전 (Từ điển tiếng Hàn cơ bản) của Viện Quốc ngữ Hàn Quốc (CC BY-SA 2.0 KR) ·
+        Tần suất từ: FrequencyWords (CC BY-SA 4.0) · Âm Hán Việt: Wiktionary (CC BY-SA), Unicode Unihan · Ôn tập: thuật toán FSRS-5 · Phông chữ: Be Vietnam Pro (OFL 1.1) · Icon: Lucide (ISC) · Âm thanh: giọng máy tạo bằng mô hình Supertonic 3 của Supertone (OpenRAIL-M).
       </p>
       <p class="small muted">
-        Cấp TOPIK của từ là xếp hạng tham khảo theo cấp độ của từ điển và tần suất sử dụng, không phải danh sách chính thức.
+        TOPIK không công bố danh sách từ riêng, nên cấp của từ theo danh mục trên chỉ mang tính tham khảo. Câu hỏi thi thử do app soạn, không phải đề đã thi.
         Bài ngữ pháp, bài đọc và các câu có bản dịch được biên soạn riêng cho app.
       </p>
       <p class="small muted center">Phiên bản {__APP_VERSION__}</p>

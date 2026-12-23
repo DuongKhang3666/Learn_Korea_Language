@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'preact/hooks'
-import { Check, Undo2, Volume2 } from 'lucide-preact'
+import { useEffect, useRef, useState } from 'preact/hooks'
+import { Check, ChevronDown, Undo2, X } from 'lucide-preact'
 import { formatInterval, type Card as SrsCard } from '../data/fsrs'
 import { checkTyped, initials } from '../data/hangul'
 import * as R from '../data/repo'
-import { effectiveMode, REVIEW_MODES, settings, updateSettings, type ReviewMode } from '../data/settings'
+import { effectiveMode, motionOn, REVIEW_MODES, settings, updateSettings, type ReviewMode } from '../data/settings'
 import { speak } from '../data/tts'
-import { Card, shortMeaning, TtsWarning, WordDetails, WordFace } from '../ui/components'
+import { Card, ListenButton, Progress, ResultHero, shortMeaning, TtsWarning, WordDetails, WordFace } from '../ui/components'
 import { nav, useKept } from '../ui/router'
 
 type Verdict = ReturnType<typeof checkTyped>
@@ -29,6 +29,10 @@ const RATINGS = [
 export function Review() {
   const [st, set] = useKept<ReviewState>('review', () => ({ queue: [], current: null, revealed: false, done: 0, previews: [], loaded: false, last: null, typed: null, hint: false }))
   const [menu, setMenu] = useState(false)
+  /** Mức vừa chọn, trong lúc thẻ bay đi (Quên/Khó sang trái, Được/Dễ sang phải). */
+  const [leaving, setLeaving] = useState(0)
+  const timer = useRef(0)
+  useEffect(() => () => clearTimeout(timer.current), [])
   const mode = settings.value.reviewMode
 
   const advance = (queue: Entry[], extra: Partial<ReviewState> = {}) => {
@@ -48,6 +52,14 @@ export function Review() {
     // Thẻ còn trong bước học (vài phút) được hỏi lại ngay trong phiên này.
     if (R.isShortStep(updated)) queue.splice(Math.min(queue.length, 3 + Math.floor(queue.length / 3)), 0, { card: updated, item: cur.item })
     advance(queue, { done: st.done + 1, last: cur })
+  }
+
+  /** Thẻ bay đi rồi mới sang thẻ sau; bấm thêm trong lúc đó không tính. */
+  const choose = (rating: number) => {
+    if (timer.current) return
+    if (!motionOn()) return rate(rating)
+    setLeaving(rating)
+    timer.current = window.setTimeout(() => { timer.current = 0; setLeaving(0); rate(rating); window.scrollTo(0, 0) }, 160)
   }
 
   /** Hoàn tác: trả thẻ về như trước khi đánh giá và hỏi lại thẻ đó. */
@@ -82,7 +94,7 @@ export function Review() {
       if (!st.current || (e.target as HTMLElement).tagName === 'INPUT') return
       if (!st.revealed && typing) return
       if (!st.revealed && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); set({ revealed: true }) }
-      else if (st.revealed && ['1', '2', '3', '4'].includes(e.key)) rate(Number(e.key))
+      else if (st.revealed && ['1', '2', '3', '4'].includes(e.key)) choose(Number(e.key))
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -98,7 +110,7 @@ export function Review() {
         {st.last && <button type="button" class="icon-btn" aria-label="Hoàn tác" title="Hoàn tác" onClick={undo}><Undo2 size={22} /></button>}
         <div class="menu-wrap">
           <button type="button" class="btn text" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
-            {REVIEW_MODES.find((m) => m.id === mode)!.label} ▾
+            {REVIEW_MODES.find((m) => m.id === mode)!.label} <ChevronDown size={16} />
           </button>
           {menu && (
             <div class="menu" role="menu">
@@ -114,13 +126,15 @@ export function Review() {
             </div>
           )}
         </div>
+        {cur && <Progress value={st.done / Math.max(1, st.done + remaining)} />}
       </header>
+      {menu && <div style={{ position: 'fixed', inset: 0, zIndex: 9 }} onClick={() => setMenu(false)} />}
 
       {!cur ? <Finished done={st.done} onReload={reload} /> : (
         <>
           <main class="page-body">
             <TtsWarning />
-            <Card class={`review-card ${st.revealed ? '' : 'front'}`} onClick={st.revealed || typing ? undefined : () => set({ revealed: true })}>
+            <Card key={`${cur.item.key}-${cur.card.reps}-${st.revealed}`} class={`review-card ${st.revealed ? 'back' : 'front'} ${remaining > 1 ? 'more' : ''} ${leaving ? (leaving <= 2 ? 'leaving left' : 'leaving right') : ''}`} onClick={st.revealed || typing ? undefined : () => set({ revealed: true })}>
               {!st.revealed ? (
                 <>
                   <Front item={cur.item} mode={curMode} hint={st.hint} onHint={() => set({ hint: true })} />
@@ -140,7 +154,7 @@ export function Review() {
             ) : (
               <div class="ratings">
                 {RATINGS.map((r, i) => (
-                  <button type="button" key={r.cls} class={`rating ${r.cls}`} onClick={() => rate(i + 1)}>
+                  <button type="button" key={r.cls} class={`rating ${r.cls}`} onClick={() => choose(i + 1)}>
                     <span class="title-s">{r.label}</span>
                     {st.previews[i] !== undefined && <span class="tiny">{formatInterval(st.previews[i])}</span>}
                   </button>
@@ -166,9 +180,7 @@ function Front({ item, mode, hint, onHint }: { item: R.StudyItem; mode: ReviewMo
     </div>
   )
   return (
-    <span class="icon-btn tonal xl" role="button" aria-label="Nghe lại" onClick={(e) => { e.stopPropagation(); speak(item.word) }}>
-      <Volume2 size={48} />
-    </span>
+    <ListenButton sound={item.word} />
   )
 }
 
@@ -187,17 +199,16 @@ function AnswerInput({ onSubmit }: { onSubmit: (s: string) => void }) {
 }
 
 function TypedResult({ input, verdict, target }: { input: string; verdict: Verdict; target: string }) {
-  if (verdict === 'OK') return <div class="title-s center accent-ok typed-result">✓ Đúng: <span lang="ko">{input}</span></div>
+  if (verdict === 'OK') return <div class="title-s center accent-ok typed-result"><Check class="mark" size={18} /> Đúng: <span lang="ko">{input}</span></div>
   if (verdict === 'NEAR') return <div class="title-s center accent-near typed-result">Gần đúng: <span lang="ko">{input} → {target}</span> · nên chọn Khó hoặc Quên</div>
-  return <div class="title-s center accent-error typed-result">✗ Bạn gõ: <span lang="ko">{input} → {target}</span> · nên chọn Quên</div>
+  return <div class="title-s center accent-error typed-result"><X class="mark" size={18} /> Bạn gõ: <span lang="ko">{input} → {target}</span> · nên chọn Quên</div>
 }
 
 function Finished({ done, onReload }: { done: number; onReload: () => void }) {
   const next = R.nextLesson()
   return (
     <main class="page-body result">
-      <div class="emoji">{done > 0 ? '🎉' : '☕'}</div>
-      <div class="title-l center">{done > 0 ? `Xong! Bạn đã ôn ${done} lượt.` : 'Chưa có từ nào cần ôn'}</div>
+      {done > 0 ? <ResultHero title={`Xong! Bạn đã ôn ${done} lượt`} /> : <div class="title-l center mt12">Chưa có từ nào cần ôn</div>}
       <p class="muted center">Từ sắp quên sẽ tự xuất hiện ở đây đúng lúc. Trong lúc chờ, hãy học thêm từ mới hoặc luyện tập.</p>
       {next && (
         <button type="button" class="btn filled block" onClick={() => nav.go(`/lesson/${next.level}/${next.lesson}`)}>

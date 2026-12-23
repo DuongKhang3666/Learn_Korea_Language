@@ -1,4 +1,5 @@
 import { effect, signal } from '@preact/signals'
+import { isNative } from './platform'
 
 export type ReviewMode = 'KO_TO_VI' | 'VI_TO_KO' | 'LISTEN' | 'MIXED'
 export const REVIEW_MODES: { id: ReviewMode; label: string }[] = [
@@ -15,6 +16,8 @@ export interface AppSettings {
   ttsVoice: string
   /** 0 = theo hệ thống, 1 = sáng, 2 = tối. */
   theme: number
+  /** Tắt chuyển động trong app (máy đã bật giảm chuyển động thì luôn tắt). */
+  reduceMotion: boolean
   autoPlayAudio: boolean
   showHanViet: boolean
   /** Hiện phiên âm La-tinh (Revised Romanization). */
@@ -42,6 +45,7 @@ const DEFAULTS: AppSettings = {
   ttsRate: 0.9,
   ttsVoice: '',
   theme: 0,
+  reduceMotion: false,
   autoPlayAudio: true,
   showHanViet: true,
   showRom: true,
@@ -73,14 +77,31 @@ export function updateSettings(patch: Partial<AppSettings>) {
   settings.value = { ...settings.value, ...patch }
 }
 
+/** Theo dõi một thiết lập của máy (nền tối, giảm chuyển động). */
+function media(query: string) {
+  if (typeof matchMedia === 'undefined') return signal(false) // khi chạy test
+  const m = matchMedia(query)
+  const on = signal(m.matches)
+  m.addEventListener?.('change', () => { on.value = m.matches })
+  return on
+}
+const systemDark = media('(prefers-color-scheme: dark)')
+const systemReduce = media('(prefers-reduced-motion: reduce)')
+
 effect(() => {
   const s = settings.value
   try { localStorage.setItem(KEY, JSON.stringify(s)) } catch { /* bỏ qua */ }
+  const dark = s.theme === 2 || (s.theme === 0 && systemDark.value)
   const root = document.documentElement
-  if (s.theme === 1) root.dataset.theme = 'light'
-  else if (s.theme === 2) root.dataset.theme = 'dark'
-  else delete root.dataset.theme
+  root.dataset.theme = dark ? 'dark' : 'light'
+  root.dataset.motion = s.reduceMotion || systemReduce.value ? 'off' : 'on'
+  document.querySelector?.('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim() || '#f1f5f7')
+  // Chữ trên thanh trạng thái Android phải ngược màu với nền app, kể cả khi app khác chế độ của máy.
+  if (isNative) void import('@capacitor/core').then(({ SystemBars, SystemBarsStyle }) => SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light })).catch(() => {})
 })
+
+/** App đang cho phép chuyển động. */
+export const motionOn = () => document.documentElement.dataset.motion !== 'off'
 
 /**
  * Chế độ Trộn: mỗi lượt ôn của một thẻ hỏi một chiều khác nhau. Chọn theo mã thẻ + số lần đã ôn

@@ -274,6 +274,154 @@
 - Ngủ trưa
 - Xem phim với bạn
 - Giặt giày
+## 117 | 제 방 | Phòng của tôi
+제 방은 작지만 깨끗해요. = Phòng của tôi nhỏ nhưng sạch.
+방에는 침대하고 책상이 있어요. = Trong phòng có giường và bàn học.
+책상 위에는 컴퓨터가 있어요. = Trên bàn có máy tính.
+창문 옆에는 작은 꽃이 있어요. = Cạnh cửa sổ có một chậu hoa nhỏ.
+저는 매일 아침 꽃에 물을 줘요. = Sáng nào tôi cũng tưới nước cho hoa.
+저녁에는 방에서 음악을 들어요. = Buổi tối tôi nghe nhạc trong phòng.
+저는 제 방을 아주 좋아해요. = Tôi rất thích phòng của mình.
+? Trên bàn có gì?
+* Máy tính
+- Bông hoa
+- Ti vi
+- Cái đồng hồ
+? Buổi tối người viết làm gì trong phòng?
+* Nghe nhạc
+- Tưới hoa
+- Xem phim
+- Nấu ăn
+## 118 | 시장에 가요 | Đi chợ
+토요일 아침에 어머니하고 시장에 가요. = Sáng thứ bảy tôi đi chợ với mẹ.
+시장에는 사람이 정말 많아요. = Chợ rất đông người.
+우리는 먼저 채소를 사요. = Chúng tôi mua rau trước.
+그리고 생선 가게에 가요. = Rồi đến hàng cá.
+어머니는 생선을 두 마리 사요. = Mẹ mua hai con cá.
+저는 떡볶이를 먹고 싶어요. = Tôi muốn ăn tteokbokki.
+어머니가 떡볶이를 사 주셨어요. = Mẹ mua tteokbokki cho tôi.
+시장 음식은 싸고 맛있어요. = Đồ ăn ở chợ vừa rẻ vừa ngon.
+? Họ đi chợ khi nào?
+* Sáng thứ bảy
+- Chiều thứ bảy
+- Sáng chủ nhật
+- Tối thứ sáu
+? Mẹ mua gì ở hàng cá?
+* Hai con cá
+- Ba con cá
+- Một con cá
+- Rau
+## 119 | 한국어 수업 | Lớp tiếng Hàn
+저는 월요일부터 금요일까지 한국어를 배워요. = Tôi học tiếng Hàn từ thứ hai đến thứ sáu.
+수업은 아홉 시에 시작해요. = Lớp bắt đầu lúc chín giờ.
+우리 반에는 학생이 열 명 있어요. = Lớp tôi có mười học sinh.
+중국 사람도 있고 일본 사람도 있어요. = Có người Trung Quốc, cũng có người Nhật.
+선생님은 친절하고 재미있어요. = Cô giáo tử tế và vui tính.
+한국어 발음은 조금 어려워요. = Phát âm tiếng Hàn hơi khó.
+그렇지만 매일 연습하면 좋아져요. = Nhưng luyện tập mỗi ngày thì sẽ khá lên.
+? Lớp có bao nhiêu học sinh?
+* 10
+- 9
+- 12
+- 5
+? Người viết thấy điều gì hơi khó?
+* Phát âm
+- Ngữ pháp
+- Viết chữ
+- Nghe
+## 120 | 공원에서 | Ở công viên
+우리 집 근처에 큰 공원이 있어요. = Gần nhà tôi có một công viên lớn.
+아침에는 할아버지, 할머니가 운동하세요. = Buổi sáng các ông các bà tập thể dục.
+오후에는 아이들이 놀아요. = Buổi chiều bọn trẻ chơi đùa.
+저는 저녁에 공원에서 걸어요. = Buổi tối tôi đi bộ ở công viên.
+어제는 공원에서 옆집 아주머니를 만났어요. = Hôm qua tôi gặp cô hàng xóm ở công viên.
+우리는 같이 걸으면서 이야기했어요. = Chúng tôi vừa đi bộ vừa nói chuyện.
+봄에는 꽃이 많이 피어서 더 예뻐요. = Mùa xuân hoa nở nhiều nên đẹp hơn.
+? Người viết đi bộ ở công viên khi nào?
+* Buổi tối
+- Buổi sáng
+- Buổi trưa
+- Buổi chiều
+? Hôm qua người viết gặp ai?
+* Cô hàng xóm
+- Bà nội
+- Bạn học
+- Cô giáo
+## 121 | 아침을 안 먹었어요 | Chưa ăn sáng
+민수: 배고파요. 아침을 안 먹었어요. = Đói quá. Tôi chưa ăn sáng.
+란: 왜 안 먹었어요? = Sao bạn không ăn?
+민수: 늦게 일어났어요. = Tôi dậy muộn.
+란: 저한테 빵이 있어요. 드세요. = Tôi có bánh mì này. Bạn ăn đi.
+민수: 고마워요. 그런데 란 씨는요? = Cảm ơn bạn. Còn Lan thì sao?
+란: 저는 집에서 밥을 먹었어요. = Tôi ăn cơm ở nhà rồi.
+민수: 그럼 제가 점심을 살게요. = Vậy để tôi mời bữa trưa.
+란: 좋아요. 비빔밥을 먹고 싶어요. = Được đấy. Tôi muốn ăn cơm trộn.
+? Vì sao Min-su chưa ăn sáng?
+* Vì dậy muộn
+- Vì không đói
+- Vì không có tiền
+- Vì bị đau bụng
+? Ai mời bữa trưa?
+* Min-su
+- Lan
+- Mẹ của Lan
+- Không ai mời
+## 122 | 감기에 걸렸어요 | Bị cảm
+어제 비를 맞았어요. = Hôm qua tôi bị mưa ướt.
+그래서 오늘 감기에 걸렸어요. = Vì vậy hôm nay tôi bị cảm.
+머리도 아프고 목도 아파요. = Tôi đau đầu, đau cả họng.
+오늘은 회사에 안 갔어요. = Hôm nay tôi không đến công ty.
+약국에서 약을 샀어요. = Tôi mua thuốc ở hiệu thuốc.
+약을 먹고 오래 잤어요. = Tôi uống thuốc rồi ngủ thật lâu.
+친구가 전화해서 "빨리 나으세요"라고 했어요. = Bạn gọi điện bảo tôi "mau khỏe nhé".
+내일은 회사에 가고 싶어요. = Ngày mai tôi muốn đi làm.
+? Vì sao người viết bị cảm?
+* Vì hôm qua bị mưa ướt
+- Vì ăn đồ lạnh
+- Vì ngủ ít
+- Vì mặc ít áo
+? Hôm nay người viết đã làm gì?
+* Mua thuốc, uống rồi ngủ
+- Đi làm
+- Đi bệnh viện khám
+- Đi gặp bạn
+## 123 | 버스 안에서 | Trên xe buýt
+저는 매일 버스를 타고 회사에 가요. = Ngày nào tôi cũng đi xe buýt đến công ty.
+버스에는 항상 사람이 많아요. = Trên xe lúc nào cũng đông.
+오늘은 자리가 하나 있었어요. = Hôm nay có một chỗ trống.
+저는 자리에 앉아서 책을 읽었어요. = Tôi ngồi xuống đọc sách.
+다음 정류장에서 할머니가 타셨어요. = Đến bến sau, một bà cụ lên xe.
+저는 "여기 앉으세요"라고 했어요. = Tôi nói "Mời bà ngồi đây ạ".
+할머니가 웃으면서 "고마워요"라고 하셨어요. = Bà cười và nói "Cảm ơn cháu".
+기분이 좋은 아침이었어요. = Đó là một buổi sáng vui vẻ.
+? Người viết làm gì khi ngồi trên xe?
+* Đọc sách
+- Nghe nhạc
+- Ngủ
+- Gọi điện
+? Người viết đã làm gì khi bà cụ lên xe?
+* Nhường chỗ
+- Mang đồ giúp
+- Hỏi đường
+- Xuống xe
+## 124 | 베트남 음식을 소개해요 | Giới thiệu món Việt Nam
+저는 베트남 음식을 소개하고 싶어요. = Tôi muốn giới thiệu món ăn Việt Nam.
+베트남에는 맛있는 음식이 많아요. = Việt Nam có nhiều món ngon.
+쌀국수는 한국 사람도 좋아해요. = Phở thì người Hàn cũng thích.
+반미는 빵에 고기하고 채소를 넣은 음식이에요. = Bánh mì là món bánh kẹp thịt và rau.
+아침에 반미하고 커피를 많이 먹어요. = Buổi sáng nhiều người ăn bánh mì và uống cà phê.
+베트남 커피는 아주 진하고 달아요. = Cà phê Việt Nam rất đậm và ngọt.
+베트남에 오면 꼭 먹어 보세요. = Đến Việt Nam nhất định phải ăn thử nhé.
+? Bánh mì được miêu tả thế nào?
+* Bánh kẹp thịt và rau
+- Món nước có thịt
+- Cơm trộn rau
+- Bánh ngọt ăn với cà phê
+? Cà phê Việt Nam thế nào?
+* Đậm và ngọt
+- Nhạt và đắng
+- Chua
+- Lạnh và nhạt
 ## 201 | 한국의 사계절 | Bốn mùa ở Hàn Quốc
 한국에는 봄, 여름, 가을, 겨울 사계절이 있습니다. = Hàn Quốc có bốn mùa xuân, hạ, thu, đông.
 봄에는 날씨가 따뜻하고 꽃이 많이 핍니다. 사람들은 꽃구경을 하러 갑니다. = Mùa xuân ấm áp và hoa nở nhiều. Mọi người đi ngắm hoa.
@@ -532,6 +680,152 @@
 - Bảy giờ tối mai
 - Trưa ngày kia
 - Cuối tuần
+## 216 | 제주도 여행 | Du lịch đảo Jeju
+지난 방학에 친구들과 제주도에 갔다 왔어요. = Kỳ nghỉ vừa rồi tôi đi đảo Jeju với các bạn.
+서울에서 비행기로 한 시간쯤 걸렸어요. = Từ Seoul đi máy bay mất khoảng một tiếng.
+첫째 날에는 바다에서 사진을 많이 찍었어요. = Ngày đầu chúng tôi chụp nhiều ảnh ở biển.
+둘째 날에는 한라산에 올라가려고 했는데 비가 왔어요. = Ngày thứ hai định leo núi Hallasan thì trời mưa.
+그래서 산에 가는 대신 박물관을 구경했어요. = Vì vậy chúng tôi đi xem bảo tàng thay vì leo núi.
+저녁에는 유명한 흑돼지를 먹었는데 정말 맛있었어요. = Buổi tối chúng tôi ăn thịt lợn đen nổi tiếng, ngon tuyệt.
+다음에는 날씨가 좋을 때 다시 가고 싶어요. = Lần sau tôi muốn quay lại khi thời tiết đẹp.
+? Vì sao họ không leo núi Hallasan?
+* Vì trời mưa
+- Vì quá mệt
+- Vì hết vé
+- Vì đến muộn
+? Buổi tối họ ăn gì?
+* Thịt lợn đen
+- Hải sản
+- Mì lạnh
+- Gà rán
+## 217 | 분리수거 | Phân loại rác
+한국에서는 쓰레기를 나누어서 버려야 해요. = Ở Hàn Quốc phải phân loại rác khi vứt.
+종이, 플라스틱, 유리, 캔은 따로 모아요. = Giấy, nhựa, thủy tinh, lon thì gom riêng.
+음식물 쓰레기는 음식물 쓰레기봉투에 넣어요. = Rác thức ăn cho vào túi rác thức ăn.
+다른 쓰레기는 종량제 봉투에 버려요. = Rác khác bỏ vào túi rác tính phí.
+이 봉투는 슈퍼나 편의점에서 살 수 있어요. = Túi này mua được ở siêu thị hoặc cửa hàng tiện lợi.
+저는 처음에 잘 몰라서 실수를 많이 했어요. = Lúc đầu tôi không rõ nên nhầm nhiều.
+지금은 익숙해져서 어렵지 않아요. = Bây giờ quen rồi nên không khó nữa.
+? Túi rác tính phí mua ở đâu?
+* Siêu thị hoặc cửa hàng tiện lợi
+- Bưu điện
+- Ngân hàng
+- Phòng bảo vệ
+? Lúc đầu người viết thế nào?
+* Hay nhầm vì không rõ
+- Làm đúng ngay
+- Không vứt rác
+- Nhờ người khác vứt
+## 218 | 새 휴대폰 | Điện thoại mới
+직원: 어서 오세요. 휴대폰 보러 오셨어요? = Xin mời vào. Anh/chị xem điện thoại ạ?
+란: 네, 지금 쓰는 게 너무 오래돼서요. = Vâng, cái tôi đang dùng cũ quá rồi.
+직원: 사진을 자주 찍으세요? = Chị có hay chụp ảnh không?
+란: 네, 카메라가 좋은 게 필요해요. = Có, tôi cần máy có camera tốt.
+직원: 그럼 이 제품이 인기가 많아요. = Vậy mẫu này được ưa chuộng ạ.
+란: 좋은데 좀 비싸네요. 더 싼 건 없어요? = Tốt nhưng hơi đắt. Có cái rẻ hơn không?
+직원: 작년 모델은 십만 원 싸요. 카메라는 거의 같아요. = Mẫu năm ngoái rẻ hơn một trăm nghìn won. Camera gần như giống nhau.
+란: 그럼 그걸로 할게요. = Vậy tôi lấy cái đó.
+? Lan cần điện thoại thế nào?
+* Có camera tốt
+- Có màn hình lớn
+- Nhẹ
+- Pin lâu
+? Cuối cùng Lan chọn máy nào?
+* Mẫu năm ngoái
+- Mẫu mới nhất
+- Máy cũ đã qua sử dụng
+- Không mua
+## 219 | 추석 | Trung thu
+추석은 음력 팔월 십오 일이에요. = Chuseok là ngày 15 tháng 8 âm lịch.
+설날과 함께 한국에서 가장 큰 명절이에요. = Cùng với Tết, đây là ngày lễ lớn nhất ở Hàn Quốc.
+추석이 되면 많은 사람들이 고향에 내려가요. = Đến Chuseok, nhiều người về quê.
+그래서 고속도로가 아주 많이 막혀요. = Vì vậy đường cao tốc tắc rất nặng.
+가족들이 모여서 송편을 만들어 먹어요. = Cả nhà quây quần làm bánh songpyeon ăn.
+송편을 예쁘게 만들면 예쁜 아이를 낳는다고 해요. = Người ta nói nặn songpyeon đẹp thì sẽ sinh con xinh.
+밤에는 둥근 달을 보면서 소원을 빌어요. = Ban đêm mọi người ngắm trăng tròn và cầu ước.
+? Vì sao đường cao tốc tắc?
+* Vì nhiều người về quê
+- Vì trời mưa
+- Vì có lễ hội trên đường
+- Vì sửa đường
+? Ban đêm người ta làm gì?
+* Ngắm trăng và cầu ước
+- Bắn pháo hoa
+- Đi chợ đêm
+- Hát karaoke
+## 220 | 도서관 카드 만들기 | Làm thẻ thư viện
+란: 책을 빌리고 싶은데 어떻게 해야 돼요? = Tôi muốn mượn sách thì phải làm thế nào ạ?
+직원: 먼저 회원 카드를 만드셔야 돼요. = Trước hết chị phải làm thẻ thành viên.
+란: 외국인도 만들 수 있어요? = Người nước ngoài làm được không ạ?
+직원: 네, 외국인 등록증만 있으면 돼요. = Được, chỉ cần có thẻ người nước ngoài.
+란: 한 번에 몇 권까지 빌릴 수 있어요? = Mỗi lần mượn được mấy quyển ạ?
+직원: 다섯 권까지 이 주 동안 빌릴 수 있어요. = Tối đa năm quyển trong hai tuần.
+란: 늦게 돌려주면 어떻게 돼요? = Nếu trả muộn thì sao ạ?
+직원: 늦은 날만큼 책을 못 빌려요. = Trễ bao nhiêu ngày thì không được mượn bấy nhiêu ngày.
+? Người nước ngoài cần gì để làm thẻ?
+* Thẻ người nước ngoài
+- Hộ chiếu và ảnh
+- Tiền cọc
+- Thư giới thiệu
+? Nếu trả sách muộn thì sao?
+* Không được mượn trong số ngày đã trễ
+- Phải trả tiền phạt
+- Bị hủy thẻ
+- Phải mua lại sách
+## 221 | 요리 수업 | Lớp học nấu ăn
+요즘 저는 토요일마다 요리를 배우러 다녀요. = Dạo này thứ bảy nào tôi cũng đi học nấu ăn.
+지난주에는 잡채를 만들었어요. = Tuần trước chúng tôi làm miến trộn.
+먼저 당근과 양파를 얇게 썰어서 볶았어요. = Đầu tiên thái mỏng cà rốt và hành tây rồi xào.
+그다음에 당면을 삶아서 간장과 설탕을 넣었어요. = Sau đó luộc miến rồi cho xì dầu và đường.
+마지막으로 모두 섞고 참기름을 넣었어요. = Cuối cùng trộn tất cả và thêm dầu mè.
+제가 만든 잡채가 조금 짰지만 선생님은 잘했다고 하셨어요. = Miến tôi làm hơi mặn nhưng cô khen làm tốt.
+이번 주말에는 가족에게 만들어 주려고 해요. = Cuối tuần này tôi định làm cho gia đình ăn.
+? Miến trộn của người viết thế nào?
+* Hơi mặn
+- Quá ngọt
+- Nhạt
+- Bị cháy
+? Cuối tuần này người viết định làm gì?
+* Nấu cho gia đình
+- Đi ăn nhà hàng
+- Học món mới
+- Mời cô giáo đến nhà
+## 222 | 잠이 안 와요 | Không ngủ được
+요즘 밤에 잠이 잘 안 와요. = Dạo này ban đêm tôi khó ngủ.
+침대에 누워서 휴대폰을 보다가 두 시에 잔 적도 있어요. = Có hôm tôi nằm xem điện thoại đến tận hai giờ mới ngủ.
+그러면 다음 날 수업 시간에 너무 졸려요. = Thế là hôm sau trong giờ học buồn ngủ lắm.
+친구가 자기 전에 따뜻한 우유를 마셔 보라고 했어요. = Bạn bảo tôi thử uống sữa ấm trước khi ngủ.
+그리고 오후에는 커피를 마시지 말라고 했어요. = Và bảo đừng uống cà phê buổi chiều.
+어제부터 휴대폰을 책상 위에 두고 잤어요. = Từ hôm qua tôi để điện thoại trên bàn rồi mới ngủ.
+신기하게도 금방 잠이 들었어요. = Lạ thật, tôi ngủ thiếp đi ngay.
+? Bạn khuyên uống gì trước khi ngủ?
+* Sữa ấm
+- Trà
+- Nước lạnh
+- Cà phê
+? Từ hôm qua người viết đã làm gì?
+* Để điện thoại trên bàn rồi ngủ
+- Tắt đèn sớm
+- Uống thuốc ngủ
+- Tập thể dục
+## 223 | 벚꽃 축제 | Lễ hội hoa anh đào
+지훈: 이번 주말에 벚꽃 축제에 갈래요? = Cuối tuần này đi lễ hội hoa anh đào không?
+란: 좋아요. 그런데 사람이 많지 않을까요? = Được. Nhưng có đông quá không?
+지훈: 오후에는 많으니까 아침 일찍 가요. = Chiều đông lắm nên mình đi sáng sớm nhé.
+란: 몇 시에 만나면 좋을까요? = Gặp nhau mấy giờ thì được?
+지훈: 여덟 시에 여의나루역에서 만나요. = Tám giờ gặp ở ga Yeouinaru.
+란: 제가 김밥을 만들어 갈게요. = Tôi sẽ làm gimbap mang theo.
+지훈: 와, 그럼 저는 과일하고 음료수를 가져갈게요. = Ồ, vậy tôi mang hoa quả và đồ uống.
+? Vì sao họ đi sáng sớm?
+* Vì buổi chiều đông người
+- Vì buổi chiều có mưa
+- Vì lễ hội chỉ mở buổi sáng
+- Vì chiều Lan bận
+? Lan sẽ mang gì?
+* Gimbap
+- Hoa quả
+- Đồ uống
+- Bánh ngọt
 ## 301 | 배달 문화 | Văn hóa giao đồ ăn
 한국은 배달 문화가 발달한 나라이다. = Hàn Quốc là nước có văn hóa giao hàng phát triển.
 스마트폰만 있으면 언제 어디서나 음식을 주문할 수 있다. = Chỉ cần có điện thoại thông minh là gọi được đồ ăn mọi lúc mọi nơi.
@@ -736,6 +1030,147 @@
 - Quá mệt mỏi
 - Tốn thời gian
 - Không có ích
+## 313 | 세탁소에 맡긴 코트 | Chiếc áo khoác gửi tiệm giặt
+지난주에 아끼는 코트를 세탁소에 맡겼다. = Tuần trước tôi gửi chiếc áo khoác yêu thích ở tiệm giặt.
+그런데 찾으러 가 보니 단추가 하나 없었다. = Nhưng khi đến lấy thì thiếu một chiếc cúc.
+주인아저씨는 처음부터 없었던 것 같다고 하셨다. = Ông chủ bảo hình như từ đầu đã không có.
+다행히 나는 맡기기 전에 찍어 둔 사진이 있었다. = May là tôi có tấm ảnh chụp sẵn trước khi gửi.
+사진을 보여 드리자 아저씨는 바로 사과하셨다. = Tôi vừa cho xem ảnh thì ông xin lỗi ngay.
+그리고 비슷한 단추를 찾아서 무료로 달아 주셨다. = Rồi ông tìm chiếc cúc tương tự và đơm miễn phí.
+그 후로 나는 비싼 옷을 맡길 때마다 사진을 찍는다. = Từ đó, cứ gửi quần áo đắt tiền là tôi chụp ảnh.
+? Nhờ đâu vấn đề được giải quyết?
+* Tấm ảnh chụp trước khi gửi
+- Hóa đơn
+- Lời kể của nhân viên
+- Camera trong tiệm
+? Ông chủ đã làm gì?
+* Đơm cúc miễn phí
+- Trả lại tiền
+- Mua áo mới
+- Từ chối chịu trách nhiệm
+## 314 | 카풀 | Đi chung xe
+우리 회사는 지하철역에서 멀어서 출퇴근이 불편하다. = Công ty tôi xa ga tàu điện nên đi làm bất tiện.
+그래서 얼마 전부터 같은 동네에 사는 동료와 차를 같이 탄다. = Vì vậy dạo gần đây tôi đi chung xe với đồng nghiệp cùng khu.
+기름값은 반씩 내기 때문에 돈도 절약된다. = Tiền xăng chia đôi nên cũng tiết kiệm.
+처음에는 할 말이 없어서 조금 어색했다. = Lúc đầu không có gì để nói nên hơi ngượng.
+하지만 매일 이야기하다 보니 좋은 친구가 되었다. = Nhưng ngày nào cũng nói chuyện nên thành bạn tốt.
+한 사람이 늦으면 둘 다 지각하기 때문에 시간도 잘 지키게 되었다. = Một người muộn thì cả hai cùng muộn nên chúng tôi cũng đúng giờ hơn.
+? Tiền xăng tính thế nào?
+* Chia đôi
+- Chủ xe trả hết
+- Công ty trả
+- Thay nhau mỗi tháng
+? Vì sao họ đúng giờ hơn?
+* Vì một người muộn thì cả hai muộn
+- Vì sếp nhắc
+- Vì đường bớt tắc
+- Vì nhà gần công ty
+## 315 | 외국인 노래 대회 | Cuộc thi hát cho người nước ngoài
+지난달에 우리 구에서 외국인 노래 대회가 열렸다. = Tháng trước quận tôi tổ chức cuộc thi hát cho người nước ngoài.
+나는 구경만 하려고 했는데 친구가 몰래 내 이름을 썼다. = Tôi chỉ định đi xem nhưng bạn tôi lén ghi tên tôi.
+무대에 올라가자마자 머릿속이 하얘졌다. = Vừa lên sân khấu, đầu tôi trống rỗng.
+첫 부분의 가사를 잊어버렸지만 관객들이 같이 불러 주었다. = Tôi quên lời đoạn đầu nhưng khán giả hát cùng.
+그 덕분에 용기를 내서 끝까지 부를 수 있었다. = Nhờ vậy tôi lấy hết can đảm hát đến cuối.
+상은 못 받았지만 그날은 한국 생활 중 가장 행복한 날이었다. = Tuy không được giải, đó là ngày hạnh phúc nhất trong thời gian tôi sống ở Hàn Quốc.
+? Vì sao người viết tham gia cuộc thi?
+* Bạn lén đăng ký tên
+- Tự đăng ký
+- Trường yêu cầu
+- Muốn có tiền thưởng
+? Khi người viết quên lời, chuyện gì xảy ra?
+* Khán giả hát cùng
+- Bị loại ngay
+- Bạn lên hát thay
+- Nhạc bị tắt
+## 316 | 동네 책방 | Hiệu sách trong khu phố
+우리 동네에 작은 책방이 새로 생겼다. = Khu tôi mới có một hiệu sách nhỏ.
+큰 서점과 달리 책이 많지는 않지만 분위기가 따뜻하다. = Khác hiệu sách lớn, ở đây không nhiều sách nhưng không khí ấm cúng.
+주인은 손님에게 어떤 책을 좋아하는지 물어보고 어울리는 책을 골라 준다. = Chủ tiệm hỏi khách thích sách gì rồi chọn cuốn phù hợp.
+한 달에 한 번은 작가를 초대해서 이야기를 듣는 모임도 연다. = Mỗi tháng một lần còn mời nhà văn đến trò chuyện.
+인터넷으로 사면 더 싸지만 나는 일부러 이곳에서 책을 산다. = Mua trên mạng rẻ hơn nhưng tôi cố ý mua sách ở đây.
+이런 가게가 오래 남아 있었으면 좋겠기 때문이다. = Vì tôi mong những cửa hàng thế này còn mãi.
+? Chủ hiệu sách làm gì cho khách?
+* Hỏi sở thích rồi chọn sách phù hợp
+- Giảm giá cho khách quen
+- Giao sách tận nhà
+- Pha cà phê miễn phí
+? Vì sao người viết mua sách ở đây dù đắt hơn?
+* Muốn cửa hàng tồn tại lâu dài
+- Vì gần công ty
+- Vì được tặng quà
+- Vì không biết mua trên mạng
+## 317 | 계단 오르기 | Đi thang bộ
+요즘 나는 엘리베이터 대신 계단을 이용한다. = Dạo này tôi đi thang bộ thay thang máy.
+우리 집은 칠 층이라서 처음에는 올라갈 때마다 숨이 찼다. = Nhà tôi ở tầng bảy nên lúc đầu lần nào lên cũng thở dốc.
+하지만 한 달쯤 지나자 다리에 힘이 생기는 것을 느꼈다. = Nhưng khoảng một tháng sau tôi thấy chân khỏe lên.
+따로 운동할 시간이 없는 사람에게 좋은 방법이다. = Đây là cách tốt cho người không có thời gian tập riêng.
+다만 무릎이 아픈 사람은 내려갈 때 조심해야 한다. = Có điều người đau đầu gối phải cẩn thận khi đi xuống.
+내려갈 때는 엘리베이터를 타는 것이 낫다고 한다. = Nghe nói lúc xuống nên đi thang máy thì hơn.
+? Sau khoảng một tháng có gì thay đổi?
+* Chân khỏe lên
+- Giảm mười cân
+- Đầu gối đau
+- Chán và bỏ
+? Người đau đầu gối nên làm gì?
+* Đi thang máy khi xuống
+- Đi thang bộ nhanh hơn
+- Chạy bộ thay thế
+- Không ra khỏi nhà
+## 318 | 할머니의 문자 | Tin nhắn của bà
+할머니는 일흔이 넘어서 한글을 배우셨다. = Bà tôi ngoài bảy mươi mới học chữ Hangeul.
+어렸을 때 집이 가난해서 학교에 못 다니셨기 때문이다. = Vì hồi nhỏ nhà nghèo, bà không được đi học.
+처음에는 자기 이름을 쓰는 데도 한참 걸리셨다. = Lúc đầu chỉ viết tên mình bà cũng mất rất lâu.
+어느 날 할머니에게서 처음으로 문자가 왔다. = Một hôm lần đầu tiên tôi nhận được tin nhắn của bà.
+"밥 먹엇니? 사랑한다." 맞춤법은 틀렸지만 눈물이 났다. = "Ăn cơm chưa? Bà yêu cháu." Sai chính tả nhưng tôi ứa nước mắt.
+나는 그 문자를 지우지 않고 지금까지 간직하고 있다. = Tôi không xóa mà giữ tin nhắn ấy đến giờ.
+배움에는 늦은 나이가 없다는 것을 할머니에게서 배웠다. = Tôi học được từ bà rằng không bao giờ là quá muộn để học.
+? Vì sao hồi nhỏ bà không đi học?
+* Vì nhà nghèo
+- Vì bị ốm
+- Vì trường quá xa
+- Vì không thích học
+? Bài đọc muốn nói điều gì?
+* Học lúc nào cũng không muộn
+- Nhắn tin phải đúng chính tả
+- Người già không nên dùng điện thoại
+- Học chữ rất dễ
+## 319 | 면접 실수 | Sai sót khi phỏng vấn
+지훈: 어제 면접은 어땠어요? = Buổi phỏng vấn hôm qua thế nào?
+란: 큰 실수를 했어요. 회사 이름을 잘못 말했거든요. = Tôi mắc lỗi lớn. Tôi nói nhầm tên công ty.
+지훈: 어머, 그래서 어떻게 했어요? = Ôi, rồi bạn làm thế nào?
+란: 바로 사과하고 긴장해서 그랬다고 솔직하게 말했어요. = Tôi xin lỗi ngay và thành thật nói là do căng thẳng.
+지훈: 면접관이 뭐라고 했어요? = Người phỏng vấn nói gì?
+란: 웃으면서 물을 한 잔 주시더라고요. = Họ cười và rót cho tôi cốc nước.
+지훈: 그럼 괜찮을지도 몰라요. 솔직한 게 좋잖아요. = Vậy có khi lại ổn. Thành thật là tốt mà.
+란: 저도 그랬으면 좋겠어요. = Tôi cũng mong thế.
+? Lan đã mắc lỗi gì?
+* Nói nhầm tên công ty
+- Đến muộn
+- Quên hồ sơ
+- Mặc sai trang phục
+? Người phỏng vấn phản ứng ra sao?
+* Cười và rót nước cho Lan
+- Tức giận
+- Kết thúc phỏng vấn
+- Không nói gì
+## 320 | 택시에 두고 내린 가방 | Chiếc túi để quên trên taxi
+어젯밤에 택시에 가방을 두고 내렸다. = Tối qua tôi để quên túi trên taxi.
+가방 안에는 노트북과 여권이 들어 있었다. = Trong túi có laptop và hộ chiếu.
+너무 놀라서 어떻게 해야 할지 몰랐다. = Tôi hoảng quá không biết phải làm sao.
+친구가 카드로 계산했으면 카드 회사에 전화해 보라고 했다. = Bạn bảo nếu trả bằng thẻ thì gọi thử công ty thẻ.
+카드 회사에서 택시 회사 번호를 알려 주었다. = Công ty thẻ cho tôi số của hãng taxi.
+삼십 분 후에 기사님이 가방을 들고 집 앞까지 와 주셨다. = Ba mươi phút sau, bác tài mang túi đến tận trước nhà.
+감사해서 돈을 드리려고 했지만 끝까지 받지 않으셨다. = Tôi cảm kích muốn biếu tiền nhưng bác nhất định không nhận.
+? Người viết tìm lại được túi nhờ gọi cho đâu trước?
+* Công ty thẻ
+- Cảnh sát
+- Đại sứ quán
+- Đài phát thanh
+? Bác tài đã làm gì khi được biếu tiền?
+* Không nhận
+- Nhận một nửa
+- Nhận và cảm ơn
+- Xin thêm
 ## 401 | 혼자 사는 사람들 | Những người sống một mình
 최근 한국에서는 혼자 사는 사람이 빠르게 늘고 있다. = Gần đây ở Hàn Quốc, số người sống một mình tăng nhanh.
 조사에 따르면 세 가구 중 한 가구 이상이 1인 가구라고 한다. = Theo khảo sát, cứ ba hộ thì có hơn một hộ là hộ một người.
@@ -921,6 +1356,131 @@
 - Không nên mắc sai lầm
 - Phát minh cần nhiều tiền
 - Giấy ghi chú rất cần thiết
+## 412 | 무인 가게 | Cửa hàng không người bán
+요즘 주인이 없는 무인 가게가 빠르게 늘고 있다. = Dạo này cửa hàng không người bán tăng rất nhanh.
+손님은 물건을 고른 뒤 기계로 직접 계산한다. = Khách chọn hàng rồi tự thanh toán bằng máy.
+가게 주인은 인건비를 아낄 수 있고 손님은 이십사 시간 이용할 수 있다. = Chủ tiết kiệm chi phí nhân công, khách mua được suốt 24 giờ.
+반면에 기계 사용이 서툰 노인들은 불편을 겪는다. = Ngược lại, người già không quen dùng máy thì gặp bất tiện.
+계산하지 않고 물건을 가져가는 사람이 있다는 것도 문제이다. = Có người lấy hàng mà không trả tiền cũng là vấn đề.
+편리함이 커질수록 서로에 대한 믿음이 더 중요해진다. = Càng tiện lợi, lòng tin lẫn nhau càng quan trọng.
+기술만으로는 해결할 수 없는 부분이 남아 있는 셈이다. = Có thể nói vẫn còn những điều chỉ công nghệ thì không giải quyết được.
+? Ai gặp bất tiện với cửa hàng này?
+* Người già không quen dùng máy
+- Học sinh
+- Chủ cửa hàng
+- Người đi làm ban đêm
+? Tác giả cho rằng điều gì ngày càng quan trọng?
+* Lòng tin lẫn nhau
+- Giá rẻ
+- Tốc độ thanh toán
+- Quảng cáo
+## 413 | 비 오는 날의 파전 | Bánh hành ngày mưa
+한국 사람들은 비가 오면 파전과 막걸리를 떠올린다. = Trời mưa là người Hàn nghĩ đến bánh hành và rượu gạo.
+그 이유에 대해서는 여러 가지 이야기가 있다. = Có nhiều cách giải thích lý do.
+빗소리가 기름에 전을 부치는 소리와 비슷하기 때문이라는 말이 유명하다. = Nổi tiếng nhất là vì tiếng mưa giống tiếng rán bánh trong dầu.
+옛날 농부들이 비가 와서 일을 쉴 때 집에 있는 재료로 만들어 먹었다는 설도 있다. = Cũng có thuyết cho rằng ngày xưa nông dân nghỉ việc vì mưa đã làm món này từ nguyên liệu sẵn có.
+실제로 비가 오는 날에는 파전 재료의 판매량이 늘어난다고 한다. = Nghe nói thực tế ngày mưa lượng bán nguyên liệu làm bánh hành tăng lên.
+날씨가 입맛까지 바꾸는 것을 보면 음식은 기억과 깊이 연결되어 있는 듯하다. = Thời tiết đổi cả khẩu vị cho thấy món ăn dường như gắn chặt với ký ức.
+? Tiếng mưa được ví với tiếng gì?
+* Tiếng rán bánh trong dầu
+- Tiếng rót rượu
+- Tiếng nước sôi
+- Tiếng thái rau
+? Ngày mưa thì chuyện gì xảy ra?
+* Bán được nhiều nguyên liệu làm bánh hành
+- Quán ăn đóng cửa
+- Giá rượu gạo giảm
+- Nông dân ra đồng
+## 414 | 거절하는 연습 | Tập từ chối
+나는 오랫동안 부탁을 거절하지 못하는 사람이었다. = Suốt thời gian dài tôi là người không biết từ chối.
+싫다고 말하면 상대방이 나를 미워할까 봐 두려웠다. = Tôi sợ nói không thì người ta sẽ ghét mình.
+그러다 보니 정작 내 일을 할 시간이 없어졌다. = Thế rồi chính tôi không còn thời gian làm việc của mình.
+어느 날 용기를 내어 "이번에는 어려울 것 같아요"라고 말했다. = Một hôm tôi lấy can đảm nói "Lần này có lẽ khó ạ".
+놀랍게도 상대방은 "괜찮아요"라고 하며 웃었다. = Ngạc nhiên thay, người kia cười bảo "Không sao đâu".
+거절은 상대를 미워하는 것이 아니라 나를 지키는 것이다. = Từ chối không phải là ghét người khác mà là bảo vệ mình.
+이제 나는 할 수 있는 일과 할 수 없는 일을 분명히 말하려고 노력한다. = Giờ tôi cố nói rõ việc làm được và không làm được.
+? Trước đây vì sao người viết không từ chối?
+* Sợ bị ghét
+- Muốn được khen
+- Có nhiều thời gian
+- Thích giúp người
+? Theo người viết, từ chối là gì?
+* Bảo vệ bản thân
+- Ghét người khác
+- Thiếu lịch sự
+- Trốn việc
+## 415 | 종이책과 전자책 | Sách giấy và sách điện tử
+전자책이 나왔을 때 종이책은 곧 사라질 것이라고 예상한 사람이 많았다. = Khi sách điện tử ra đời, nhiều người đoán sách giấy sẽ sớm biến mất.
+전자책은 가볍고 수백 권을 한꺼번에 가지고 다닐 수 있다. = Sách điện tử nhẹ và mang theo được hàng trăm cuốn một lúc.
+글자 크기를 바꿀 수 있어서 눈이 나쁜 사람에게도 편리하다. = Đổi được cỡ chữ nên tiện cho cả người mắt kém.
+그러나 종이책의 판매는 예상만큼 줄지 않았다. = Nhưng doanh số sách giấy không giảm như dự đoán.
+종이를 넘기는 느낌과 책장에 꽂아 두는 즐거움 때문이다. = Đó là nhờ cảm giác lật trang và niềm vui xếp sách lên giá.
+내용을 기억하는 데에는 종이책이 더 낫다는 연구 결과도 있다. = Cũng có nghiên cứu cho rằng sách giấy giúp nhớ nội dung tốt hơn.
+결국 둘은 경쟁하는 대신 서로의 부족한 점을 채워 주고 있다. = Rốt cuộc hai loại bổ sung chỗ thiếu của nhau thay vì cạnh tranh.
+? Theo một nghiên cứu, sách giấy tốt hơn ở điểm nào?
+* Ghi nhớ nội dung
+- Giá rẻ
+- Tiện mang theo
+- Bảo vệ mắt
+? Kết luận của bài là gì?
+* Hai loại sách bổ sung cho nhau
+- Sách giấy sẽ biến mất
+- Sách điện tử thất bại
+- Nên chỉ đọc sách giấy
+## 416 | 단골손님 | Khách quen
+작은 식당을 하는 이 씨에게는 매일 점심을 먹으러 오는 할아버지가 있었다. = Ông Lee mở một quán ăn nhỏ, có một cụ ông ngày nào cũng đến ăn trưa.
+할아버지는 항상 같은 자리에 앉아 된장찌개를 시켰다. = Cụ luôn ngồi cùng một chỗ và gọi canh tương đậu.
+그런데 어느 날부터 할아버지가 보이지 않았다. = Nhưng rồi một hôm không thấy cụ đâu nữa.
+걱정이 된 이 씨는 수소문한 끝에 할아버지가 입원했다는 사실을 알게 되었다. = Lo lắng, ông Lee hỏi thăm khắp nơi mới biết cụ nhập viện.
+그는 된장찌개를 싸서 병원으로 찾아갔다. = Ông gói canh tương đậu rồi đến bệnh viện.
+할아버지는 "자네 덕분에 혼자라는 생각이 안 드네"라며 눈물을 흘렸다. = Cụ rơi nước mắt nói "Nhờ anh mà tôi không thấy mình cô đơn".
+이 씨에게도 할아버지는 이미 손님이 아니라 가족이었다. = Với ông Lee, cụ từ lâu đã không phải khách mà là người nhà.
+? Vì sao cụ ông không đến quán nữa?
+* Vì nhập viện
+- Vì chuyển nhà
+- Vì giận chủ quán
+- Vì quán đóng cửa
+? Ông Lee mang gì đến bệnh viện?
+* Canh tương đậu
+- Hoa quả
+- Hoa
+- Tiền
+## 417 | 사투리의 매력 | Sức hút của tiếng địa phương
+한국은 작은 나라이지만 지역마다 말이 조금씩 다르다. = Hàn Quốc là nước nhỏ nhưng mỗi vùng nói hơi khác nhau.
+부산 사투리는 억양이 강해서 처음 들으면 싸우는 것처럼 들리기도 한다. = Tiếng Busan ngữ điệu mạnh, mới nghe có khi tưởng đang cãi nhau.
+제주도 말은 다른 지역 사람들이 거의 알아듣지 못할 정도이다. = Tiếng Jeju thì người vùng khác hầu như không hiểu.
+예전에는 서울에 오면 사투리를 고치려는 사람이 많았다. = Trước đây nhiều người lên Seoul thì cố sửa giọng quê.
+표준어를 써야 세련되어 보인다고 생각했기 때문이다. = Vì họ nghĩ phải nói tiếng chuẩn thì mới trông sành điệu.
+그러나 요즘은 드라마의 영향으로 사투리를 매력으로 느끼는 사람이 늘었다. = Nhưng dạo này nhờ phim truyền hình, nhiều người thấy tiếng địa phương có sức hút.
+사투리에는 그 지역의 역사와 정이 담겨 있다. = Tiếng địa phương chứa đựng lịch sử và tình cảm của vùng đất ấy.
+? Tiếng vùng nào người nơi khác hầu như không hiểu?
+* Jeju
+- Busan
+- Seoul
+- Daegu
+? Vì sao nay nhiều người thích tiếng địa phương?
+* Nhờ ảnh hưởng của phim truyền hình
+- Vì trường học dạy
+- Vì dễ học hơn
+- Vì người Seoul dùng nhiều
+## 418 | 자전거 도시 | Thành phố xe đạp
+한 도시가 도심의 차도를 줄이고 자전거 길을 넓히기로 했다. = Một thành phố quyết định thu hẹp đường ô tô ở trung tâm và mở rộng đường xe đạp.
+처음에는 상인들의 반대가 심했다. = Ban đầu giới buôn bán phản đối dữ dội.
+차가 못 들어오면 손님이 줄어들 것이라고 걱정했기 때문이다. = Vì họ lo ô tô không vào được thì khách sẽ giảm.
+그런데 일 년 뒤 조사해 보니 결과는 예상과 반대였다. = Nhưng khảo sát sau một năm cho kết quả ngược với dự đoán.
+천천히 지나가는 사람이 많아지면서 가게에 들르는 손님도 늘어난 것이다. = Nhiều người đi qua chậm rãi hơn nên khách ghé cửa hàng cũng tăng.
+공기가 깨끗해지고 교통사고가 줄어든 것은 물론이다. = Không khí sạch hơn và tai nạn giao thông giảm là đương nhiên.
+변화를 두려워하기보다 먼저 시험해 보는 자세가 필요하다. = Cần có thái độ thử nghiệm trước thay vì sợ thay đổi.
+? Vì sao giới buôn bán phản đối?
+* Sợ khách giảm
+- Sợ ồn ào
+- Sợ thuế tăng
+- Sợ mất đất
+? Kết quả sau một năm thế nào?
+* Khách ghé cửa hàng tăng
+- Cửa hàng đóng cửa hàng loạt
+- Tai nạn tăng
+- Không có gì thay đổi
 ## 501 | 인공 지능과 일자리 | Trí tuệ nhân tạo và việc làm
 인공 지능 기술이 빠르게 발전하면서 우리의 일자리에도 큰 변화가 나타나고 있다. = Công nghệ trí tuệ nhân tạo phát triển nhanh đang tạo ra thay đổi lớn trong việc làm của chúng ta.
 단순하고 반복적인 업무는 이미 기계가 대신하고 있다. = Những công việc đơn giản, lặp lại đã được máy móc thay thế.
@@ -1056,6 +1616,96 @@
 - Học lại đại học
 - Tự mở công ty
 - Đi du học
+## 509 | 선택의 역설 | Nghịch lý lựa chọn
+우리는 선택할 수 있는 것이 많을수록 행복할 것이라고 믿는다. = Chúng ta tin càng có nhiều lựa chọn thì càng hạnh phúc.
+그러나 한 실험은 이러한 믿음이 사실과 다를 수 있음을 보여 준다. = Nhưng một thí nghiệm cho thấy niềm tin ấy có thể không đúng.
+연구진은 가게에 잼을 여섯 종류만 놓았을 때와 스물네 종류를 놓았을 때를 비교했다. = Nhóm nghiên cứu so sánh khi cửa hàng bày sáu loại mứt và khi bày hai mươi bốn loại.
+많은 종류를 놓았을 때 구경하는 사람은 더 많았지만 실제로 산 사람은 훨씬 적었다. = Khi bày nhiều loại, người xem đông hơn nhưng người mua thật lại ít hơn hẳn.
+선택지가 지나치게 많으면 비교하는 데 지쳐 결정을 미루게 되기 때문이다. = Vì quá nhiều lựa chọn khiến người ta mệt mỏi khi so sánh rồi trì hoãn quyết định.
+게다가 고른 뒤에도 다른 것이 더 좋지 않았을까 하는 후회가 남기 쉽다. = Hơn nữa, chọn xong rồi vẫn dễ tiếc nuối, biết đâu cái khác tốt hơn.
+때로는 선택의 폭을 스스로 줄이는 것이 만족에 이르는 길이다. = Đôi khi tự thu hẹp lựa chọn mới là con đường đến sự hài lòng.
+? Khi bày 24 loại mứt, chuyện gì xảy ra?
+* Người xem nhiều nhưng người mua ít
+- Người mua nhiều hơn hẳn
+- Không ai ghé xem
+- Doanh thu tăng gấp đôi
+? Tác giả khuyên điều gì?
+* Tự thu hẹp lựa chọn
+- Luôn so sánh thật kỹ
+- Mua thật nhiều loại
+- Nhờ người khác chọn
+## 510 | 멍때리기 대회 | Cuộc thi ngồi thẫn thờ
+서울에서는 해마다 아무것도 하지 않는 사람을 뽑는 이색 대회가 열린다. = Ở Seoul hằng năm có cuộc thi lạ, tìm ra người không làm gì cả.
+참가자는 정해진 시간 동안 휴대폰을 보거나 잠을 자서도 안 된다. = Trong thời gian quy định, người thi không được xem điện thoại, cũng không được ngủ.
+그저 멍하니 앉아 가장 안정된 심장 박동을 유지하는 사람이 우승한다. = Ai chỉ ngồi thẫn thờ và giữ nhịp tim ổn định nhất thì thắng.
+우스워 보이지만 이 대회에는 분명한 뜻이 담겨 있다. = Trông buồn cười nhưng cuộc thi có ý nghĩa rõ ràng.
+쉬지 않고 무언가를 해야만 가치 있다고 여기는 사회에 질문을 던지는 것이다. = Đó là đặt câu hỏi với một xã hội coi phải làm gì đó không ngừng mới có giá trị.
+뇌과학자들도 멍하게 있는 동안 뇌가 정보를 정리한다고 설명한다. = Các nhà khoa học não bộ cũng giải thích rằng lúc thẫn thờ, não sắp xếp lại thông tin.
+아무것도 하지 않는 시간은 낭비가 아니라 회복인 셈이다. = Có thể nói thời gian không làm gì không phải lãng phí mà là hồi phục.
+? Người thắng cuộc được chọn theo tiêu chí nào?
+* Nhịp tim ổn định nhất
+- Ngủ lâu nhất
+- Ngồi yên không chớp mắt
+- Kể chuyện hay nhất
+? Theo các nhà khoa học, lúc thẫn thờ não làm gì?
+* Sắp xếp thông tin
+- Ngừng hoạt động
+- Quên bớt ký ức
+- Tạo ra căng thẳng
+## 511 | 음식 배달과 쓰레기 | Giao đồ ăn và rác thải
+배달 음식이 일상이 되면서 일회용 용기 쓰레기가 급격히 늘었다. = Khi đồ ăn giao tận nơi thành chuyện thường ngày, rác hộp dùng một lần tăng vọt.
+한 사람이 한 끼를 시켜도 용기가 대여섯 개씩 나오기 일쑤이다. = Một người gọi một bữa cũng thường ra năm sáu cái hộp.
+재활용하면 된다고 생각하기 쉽지만 음식물이 묻은 용기는 대부분 태워진다. = Dễ nghĩ cứ tái chế là xong, nhưng hộp dính thức ăn phần lớn bị đốt.
+이에 일부 도시에서는 여러 번 쓸 수 있는 그릇에 배달하는 사업을 시작했다. = Vì vậy một số thành phố bắt đầu dự án giao bằng bát đĩa dùng nhiều lần.
+식사 후 문 앞에 내놓으면 업체가 거두어 씻는 방식이다. = Ăn xong để trước cửa thì đơn vị dịch vụ thu về rửa.
+비용이 더 들지만 이용자들의 만족도는 높은 편이다. = Tốn kém hơn nhưng người dùng khá hài lòng.
+편리함의 대가를 누가 치를 것인지 이제는 함께 고민할 때이다. = Đã đến lúc cùng suy nghĩ ai sẽ trả giá cho sự tiện lợi.
+? Hộp dính thức ăn phần lớn được xử lý thế nào?
+* Bị đốt
+- Được tái chế
+- Được rửa và dùng lại
+- Được trả lại quán
+? Dự án mới của một số thành phố là gì?
+* Giao bằng bát đĩa dùng nhiều lần
+- Cấm giao đồ ăn
+- Tăng phí giao hàng
+- Phát túi rác miễn phí
+## 512 | 외래어와 우리말 | Từ ngoại lai và tiếng Hàn
+한국어에는 버스, 커피처럼 외국에서 들어온 말이 많다. = Tiếng Hàn có nhiều từ du nhập như "beoseu", "keopi".
+새로운 물건과 함께 들어온 말은 자연스럽게 자리를 잡는다. = Từ đi kèm đồ vật mới thì tự nhiên bén rễ.
+문제는 이미 우리말이 있는데도 굳이 외국어를 쓰는 경우이다. = Vấn đề là khi đã có từ thuần Hàn mà vẫn cố dùng tiếng nước ngoài.
+관공서의 안내문에까지 어려운 외국어가 쓰이면서 뜻을 모르는 노인들이 불편을 겪는다. = Cả thông báo của cơ quan nhà nước cũng dùng từ ngoại khó hiểu khiến người già bất tiện.
+그렇다고 해서 모든 외래어를 억지로 바꾸는 것이 답은 아니다. = Nhưng cố thay hết từ ngoại lai cũng không phải là lời giải.
+널리 쓰이지 않는 말은 만들어도 곧 잊히기 마련이다. = Từ không được dùng rộng rãi thì có đặt ra cũng sớm bị quên.
+중요한 것은 듣는 사람이 이해할 수 있는 말을 고르는 배려이다. = Điều quan trọng là sự quan tâm, chọn lời mà người nghe hiểu được.
+? Tác giả coi trường hợp nào là vấn đề?
+* Đã có từ Hàn mà vẫn dùng tiếng nước ngoài
+- Dùng từ "beoseu", "keopi"
+- Người trẻ đặt từ mới
+- Dịch hết từ ngoại lai
+? Điều quan trọng nhất theo tác giả là gì?
+* Chọn lời người nghe hiểu được
+- Cấm từ ngoại lai
+- Học nhiều ngoại ngữ
+- Đặt thật nhiều từ mới
+## 513 | 실패 박물관 | Bảo tàng thất bại
+어느 나라에는 실패한 제품만 모아 전시하는 박물관이 있다. = Có một nước có bảo tàng chỉ trưng bày sản phẩm thất bại.
+유명한 회사가 막대한 비용을 들였지만 외면당한 물건들이 가득하다. = Ở đó đầy những thứ mà công ty nổi tiếng tốn bao tiền nhưng bị thị trường quay lưng.
+관람객은 웃으며 구경하다가 어느새 생각에 잠긴다. = Khách vừa xem vừa cười rồi lúc nào không hay chìm vào suy nghĩ.
+성공한 제품의 뒤에는 이런 실패가 수없이 있었음을 깨닫게 되기 때문이다. = Vì họ nhận ra phía sau sản phẩm thành công là vô số thất bại như thế.
+실패를 숨기기만 하는 조직은 같은 잘못을 되풀이할 수밖에 없다. = Tổ chức chỉ biết giấu thất bại thì không tránh khỏi lặp lại sai lầm.
+반대로 실패를 기록하고 나누는 조직은 그것을 자산으로 삼는다. = Ngược lại, tổ chức ghi lại và chia sẻ thất bại sẽ biến nó thành tài sản.
+넘어진 자리를 부끄러워하기보다 표시해 두는 용기가 필요하다. = Cần can đảm đánh dấu chỗ mình vấp ngã thay vì xấu hổ vì nó.
+? Bảo tàng này trưng bày gì?
+* Sản phẩm thất bại
+- Phát minh thành công
+- Đồ cổ
+- Tranh của trẻ em
+? Tổ chức nào sẽ lặp lại sai lầm?
+* Tổ chức giấu thất bại
+- Tổ chức ghi lại thất bại
+- Tổ chức nhỏ
+- Tổ chức mới thành lập
 ## 601 | 말의 무게 | Sức nặng của lời nói
 "말 한마디로 천 냥 빚을 갚는다"는 속담이 있다. = Có câu tục ngữ: "Một lời nói trả được món nợ ngàn lượng".
 진심이 담긴 말은 얼어붙은 마음을 녹이기도 하지만, 무심코 던진 말은 평생 지워지지 않는 상처를 남기기도 한다. = Lời nói chân thành có thể làm tan trái tim băng giá, nhưng lời buột miệng cũng có thể để lại vết thương cả đời không phai.
@@ -1190,3 +1840,359 @@
 - Giá thuê quá cao
 - Thiếu người sử dụng
 - Đồ thuê quá cũ
+## 609 | 침묵의 언어 | Ngôn ngữ của im lặng
+말을 잘하는 사람은 많지만 침묵할 줄 아는 사람은 드물다. = Người nói giỏi thì nhiều nhưng người biết im lặng thì hiếm.
+대화가 끊기면 우리는 어색함을 견디지 못하고 아무 말이나 꺼낸다. = Khi cuộc trò chuyện ngắt quãng, ta không chịu nổi sự ngượng ngập nên nói bừa điều gì đó.
+그러나 침묵은 단순히 말이 없는 상태가 아니다. = Nhưng im lặng không đơn thuần là trạng thái không có lời.
+슬픔에 잠긴 이의 곁을 말없이 지키는 일은 어떤 위로보다 깊다. = Lặng lẽ ở bên người đang đau buồn sâu sắc hơn mọi lời an ủi.
+협상의 자리에서 흐르는 침묵은 때로 열 마디 주장보다 무겁다. = Khoảng lặng trên bàn đàm phán đôi khi nặng hơn mười lời lập luận.
+음악이 쉼표 없이는 소음에 지나지 않듯, 말도 침묵이 있어야 비로소 의미를 얻는다. = Như âm nhạc không có dấu lặng thì chỉ là tiếng ồn, lời nói cũng phải có im lặng mới có nghĩa.
+무엇을 말할지 못지않게 언제 멈출지를 아는 것이 성숙한 대화이다. = Biết khi nào dừng cũng quan trọng không kém biết nói gì, đó mới là đối thoại chín chắn.
+? Tác giả ví im lặng trong lời nói với điều gì?
+* Dấu lặng trong âm nhạc
+- Khoảng trống trong tranh
+- Màn đêm
+- Dòng sông
+? Ý chính của bài là gì?
+* Biết dừng lời cũng quan trọng như biết nói
+- Nên nói càng nhiều càng tốt
+- Im lặng là bất lịch sự
+- Đàm phán cần lập luận dài
+## 610 | 알고리즘의 거울 | Tấm gương thuật toán
+오늘날 우리가 보는 뉴스와 영상은 대부분 알고리즘이 골라 준 것이다. = Ngày nay tin tức và video ta xem phần lớn do thuật toán chọn.
+알고리즘은 이용자가 오래 머무를 만한 것을 끊임없이 추천한다. = Thuật toán không ngừng gợi ý thứ khiến người dùng nán lại lâu.
+문제는 그 과정에서 자신의 생각과 비슷한 의견만 접하게 된다는 점이다. = Vấn đề là trong quá trình đó ta chỉ tiếp xúc với ý kiến giống mình.
+거울로 둘러싸인 방에 갇힌 사람이 자신의 모습을 세상 전부로 착각하는 것과 다름없다. = Chẳng khác nào người bị nhốt trong phòng toàn gương, tưởng hình bóng mình là cả thế giới.
+서로 다른 거울 방에 사는 이들이 만나면 대화는 곧 다툼으로 번진다. = Khi những người sống trong các phòng gương khác nhau gặp gỡ, đối thoại dễ thành cãi vã.
+이를 막으려면 불편한 의견을 일부러 찾아 읽는 수고를 아끼지 말아야 한다. = Muốn ngăn điều đó, phải chịu khó chủ động tìm đọc những ý kiến trái tai.
+추천을 거부하지는 못할망정 무엇이 추천되는지는 의심해 보아야 한다. = Dù không từ chối được gợi ý, ít nhất cũng phải nghi ngờ điều được gợi ý.
+? "Phòng toàn gương" ám chỉ điều gì?
+* Chỉ tiếp xúc với ý kiến giống mình
+- Sự phù phiếm về ngoại hình
+- Căn phòng riêng tư
+- Màn hình quá sáng
+? Tác giả khuyên làm gì?
+* Chủ động đọc ý kiến trái với mình
+- Bỏ hẳn mạng xã hội
+- Xem nhiều video hơn
+- Chỉ tin vào thuật toán
+## 611 | 노년의 배움 | Học khi về già
+한 평생 교육원의 강의실은 백발의 학생들로 빈자리가 없다. = Giảng đường của một trung tâm giáo dục thường xuyên kín chỗ những học viên tóc bạc.
+그들은 학점이나 취업을 위해 이곳에 온 것이 아니다. = Họ đến đây không phải vì tín chỉ hay việc làm.
+젊은 날 생계에 쫓겨 미루어 두었던 질문을 이제야 꺼내 든 것이다. = Đến giờ họ mới lôi ra những câu hỏi thời trẻ phải gác lại vì mưu sinh.
+한 수강생은 철학을 배우면서 지나온 세월을 새롭게 이해하게 되었다고 말한다. = Một học viên nói học triết học giúp ông hiểu lại những năm tháng đã qua.
+배움이 쓸모로만 평가되는 사회에서 이들의 모습은 신선한 충격을 준다. = Trong xã hội chỉ đánh giá việc học bằng tính hữu dụng, hình ảnh ấy là một cú sốc mới mẻ.
+써먹을 데가 없는 공부야말로 가장 순수한 공부일지도 모른다. = Biết đâu chính việc học không để dùng vào đâu mới là việc học thuần khiết nhất.
+늙어서 배우기를 멈추는 것이 아니라 배우기를 멈추기에 늙는 것이다. = Không phải già nên ngừng học, mà vì ngừng học nên mới già.
+? Các học viên đến lớp vì điều gì?
+* Những câu hỏi đã gác lại thời trẻ
+- Lấy tín chỉ
+- Tìm việc làm
+- Gặp gỡ bạn cũ
+? Câu cuối có nghĩa là gì?
+* Ngừng học thì mới già đi
+- Già rồi thì không học được
+- Người già nên nghỉ ngơi
+- Học nhiều thì mau già
+## 612 | 빈집이 늘어나는 마을 | Ngôi làng ngày càng nhiều nhà trống
+농촌 마을을 걷다 보면 문이 굳게 닫힌 빈집이 심심찮게 눈에 띈다. = Đi trong làng quê, không hiếm khi thấy những ngôi nhà trống cửa đóng im ỉm.
+젊은이들이 일자리를 찾아 떠나고 남은 노인들마저 세상을 떠난 까닭이다. = Đó là vì người trẻ rời đi tìm việc và cả người già ở lại cũng qua đời.
+빈집은 보기에 흉할 뿐만 아니라 화재나 범죄의 위험도 안고 있다. = Nhà trống không chỉ xấu mà còn tiềm ẩn nguy cơ cháy nổ, tội phạm.
+최근 몇몇 지방에서는 빈집을 고쳐 예술가나 귀농인에게 싼값에 빌려주고 있다. = Gần đây vài địa phương sửa nhà trống rồi cho nghệ sĩ hoặc người về quê làm nông thuê giá rẻ.
+한 마을은 이를 계기로 카페와 공방이 들어서며 다시 활기를 찾았다. = Nhờ đó một ngôi làng có thêm quán cà phê, xưởng thủ công và sôi động trở lại.
+그러나 집만 고친다고 해서 사람이 머무르는 것은 아니다. = Nhưng không phải cứ sửa nhà là người ta ở lại.
+병원과 학교, 무엇보다 이웃이 있어야 비로소 삶의 터전이 된다. = Phải có bệnh viện, trường học và trên hết là hàng xóm thì mới thành nơi sinh sống.
+? Vì sao nhà trống tăng lên?
+* Người trẻ rời đi, người già qua đời
+- Thiên tai phá hủy
+- Giá nhà quá cao
+- Chính phủ di dời dân
+? Theo tác giả, để người ta ở lại cần gì ngoài nhà cửa?
+* Bệnh viện, trường học và hàng xóm
+- Nhiều quán cà phê
+- Khách du lịch
+- Tiền hỗ trợ một lần
+## 125 | 키오스크로 주문해요 | Gọi món bằng máy tự phục vụ
+오늘 친구하고 햄버거 가게에 갔어요. = Hôm nay tôi cùng bạn đến cửa hàng hamburger.
+가게에 직원이 한 명만 있었어요. = Cửa hàng chỉ có một nhân viên.
+우리는 키오스크로 주문했어요. = Chúng tôi gọi món bằng máy tự phục vụ.
+먼저 언어를 한국어로 바꿨어요. = Đầu tiên tôi đổi ngôn ngữ sang tiếng Hàn.
+그리고 햄버거 두 개와 콜라 두 잔을 골랐어요. = Rồi chọn hai hamburger và hai ly cola.
+돈은 카드로 냈어요. = Tôi trả tiền bằng thẻ.
+처음에는 어려웠지만 재미있었어요. = Lúc đầu thấy khó nhưng thú vị.
+? Hai người gọi món bằng cách nào?
+* Dùng máy tự phục vụ
+- Nói với nhân viên
+- Gọi điện thoại
+- Viết ra giấy
+? Họ gọi bao nhiêu hamburger?
+* Hai cái
+- Một cái
+- Ba cái
+- Bốn cái
+## 126 | 오월 일일은 쉬어요 | Mồng một tháng Năm được nghỉ
+오월 일일은 노동절이에요. = Mồng một tháng Năm là Ngày Lao động.
+이천이십육 년부터 노동절은 공휴일이에요. = Từ năm 2026, Ngày Lao động là ngày nghỉ lễ toàn dân.
+그래서 학교도 우체국도 쉬어요. = Vì thế cả trường học và bưu điện đều nghỉ.
+우리 가족은 아침에 공원에 갔어요. = Buổi sáng gia đình tôi ra công viên.
+날씨가 따뜻하고 꽃이 많았어요. = Trời ấm và có nhiều hoa.
+공원에서 김밥을 먹고 사진을 찍었어요. = Chúng tôi ăn gimbap và chụp ảnh ở công viên.
+저녁에는 집에서 푹 쉬었어요. = Buổi tối cả nhà nghỉ ngơi ở nhà.
+? Vì sao bưu điện nghỉ?
+* Vì là ngày nghỉ lễ
+- Vì là chủ nhật
+- Vì trời mưa
+- Vì bưu điện chuyển chỗ
+? Buổi sáng gia đình đã đi đâu?
+* Công viên
+- Trường học
+- Bưu điện
+- Nhà hàng
+## 127 | 토픽 시험을 봐요 | Đi thi TOPIK
+저는 내년 일월에 토픽 시험을 봐요. = Tháng Một năm sau tôi thi TOPIK.
+시험은 일월 십일 일요일이에요. = Kỳ thi vào chủ nhật ngày 10 tháng 1.
+듣기와 읽기 시험이 있어요. = Có bài thi nghe và đọc.
+듣기는 서른 문제, 읽기는 마흔 문제예요. = Nghe có 30 câu, đọc có 40 câu.
+저는 매일 단어를 스무 개 외워요. = Mỗi ngày tôi học thuộc hai mươi từ.
+주말에는 친구하고 같이 공부해요. = Cuối tuần tôi học cùng bạn.
+이번에는 이 급을 받고 싶어요. = Lần này tôi muốn đạt cấp 2.
+? Người viết thi khi nào?
+* Ngày 10 tháng 1
+- Ngày 1 tháng 10
+- Cuối tuần này
+- Tháng 7
+? Bài đọc có bao nhiêu câu?
+* 40 câu
+- 30 câu
+- 20 câu
+- 70 câu
+## 224 | 다시 쉬는 제헌절 | Ngày Lập hiến được nghỉ trở lại
+칠월 십칠일은 제헌절입니다. = Ngày 17 tháng 7 là Ngày Lập hiến.
+제헌절은 한국의 헌법을 만든 것을 기념하는 날입니다. = Đây là ngày kỷ niệm việc lập ra hiến pháp Hàn Quốc.
+이날은 이천팔 년부터 쉬지 않는 날이 되었습니다. = Từ năm 2008, ngày này không còn được nghỉ.
+그런데 이천이십육 년에 십팔 년 만에 다시 공휴일이 되었습니다. = Nhưng năm 2026, sau 18 năm, ngày này lại thành ngày nghỉ lễ.
+저는 이날 회사에 가지 않고 동생과 바다에 다녀왔습니다. = Hôm đó tôi không đi làm mà cùng em đi biển.
+길이 많이 막혔지만 오랜만에 쉬어서 기분이 좋았습니다. = Đường tắc nhiều nhưng lâu ngày được nghỉ nên tôi rất vui.
+? Ngày Lập hiến kỷ niệm điều gì?
+* Việc lập ra hiến pháp
+- Ngày giải phóng
+- Ngày tạo ra chữ Hangeul
+- Ngày thành lập trường
+? Điều gì thay đổi vào năm 2026?
+* Ngày này lại là ngày nghỉ lễ
+- Ngày này bị bỏ
+- Ngày này chuyển sang tháng 8
+- Công ty phải làm việc
+## 225 | 치맥 하러 한강에 가요 | Ra sông Hàn ăn gà uống bia
+여름 저녁에 한강 공원에 가면 사람이 아주 많습니다. = Tối mùa hè ra công viên sông Hàn sẽ thấy rất đông người.
+사람들은 돗자리를 펴고 앉아서 치맥을 즐깁니다. = Mọi người trải chiếu ngồi thưởng thức "chimaek".
+치맥은 치킨과 맥주를 함께 부르는 말입니다. = "Chimaek" là từ gọi chung gà rán và bia.
+휴대폰으로 주문하면 공원까지 배달해 줍니다. = Đặt bằng điện thoại thì họ giao đến tận công viên.
+저는 술을 못 마셔서 콜라를 마셨습니다. = Tôi không uống được rượu bia nên uống cola.
+다 먹은 후에는 쓰레기를 꼭 정리해야 합니다. = Ăn xong nhất định phải dọn rác.
+? "치맥" nghĩa là gì?
+* Gà rán và bia
+- Gà rán và cola
+- Mì và bia
+- Công viên bên sông
+? Người viết uống gì?
+* Cola
+- Bia
+- Rượu soju
+- Nước lọc
+## 226 | 콘서트 표를 못 샀어요 | Không mua được vé hòa nhạc
+제가 좋아하는 아이돌 그룹이 다음 달에 콘서트를 합니다. = Nhóm nhạc thần tượng tôi thích tháng sau có buổi hòa nhạc.
+어제 저녁 여덟 시에 인터넷에서 표를 팔기 시작했습니다. = Tám giờ tối qua vé bắt đầu bán trên mạng.
+저는 피시방에 가서 한 시간 전부터 기다렸습니다. = Tôi ra quán net chờ từ một tiếng trước.
+그런데 표는 삼 분 만에 다 팔렸습니다. = Nhưng vé bán hết chỉ sau ba phút.
+너무 아쉬웠지만 친구가 영화관에서 생중계를 볼 수 있다고 알려 줬습니다. = Tôi rất tiếc nhưng bạn cho biết có thể xem truyền hình trực tiếp ở rạp phim.
+그래서 우리는 응원봉을 들고 영화관에 가기로 했습니다. = Thế nên chúng tôi quyết định mang gậy cổ vũ đến rạp phim.
+? Vé bán hết trong bao lâu?
+* Ba phút
+- Tám phút
+- Một tiếng
+- Một ngày
+? Cuối cùng họ sẽ làm gì?
+* Xem trực tiếp ở rạp phim
+- Mua lại vé giá cao
+- Xem ở quán net
+- Bỏ, không xem nữa
+## 321 | 이천만 번째 손님 | Vị khách thứ hai mươi triệu
+올해 한국을 찾은 외국인 관광객이 처음으로 이천만 명을 넘었다. = Năm nay lần đầu tiên số du khách nước ngoài đến Hàn Quốc vượt 20 triệu.
+지난해에는 천팔백구십사만 명이 한국을 방문했다. = Năm ngoái có 18,94 triệu người đến Hàn Quốc.
+예전에는 단체로 와서 쇼핑을 하는 사람이 많았다. = Trước đây nhiều người đi theo đoàn và chủ yếu mua sắm.
+하지만 요즘은 혼자 또는 친구와 와서 한국인의 일상을 체험하려는 사람이 늘고 있다. = Nhưng gần đây, người đi một mình hoặc cùng bạn để trải nghiệm đời thường của người Hàn đang tăng.
+한편 여행객이 한국에 머무는 기간은 짧아지고 있다. = Mặt khác, thời gian du khách lưu lại Hàn Quốc đang ngắn dần.
+이천이십삼 년에는 평균 칠 점 팔 일이었지만 이천이십오 년에는 육 점 오 일이었다. = Năm 2023 trung bình là 7,8 ngày nhưng năm 2025 chỉ còn 6,5 ngày.
+더 오래 머물게 하려면 서울 외의 지역에도 볼거리가 많아야 한다. = Muốn khách ở lâu hơn thì các vùng ngoài Seoul cũng phải có nhiều điểm hấp dẫn.
+? Điều gì đang giảm?
+* Số ngày khách lưu lại
+- Số khách nước ngoài
+- Số khách đi một mình
+- Số điểm tham quan
+? Theo bài, cần làm gì để khách ở lâu hơn?
+* Có nhiều điểm hấp dẫn ngoài Seoul
+- Giảm giá vé máy bay
+- Xây thêm trung tâm mua sắm
+- Tổ chức tour theo đoàn
+## 322 | 아르바이트와 최저 임금 | Làm thêm và lương tối thiểu
+나는 편의점에서 일주일에 열다섯 시간 아르바이트를 한다. = Tôi làm thêm ở cửa hàng tiện lợi 15 giờ một tuần.
+올해 최저 임금은 한 시간에 만 삼백이십 원이다. = Lương tối thiểu năm nay là 10.320 won một giờ.
+내년에는 삼백팔십 원이 올라 만 칠백 원이 된다. = Sang năm tăng 380 won, thành 10.700 won.
+나는 월급이 조금 늘어서 기쁘다. = Tôi vui vì lương tăng một chút.
+그런데 사장님은 가게 운영이 더 어려워질 것 같다고 걱정하신다. = Nhưng ông chủ lo việc điều hành cửa hàng sẽ khó hơn.
+실제로 밤에는 직원 없이 문을 여는 가게가 많아졌다. = Thực tế, ban đêm ngày càng nhiều cửa hàng mở mà không có nhân viên.
+일하는 사람과 가게 주인이 모두 웃을 수 있는 방법이 있으면 좋겠다. = Ước gì có cách để cả người làm và chủ cửa hàng đều vui.
+? Lương tối thiểu sang năm là bao nhiêu một giờ?
+* 10.700 won
+- 10.320 won
+- 11.000 won
+- 10.380 won
+? Ông chủ lo điều gì?
+* Khó điều hành cửa hàng hơn
+- Không tìm được nhân viên
+- Khách ít đi vào ban đêm
+- Nhân viên đi muộn
+## 323 | 컴퓨터로 보는 토픽 | Thi TOPIK trên máy tính
+요즘은 토픽을 종이 시험뿐만 아니라 컴퓨터로도 볼 수 있다. = Dạo này có thể thi TOPIK không chỉ trên giấy mà cả trên máy tính.
+컴퓨터 시험은 IBT라고 부르는데 문제 수와 점수가 종이 시험과 다르다. = Bài thi máy tính gọi là IBT, số câu và thang điểm khác bài thi giấy.
+토픽 I은 듣기와 읽기가 각각 스물여섯 문제이고 시간은 칠십 분이다. = TOPIK I có nghe và đọc mỗi phần 26 câu, thời gian 70 phút.
+듣기 시험은 헤드폰으로 듣기 때문에 소리가 더 잘 들린다. = Phần nghe dùng tai nghe nên nghe rõ hơn.
+하지만 쓰기 시험에서는 한글 타자를 빨리 쳐야 한다. = Nhưng ở phần viết phải gõ tiếng Hàn nhanh.
+그래서 IBT를 준비하는 학생들은 매일 타자 연습을 한다. = Vì vậy học viên chuẩn bị thi IBT ngày nào cũng luyện gõ.
+자기에게 맞는 시험을 고르는 것이 중요하다. = Điều quan trọng là chọn hình thức thi hợp với mình.
+? Bài thi IBT TOPIK I kéo dài bao lâu?
+* 70 phút
+- 100 phút
+- 26 phút
+- 180 phút
+? Vì sao học viên luyện gõ?
+* Vì phần viết phải gõ nhanh
+- Vì phần nghe dùng tai nghe
+- Vì bài thi giấy khó hơn
+- Vì trường bắt buộc
+## 419 | 혼자 사는 집이 가장 많다 | Nhà một người chiếm nhiều nhất
+한국의 전체 가구 가운데 한 사람이 사는 집의 비율은 이천 년에 십오 점 오 퍼센트였다. = Năm 2000, tỷ lệ hộ một người ở Hàn Quốc là 15,5%.
+이 비율은 이천이십오 년에 삼십육 점 육 퍼센트까지 높아졌다. = Đến năm 2025, tỷ lệ này đã lên 36,6%.
+세 집 중 한 집 이상이 혼자 사는 집이라는 뜻이다. = Nghĩa là hơn một phần ba số nhà chỉ có một người ở.
+이러한 변화에 맞춰 슈퍼마켓에서는 작게 포장한 채소를 팔고 식당에는 일인용 자리가 생겼다. = Theo thay đổi đó, siêu thị bán rau đóng gói nhỏ, còn quán ăn có chỗ ngồi cho một người.
+그러나 혼자 살면 아플 때 도움을 받기 어렵고 외로움을 느끼기도 쉽다. = Nhưng sống một mình thì khó có người giúp khi ốm và dễ cô đơn.
+그래서 여러 도시에서 이웃끼리 안부를 묻는 모임을 만들고 있다. = Vì thế nhiều thành phố đang lập các nhóm để hàng xóm hỏi thăm nhau.
+혼자 사는 것과 외롭게 사는 것은 다르다는 것을 보여 주는 노력이다. = Đó là nỗ lực cho thấy sống một mình không đồng nghĩa với sống cô đơn.
+? Tỷ lệ hộ một người năm 2025 là bao nhiêu?
+* 36,6%
+- 15,5%
+- 26,6%
+- 63,4%
+? Các thành phố lập nhóm hàng xóm để làm gì?
+* Để người sống một mình bớt cô đơn
+- Để bán rau đóng gói nhỏ
+- Để giảm tiền thuê nhà
+- Để khuyến khích kết hôn
+## 420 | 반려동물도 가족이다 | Thú cưng cũng là gia đình
+농림축산식품부의 조사에 따르면 이천이십오 년에 반려동물을 기르는 가구는 이십구 점 이 퍼센트였다. = Theo khảo sát của Bộ Nông nghiệp, năm 2025 có 29,2% hộ nuôi thú cưng.
+한 달에 쓰는 돈은 평균 십이만 원 정도라고 한다. = Chi phí mỗi tháng trung bình khoảng 120.000 won.
+반려동물과 함께 들어갈 수 있는 카페와 호텔도 눈에 띄게 늘었다. = Quán cà phê và khách sạn cho mang thú cưng vào cũng tăng rõ rệt.
+하지만 늘어난 것은 즐거움만이 아니다. = Nhưng thứ tăng lên không chỉ là niềm vui.
+휴가철이 되면 버려지는 동물이 많아지고, 개 짖는 소리 때문에 이웃과 다투는 일도 생긴다. = Đến mùa nghỉ, số con vật bị bỏ rơi nhiều lên, và cũng có chuyện cãi nhau với hàng xóm vì tiếng chó sủa.
+귀엽다는 이유만으로 데려오기 전에 끝까지 책임질 수 있는지 먼저 물어야 한다. = Trước khi đón về chỉ vì dễ thương, phải tự hỏi mình có chịu trách nhiệm đến cùng được không.
+? Theo khảo sát, khoảng bao nhiêu hộ nuôi thú cưng?
+* Gần 30%
+- Khoảng 12%
+- Khoảng một nửa
+- Dưới 20%
+? Tác giả muốn nói điều gì?
+* Phải có trách nhiệm trước khi nuôi
+- Nên mở thêm quán cà phê thú cưng
+- Không nên nuôi chó ở thành phố
+- Nuôi thú cưng quá tốn kém
+## 421 | 사전에 새로 들어온 말 | Những từ mới vào từ điển
+국립국어원은 이천이십육 년 사월에 외국인을 위한 한국어기초사전을 고쳤다. = Tháng 4 năm 2026, Viện Quốc ngữ Quốc gia sửa đổi từ điển cơ sở tiếng Hàn cho người nước ngoài.
+이번에 새로 실린 말은 천육백 개가 넘는다. = Lần này có hơn 1.600 từ mới được đưa vào.
+'키오스크', '치맥', '혼밥'처럼 일상에서 자주 쓰는 말이 많다. = Có nhiều từ hay dùng hằng ngày như "kiosk", "gà rán và bia", "ăn một mình".
+사전에 말이 실린다는 것은 많은 사람이 오랫동안 그 말을 써 왔다는 뜻이다. = Một từ được đưa vào từ điển nghĩa là nhiều người đã dùng nó từ lâu.
+물론 새말이 모두 사전에 오르는 것은 아니다. = Tất nhiên không phải từ mới nào cũng được vào từ điển.
+잠깐 유행하다가 사라지는 말도 많기 때문이다. = Vì nhiều từ chỉ thịnh hành một thời gian rồi biến mất.
+새말을 살펴보면 그 사회가 무엇에 관심이 있는지 알 수 있다. = Xem các từ mới, ta biết xã hội đó đang quan tâm đến điều gì.
+? Từ được đưa vào từ điển khi nào?
+* Khi nhiều người dùng trong thời gian dài
+- Khi vừa mới xuất hiện
+- Khi người nước ngoài đề nghị
+- Khi có trong bài hát nổi tiếng
+? Vì sao không phải từ mới nào cũng vào từ điển?
+* Vì nhiều từ sớm biến mất
+- Vì từ điển đã hết chỗ
+- Vì từ mới khó phát âm
+- Vì phần lớn là tiếng Anh
+## 514 | 출생아 수, 다시 늘다 | Số trẻ sinh ra tăng trở lại
+국가데이터처가 발표한 자료에 따르면 이천이십오 년 한 해 동안 태어난 아이는 이십오만 사천여 명이었다. = Theo Bộ Dữ liệu Quốc gia, năm 2025 có hơn 254 nghìn trẻ ra đời.
+이는 전년보다 육 점 칠 퍼센트 증가한 수치이다. = Con số này tăng 6,7% so với năm trước.
+합계 출산율도 영 점 팔로, 사 년 만에 영 점 팔 명대를 회복했다. = Tổng tỷ suất sinh cũng đạt 0,8, trở lại mức 0,8 sau bốn năm.
+미루었던 결혼이 늘어난 것이 주된 이유로 꼽힌다. = Nguyên nhân chính được cho là số cuộc kết hôn từng bị hoãn nay tăng lên.
+그렇다고 해서 저출생 문제가 해결되었다고 보기는 어렵다. = Dù vậy, khó có thể coi vấn đề sinh ít đã được giải quyết.
+인구를 유지하려면 합계 출산율이 이 점 일은 되어야 하기 때문이다. = Bởi muốn duy trì dân số, tổng tỷ suất sinh phải đạt khoảng 2,1.
+일시적인 반등에 그치지 않으려면 주거와 돌봄 부담을 덜어 주는 정책이 꾸준히 뒤따라야 한다. = Để không chỉ là sự phục hồi nhất thời, cần liên tục có chính sách giảm gánh nặng nhà ở và chăm con.
+? Lý do chính khiến số trẻ tăng là gì?
+* Số cuộc kết hôn tăng
+- Giá nhà giảm
+- Người nhập cư tăng
+- Trợ cấp thất nghiệp tăng
+? Thái độ của tác giả thế nào?
+* Cho rằng vẫn cần chính sách lâu dài
+- Tin rằng vấn đề đã giải quyết xong
+- Cho rằng số liệu sai
+- Phản đối việc hỗ trợ nuôi con
+## 515 | 쉬는 날이 늘어나면 | Khi có thêm ngày nghỉ
+이천이십육 년부터 노동절과 제헌절이 공휴일이 되면서 달력의 빨간 날이 이틀 늘었다. = Từ năm 2026, Ngày Lao động và Ngày Lập hiến thành ngày nghỉ lễ, lịch có thêm hai ngày đỏ.
+직장인들은 대체로 반기는 분위기이다. = Người đi làm nhìn chung đều vui mừng.
+충분히 쉬어야 일의 능률도 오르고, 여행이나 외식이 늘어 지역 경제에도 도움이 된다는 것이다. = Họ cho rằng nghỉ đủ thì làm việc hiệu quả hơn, và du lịch, ăn ngoài tăng cũng giúp kinh tế địa phương.
+반면 중소기업에서는 걱정의 목소리가 나온다. = Ngược lại, các doanh nghiệp vừa và nhỏ tỏ ra lo lắng.
+납품 날짜는 그대로인데 일할 수 있는 날이 줄어 부담이 커졌기 때문이다. = Vì hạn giao hàng vẫn thế mà số ngày làm việc giảm nên gánh nặng tăng.
+게다가 가게를 혼자 운영하는 사람에게 공휴일은 남의 이야기일 뿐이다. = Hơn nữa, với người tự trông cửa hàng, ngày lễ chỉ là chuyện của người khác.
+휴일의 수를 늘리는 것 못지않게 누구나 실제로 쉴 수 있는 환경을 만드는 일이 중요하다. = Tạo điều kiện để ai cũng thực sự được nghỉ quan trọng không kém việc tăng số ngày nghỉ.
+? Vì sao doanh nghiệp vừa và nhỏ lo lắng?
+* Hạn giao hàng giữ nguyên mà ngày làm giảm
+- Nhân viên đòi tăng lương
+- Khách du lịch giảm
+- Phải đóng thêm thuế
+? Ý chính của bài là gì?
+* Cần để mọi người thực sự được nghỉ
+- Nên bỏ bớt ngày lễ
+- Ngày lễ không giúp gì cho kinh tế
+- Người đi làm nghỉ quá nhiều
+## 613 | 천천히 머무는 여행 | Du lịch chậm
+외국인 관광객 이천만 명 시대가 열렸다는 소식에 관광업계는 축배를 들었다. = Ngành du lịch nâng ly trước tin kỷ nguyên 20 triệu khách quốc tế đã mở ra.
+그러나 숫자의 이면을 들여다보면 마냥 기뻐할 일만은 아니다. = Nhưng nhìn vào mặt sau của con số thì chưa hẳn là chuyện chỉ có vui mừng.
+한 사람이 머무는 기간은 이 년 사이 하루 이상 줄었고, 발길은 여전히 수도권에 쏠려 있다. = Trong hai năm, thời gian lưu trú mỗi người giảm hơn một ngày, và khách vẫn dồn về vùng thủ đô.
+몇몇 동네는 몰려드는 인파와 소음으로 주민이 떠나는 지경에 이르렀다. = Có khu phố đông và ồn đến mức cư dân phải bỏ đi.
+관광의 성패를 방문객 수로만 따지는 한 이러한 부작용은 되풀이될 수밖에 없다. = Chừng nào còn đo thành bại của du lịch chỉ bằng số khách, những tác dụng phụ ấy tất sẽ lặp lại.
+이제는 얼마나 많이 왔느냐보다 얼마나 깊이 머물다 갔느냐를 물어야 할 때이다. = Đã đến lúc hỏi khách lưu lại sâu đến đâu, thay vì đến đông bao nhiêu.
+한 마을의 밥상과 이야기를 천천히 나누는 여행이야말로 손님과 주인이 모두 남는 여행일 것이다. = Chuyến đi thong thả sẻ chia bữa cơm và câu chuyện của một ngôi làng mới là chuyến đi mà cả khách lẫn chủ đều được lợi.
+? Tác giả phê phán điều gì?
+* Chỉ đánh giá du lịch bằng số khách
+- Khách nước ngoài thiếu lịch sự
+- Làng quê không đón khách
+- Giá dịch vụ quá cao
+? Theo tác giả, nên coi trọng điều gì?
+* Chiều sâu của trải nghiệm lưu trú
+- Số khách theo đoàn
+- Doanh thu của trung tâm mua sắm
+- Số khách sạn ở thủ đô
+## 614 | 사전은 늦게 온다 | Từ điển luôn đến muộn
+말은 사람보다 빨리 태어나고 사전은 언제나 그 뒤를 좇는다. = Lời nói ra đời nhanh, còn từ điển luôn chạy theo sau.
+이천이십육 년 봄, 천육백여 개의 낱말이 한국어기초사전에 새로 이름을 올렸다. = Mùa xuân 2026, hơn 1.600 từ mới được ghi vào từ điển cơ sở tiếng Hàn.
+어떤 이는 거리의 말을 사전에 들이는 것이 언어의 품격을 떨어뜨린다고 못마땅해한다. = Có người không hài lòng, cho rằng đưa lời nói đường phố vào từ điển là hạ thấp phẩm giá ngôn ngữ.
+그러나 사전은 말을 심판하는 법정이 아니라 말의 발자취를 적는 일기장에 가깝다. = Nhưng từ điển không phải tòa án phán xử lời nói mà gần với cuốn nhật ký ghi dấu chân của nó.
+'혼밥'이라는 낱말 하나에는 혼자 밥을 먹게 된 시대의 풍경이 고스란히 담겨 있다. = Chỉ một từ "honbap" (ăn một mình) đã chứa trọn cảnh sắc của thời người ta ăn một mình.
+훗날 누군가 이 낱말을 찾아보며 오늘의 우리를 짐작할 것이다. = Mai sau ai đó tra từ này sẽ hình dung ra chúng ta hôm nay.
+늦게 오는 사전이 있기에 말은 사라진 뒤에도 남는다. = Nhờ có cuốn từ điển đến muộn, lời nói vẫn còn lại ngay cả khi đã biến mất.
+? Tác giả ví từ điển với gì?
+* Cuốn nhật ký
+- Tòa án
+- Con đường
+- Bữa cơm
+? Tác giả nghĩ gì về việc đưa từ mới vào từ điển?
+* Ủng hộ, vì từ ngữ ghi lại thời đại
+- Phản đối, vì làm mất phẩm giá ngôn ngữ
+- Không quan tâm
+- Cho rằng nên đợi thêm

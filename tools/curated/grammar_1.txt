@@ -227,3 +227,75 @@ Diễn tả **khả năng**: biết làm, làm được / không làm được.
 - 제 전화번호예요. = Đây là số điện thoại của tôi.
 - 우리 어머니는 요리를 잘해요. = Mẹ tôi nấu ăn giỏi.
 - 내 방은 작아요. = Phòng của tớ nhỏ.
+## 137 | Từ để hỏi: 누구, 뭐, 언제, 어디, 왜 | 누구 · 뭐/무엇 · 언제 · 어디 · 왜 · 어떻게
+Từ để hỏi đứng **đúng chỗ của câu trả lời**, không cần đảo lên đầu câu.
+누구 + 가 → **누가** (ai làm). 무슨 + N hỏi loại, 어느 + N hỏi lựa chọn.
+- 누가 왔어요? = Ai đến vậy?
+- 언제 한국에 왔어요? = Bạn đến Hàn Quốc khi nào?
+- 왜 한국어를 배워요? = Vì sao bạn học tiếng Hàn?
+- 무슨 음식을 좋아해요? = Bạn thích món gì?
+## 138 | Mấy và bao nhiêu: 몇, 얼마 | 몇 + đơn vị · 얼마예요?
+**몇** luôn đi với đơn vị đếm (몇 시, 몇 개, 몇 명). **얼마** hỏi giá tiền, **얼마나** hỏi mức độ, thời gian.
+- 지금 몇 시예요? = Bây giờ là mấy giờ?
+- 가족이 몇 명이에요? = Gia đình bạn có mấy người?
+- 이 가방은 얼마예요? = Cái túi này bao nhiêu tiền?
+- 집에서 회사까지 얼마나 걸려요? = Từ nhà đến công ty mất bao lâu?
+## 139 | Câu hỏi trang trọng -ㅂ니까/습니까? | V/A + ㅂ니까/습니까? · N입니까?
+Dạng hỏi của **-ㅂ니다/습니다**, chỉ đổi **다 → 까**. Dùng khi phỏng vấn, họp, thông báo.
+- 회사원입니까? = Anh là nhân viên công ty phải không?
+- 어디에 삽니까? = Anh sống ở đâu?
+- 한국 음식을 자주 먹습니까? = Anh có hay ăn món Hàn không?
+## 140 | Vị trí: 위, 아래, 앞, 뒤, 옆, 안, 밖 | N + 위/아래/앞/뒤/옆/안/밖 + 에
+Từ chỉ vị trí đứng **sau** danh từ, ngược với tiếng Việt: "trên bàn" → **책상 위**.
+- 책상 위에 책이 있어요. = Trên bàn có quyển sách.
+- 은행은 병원 옆에 있어요. = Ngân hàng ở bên cạnh bệnh viện.
+- 가방 안에 뭐가 있어요? = Trong túi có gì vậy?
+- 학교 앞에서 만나요. = Gặp nhau trước cổng trường nhé.
+## 141 | Nối hai câu: 그리고, 그래서, 그런데, 하지만 | Câu 1. 그리고/그래서/그런데 + câu 2
+**그리고** và, **그래서** vì vậy, **하지만** nhưng, **그런데** nhưng mà (hoặc chuyển đề tài), **그러면** nếu vậy.
+- 저는 학생이에요. 그리고 일도 해요. = Tôi là sinh viên. Và tôi cũng đi làm.
+- 배가 아파요. 그래서 병원에 가요. = Tôi đau bụng. Vì vậy tôi đi bệnh viện.
+- 한국어는 어려워요. 하지만 재미있어요. = Tiếng Hàn khó. Nhưng thú vị.
+## 142 | Mức độ: 아주, 너무, 조금, 별로 | 아주/너무/조금 + A · 별로 + phủ định
+**아주** rất, **너무** quá, **조금** hơi, **제일** nhất. **별로** (không… lắm) luôn đi với câu **phủ định**.
+- 오늘은 아주 추워요. = Hôm nay rất lạnh.
+- 이 옷은 조금 커요. = Bộ này hơi to.
+- 저는 커피를 별로 안 좋아해요. = Tôi không thích cà phê lắm.
+## 143 | Thích: 좋다 và 좋아하다 | N이/가 좋아요 · N을/를 좋아해요
+**좋다** là tính từ, đi với **이/가** (tốt, thích). **좋아하다** là động từ, đi với **을/를**. 싫다 / 싫어하다 cũng vậy.
+- 저는 여름이 좋아요. = Tôi thích mùa hè.
+- 동생은 축구를 좋아해요. = Em tôi thích bóng đá.
+- 저는 매운 음식을 싫어해요. = Tôi ghét đồ cay.
+## 144 | Mỗi: 마다 | N + 마다
+Gắn sau danh từ thời gian hoặc người: "**mỗi, cứ mỗi**".
+- 저는 아침마다 운동해요. = Sáng nào tôi cũng tập thể dục.
+- 주말마다 친구를 만나요. = Cuối tuần nào tôi cũng gặp bạn.
+- 나라마다 문화가 달라요. = Mỗi nước có một nền văn hóa khác nhau.
+## 145 | Bất quy tắc ㅂ và ㄷ | 덥다 → 더워요 · 듣다 → 들어요
+Gốc kết thúc bằng **ㅂ**: gặp nguyên âm thì ㅂ → **우** (덥다 → 더워요). Riêng 돕다 → 도와요.
+Gốc kết thúc bằng **ㄷ**: một số từ đổi ㄷ → **ㄹ** (듣다 → 들어요, 걷다 → 걸어요). 입다, 닫다, 받다 vẫn theo quy tắc.
+- 오늘은 날씨가 더워요. = Hôm nay trời nóng.
+- 저는 매일 음악을 들어요. = Ngày nào tôi cũng nghe nhạc.
+- 이 김치는 매워요. = Kim chi này cay.
+- 공원에서 한 시간 걸었어요. = Tôi đã đi bộ một tiếng ở công viên.
+## 146 | Bất quy tắc ㅡ và ㄹ | 바쁘다 → 바빠요 · 살다 → 사세요
+Gốc kết thúc bằng **ㅡ**: gặp 아/어 thì mất ㅡ (쓰다 → 써요, 바쁘다 → 바빠요).
+Gốc kết thúc bằng **ㄹ**: mất ㄹ trước **ㄴ, ㅂ, ㅅ** (살다 → 삽니다, 사세요; 알다 → 아는).
+- 이번 주는 너무 바빠요. = Tuần này tôi bận quá.
+- 친구에게 편지를 써요. = Tôi viết thư cho bạn.
+- 어디에 사세요? = Anh/chị sống ở đâu ạ?
+## 147 | Mời, yêu cầu trang trọng: -(으)십시오 | V + (으)십시오
+Mệnh lệnh **rất lịch sự**, dùng trong thông báo, phục vụ khách, phát biểu. Đời thường dùng -(으)세요. Phủ định: **-지 마십시오**.
+- 이쪽으로 오십시오. = Xin mời đi lối này.
+- 잠시만 기다리십시오. = Xin vui lòng đợi một lát.
+- 여기에서 사진을 찍지 마십시오. = Xin đừng chụp ảnh ở đây.
+## 148 | Còn nữa, thêm vào: -고요 | V/A + 고요
+Nói xong một câu rồi **bổ sung thêm** ý. Khi nói thường nghe thành **-구요**.
+- 이 식당은 맛있어요. 값도 싸고요. = Quán này ngon. Giá cũng rẻ nữa.
+- 저는 잘 지내요. 가족들도 건강하고요. = Tôi vẫn khỏe. Gia đình cũng khỏe nữa.
+- 방이 넓어요. 학교도 가깝고요. = Phòng rộng. Trường cũng gần nữa.
+## 149 | Không thể (trang trọng): -지 못하다 | V + 지 못해요
+Cùng nghĩa với **못 + V** nhưng trang trọng hơn, hay dùng khi viết. Đọc: 못해요 → [모태요].
+- 어제 잠을 자지 못했어요. = Hôm qua tôi không ngủ được.
+- 저는 매운 음식을 먹지 못해요. = Tôi không ăn được đồ cay.
+- 바빠서 전화를 받지 못했습니다. = Vì bận nên tôi đã không nghe máy được.

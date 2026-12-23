@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
-import { Check, ChevronDown, ChevronUp } from 'lucide-preact'
+import { Check, ChevronDown } from 'lucide-preact'
 import { compose, isSyllable, romanize, toJamo, VOWELS } from '../data/hangul'
 import * as R from '../data/repo'
 import { JAMO_GROUPS, strokesOf } from '../data/strokes'
@@ -86,7 +86,7 @@ function WritingIndex() {
       <Card tone="primary">
         <div class="title-m">Đã luyện {done} / {total} chữ</div>
         <Progress value={done / Math.max(1, total)} />
-        <p class="small">40 chữ cái trước, rồi đến các âm tiết theo lần đầu xuất hiện trong lộ trình TOPIK 1–2. Tự viết xong một chữ sẽ được đánh dấu ✓.</p>
+        <p class="small">40 chữ cái trước, rồi đến các âm tiết theo lần đầu xuất hiện trong lộ trình TOPIK 1–2. Tự viết xong một chữ sẽ được đánh dấu <Check class="mark" size={16} aria-label="tích" />.</p>
         {firstTodo && (
           <button type="button" class="btn filled block" onClick={() => pick(firstTodo.ch)}>
             Luyện tiếp: <span lang="ko">{firstTodo.ch}</span>{firstTodo.level > 0 && <> · {R.levelName(firstTodo.level)} · Bài {firstTodo.lesson}</>}
@@ -122,15 +122,15 @@ function GroupSection({ title, subtitle, chars, practiced, open, onToggle, child
   const done = chars.filter((c) => practiced.has(c.ch)).length
   return (
     <>
-      <section class="card level-card">
-        <button type="button" class="level-head" aria-expanded={open} onClick={onToggle}>
+      <section class="card unit">
+        <button type="button" class="unit-head" aria-expanded={open} onClick={onToggle}>
           <div class="grow">
-            <div class="level-name">{title}</div>
+            <div class="title-m">{title}</div>
             <div class="small muted">{subtitle}</div>
+            <div class="label mt8">Đã luyện {done}/{chars.length} chữ</div>
             <Progress value={done / Math.max(1, chars.length)} />
-            <div class="label">Đã luyện {done}/{chars.length} chữ</div>
           </div>
-          {open ? <ChevronUp /> : <ChevronDown />}
+          <ChevronDown />
         </button>
       </section>
       {open && children}
@@ -174,7 +174,7 @@ function LearnedTab({ index, learned, practiced, onPick }: { index: R.WritingCha
   if (!chars.length) return <EmptyState title="Chưa có chữ nào" body="Học xong bài từ vựng đầu tiên, các chữ trong bài sẽ xuất hiện ở đây để bạn luyện viết." />
   return (
     <>
-      <p class="small muted">{chars.length} chữ trong các từ bạn đã học. Chữ chưa có dấu ✓ là chữ chưa tự viết lần nào.</p>
+      <p class="small muted">{chars.length} chữ trong các từ bạn đã học. Chữ chưa có dấu <Check class="mark" size={16} aria-label="tích" /> là chữ chưa tự viết lần nào.</p>
       {[...groupBy(chars, (c) => c.level)].map(([level, list]) => (
         <SubGroup key={level} title={R.levelName(level)} chars={list} practiced={practiced} onPick={onPick} />
       ))}
@@ -261,7 +261,7 @@ function CharPractice({ ch, practiced }: { ch: string; practiced: boolean }) {
           <div class="grow">
             <div class="pron-m">{isSyllable(ch) ? romanize(ch) : jamoSound(ch)}</div>
             <div class="small">{strokes.length} nét{isSyllable(ch) && <> · <span lang="ko">{[...toJamo(ch)].join(' + ')}</span></>}</div>
-            {practiced && <div class="label accent">✓ Đã tự viết chữ này</div>}
+            {practiced && <div class="label accent"><Check class="mark" size={16} /> Đã tự viết chữ này</div>}
           </div>
           <SpeakButton text={isSyllable(ch) ? ch : jamoSyllable(ch)} />
         </div>
@@ -282,7 +282,7 @@ function CharPractice({ ch, practiced }: { ch: string; practiced: boolean }) {
         <>
           <div class="row gap">
             <div class={`title-s grow ${finished ? 'accent' : ''}`}>
-              {finished ? `Hoàn thành! Sai ${progress.mistakes} lần 🎉` : `Nét ${progress.done + 1}/${strokes.length} · Sai ${progress.mistakes}`}
+              {finished ? `Hoàn thành! Sai ${progress.mistakes} lần` : `Nét ${progress.done + 1}/${strokes.length} · Sai ${progress.mistakes}`}
             </div>
           </div>
           <Switch label="Hiện mẫu" checked={showOutline} onChange={(v) => { outlinePref = v; setShowOutline(v) }} />

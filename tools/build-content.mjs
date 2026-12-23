@@ -7,11 +7,16 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { join, resolve } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { initials, pronounce, romanize, syllables } from '../src/data/hangul.ts'
+import { subTopic, topicOfCat } from '../src/data/topics.ts'
 import { Matcher } from './matcher.mjs'
 
 const here = import.meta.dirname
 /** Từ mà từ điển không có nghĩa tiếng Việt. */
-const EXTRA_VI = { 애기: 'em bé (cách nói thân mật của 아기)', 스토리: 'câu chuyện, cốt truyện' }
+const EXTRA_VI = {
+  양식집: 'quán món Âu', 미국인: 'người Mỹ', 일본인: 'người Nhật', 중국인: 'người Trung Quốc', 윗글: 'đoạn văn trên', 사이버: 'không gian mạng (cyber)',
+  멜로: 'thể loại tình cảm (phim, kịch)', 법대: 'trường đại học luật', 비상약: 'thuốc dự phòng', 우선시: 'sự ưu tiên, coi trọng trước hết', 인출기: 'máy rút tiền',
+  재택: 'ở nhà, tại gia', 통계청: 'Tổng cục Thống kê', 로맨틱: 'sự lãng mạn', 명실상부: 'danh xứng với thực', 순환기: 'hệ tuần hoàn', 여성상: 'hình mẫu người phụ nữ',
+  외무부: 'Bộ Ngoại giao', 웰빙: 'lối sống khỏe mạnh (well-being)', 애기: 'em bé (cách nói thân mật của 아기)', 스토리: 'câu chuyện, cốt truyện', 마저: 'nốt, luôn; cho hết phần còn lại' }
 const read = (p) => readFileSync(join(here, p), 'utf8')
 const lines = (p) => read(p).split(/\r?\n/)
 
@@ -72,7 +77,10 @@ for (const l of lines('curated/level1.txt')) {
     }
   }
 }
-const gloss1 = new Map(lessons1.flatMap((l) => l.words).map((w) => [w.word, w.vi]))
+const gloss1 = new Map([
+  ...lines('curated/gloss.txt').filter((l) => l.includes('=') && !l.startsWith('#')).map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]),
+  ...lessons1.flatMap((l) => l.words).map((w) => [w.word, w.vi]),
+])
 
 const sentences = [] // { ko, vi, level }
 function splitPair(l, where) {
@@ -96,6 +104,17 @@ for (let level = 1; level <= 6; level++) {
       sentences.push({ ko, vi, level })
     } else if (l.trim()) g.body.push(l.trim())
   }
+}
+
+// Cấp của bài ngữ pháp theo danh mục chính thức; mã bài giữ nguyên để không mất tiến độ.
+{
+  const level = new Map(lines('data/nikl_grammar.tsv').filter((l) => l && !l.startsWith('#')).map((l) => l.split('\t')).map(([n, lv]) => [n, Number(lv)]))
+  const map = new Map(lines('curated/grammar_map.txt').filter((l) => l && !l.startsWith('#')).map((l) => l.split(' ')).map(([id, ...n]) => [Number(id), n]))
+  const covered = new Set([...map.values()].flat())
+  const missing = [...level.keys()].filter((n) => !covered.has(n))
+  if (missing.length) throw new Error(`Chưa có bài cho mẫu ngữ pháp chính thức số ${missing.join(', ')}`)
+  for (const g of grammar) if (map.has(g.id)) g.level = level.get(map.get(g.id)[0])
+  grammar.sort((a, b) => a.level - b.level || a.id - b.id)
 }
 
 const readings = []
@@ -127,7 +146,7 @@ const situations = []
     else if (l.startsWith('## ')) {
       const [id, icon, title, titleKo] = l.slice(3).split(' | ').map((x) => x.trim())
       if (!titleKo || situations.some((s) => s.id === Number(id))) throw new Error(`Tình huống sai đầu mục: ${l}`)
-      situations.push({ id: Number(id), group, icon, title, titleKo, tip: '', items: [] })
+      situations.push({ id: Number(id), group, icon, title, titleKo, tip: '', items: [], dialogue: [] })
     } else if (l.startsWith('! ')) situations.at(-1).tip = l.slice(2).trim()
     else if (l.trim() && !l.startsWith('#')) {
       const [ko, vi] = splitPair(l, 'phrases')
@@ -136,13 +155,32 @@ const situations = []
   }
 }
 
+/** Hội thoại đóng vai: mỗi tình huống một đoạn, vai "나" là người học. */
+{
+  let s = null
+  for (const l of lines('curated/dialogues.txt')) {
+    if (l.startsWith('## ')) {
+      s = situations.find((x) => x.id === Number(l.slice(3)))
+      if (!s || s.dialogue.length) throw new Error(`Hội thoại sai tình huống: ${l}`)
+    } else if (l.trim() && !l.startsWith('#')) {
+      const [ko, vi] = splitPair(l, 'dialogues')
+      const m = /^([\uac00-\ud7a3]{1,5}): (.+)/.exec(ko)
+      if (!m) throw new Error(`Hội thoại thiếu tên người nói: ${l}`)
+      s.dialogue.push({ sp: m[1], ko: m[2], vi })
+    }
+  }
+  const missing = situations.filter((x) => !x.dialogue.some((d) => d.sp === '나'))
+  if (missing.length) throw new Error(`Thiếu hội thoại cho tình huống ${missing.map((x) => x.id).join(', ')}`)
+}
+
 let section = 1
+let written = false // phần "(bổ sung…)": câu soạn riêng cho những từ mà từ điển không có câu dùng được
 for (const l of lines('curated/sentences.txt')) {
   const head = /^# -+ TOPIK (\d)/.exec(l)
-  if (head) section = Number(head[1])
+  if (head) { section = Number(head[1]); written = l.includes('bổ sung') }
   if (!l.trim() || l.startsWith('#')) continue
   const [ko, vi] = splitPair(l, 'sentences')
-  sentences.push({ ko, vi, level: section })
+  sentences.push({ ko, vi, level: section, written })
 }
 
 /** Bản dịch cho câu ví dụ của từ điển (chọn bằng CANDIDATES=1); cấp tính theo từ khó nhất trong câu. */
@@ -185,30 +223,44 @@ for (const e of words) {
 const graded = (w) => (byWord.get(w) ?? []).filter((e) => LEVELS.includes(e.level) && !BOUND.has(e.pos) && !w.startsWith('-') && !w.endsWith('-'))
 const gradeOf = (w) => Math.min(...graded(w).map((e) => LEVELS.indexOf(e.level)))
 
-const course = new Map() // từ → { level, vi, related }
+const course = new Map() // từ → { level, vi, related, unit }
 for (const l of lessons1) for (const w of l.words) course.set(w.word, { level: 1, vi: w.vi, related: [] })
 
-/** N하다 / N되다… gộp vào danh từ gốc để không học một từ ba lần. */
+/** N하다 / N되다… để tra danh từ gốc. */
 const DERIVED = /(하다|되다|시키다|당하다|받다|스럽다|거리다|대다)$/
 const baseOf = (w) => {
   const m = DERIVED.exec(w)
   return m && m.index > 0 ? w.slice(0, m.index) : ''
 }
 
-const QUOTA = [[2, 0, 1000], [3, 1, 1400], [4, 1, 1600], [5, 2, 1900], [6, 2, 2100]]
-const pools = [0, 1, 2].map((g) => [...byWord.keys()]
-  .filter((w) => !w.includes(' ') && graded(w).length && gradeOf(w) === g)
-  .sort((a, b) => score(b) - score(a) || (a < b ? -1 : 1)))
-for (const [level, grade, quota] of QUOTA) {
-  let n = 0
-  for (const w of pools[grade]) {
-    if (n >= quota) break
-    if (course.has(w)) continue
-    const base = baseOf(w)
-    if (base && syllables(base).length >= 2 && graded(base).length && gradeOf(base) <= grade) continue
-    if (course.has(w + '하다')) continue
-    course.set(w, { level, vi: '', related: [] })
-    n++
+/**
+ * Cấp của từ lấy đúng theo danh mục chính thức của Viện Quốc ngữ Hàn Quốc (tools/data/nikl_vocab.tsv).
+ * TOPIK 1 soạn tay trong level1.txt, có kiểm tra đủ từ. Danh từ đã dạy ở dạng N하다 (공부 → 공부하다) thì không dạy lại.
+ */
+const official = lines('data/nikl_vocab.tsv').filter((l) => l && !l.startsWith('#')).map((l) => l.split('\t'))
+{
+  const missing = []
+  for (const [lv, w] of official) {
+    if (course.has(w) || course.has(w + '하다')) continue
+    if (lv === '1') { missing.push(w); continue }
+    // Từ điển chỉ có dạng tính từ, động từ: 다양 → 다양하다.
+    const form = byWord.has(w) ? w : ['하다', '되다'].map((x) => w + x).find((x) => byWord.has(x)) ?? w
+    if (!course.has(form)) course.set(form, { level: Number(lv), vi: gloss1.get(form) ?? '', related: [] })
+  }
+  if (missing.length) throw new Error(`level1.txt thiếu từ chính thức: ${missing.join(' ')}`)
+}
+/** Các bài "Từ mới 2026" nối vào cuối cấp. */
+const newLessons = []
+for (const e of krdict) if (e.unit === '구' && !byWord.has(e.word)) byWord.set(e.word, [{ ...e, pos: '구' }])
+for (const l of lines('curated/new_2026.txt')) {
+  if (l.startsWith('## ')) {
+    const [level, title] = l.slice(3).split(' | ')
+    newLessons.push({ level: Number(level), title: title.trim(), words: [] })
+  } else if (l.trim() && !l.startsWith('#')) for (const w of l.split(';').map((x) => x.trim())) {
+    if (!byWord.has(w)) throw new Error(`Từ mới không có trong từ điển: ${w}`)
+    if (course.has(w)) { console.warn('Từ mới đã có trong danh mục:', w); continue }
+    course.set(w, { level: newLessons.at(-1).level, vi: '', related: [], fresh: true })
+    newLessons.at(-1).words.push(w)
   }
 }
 for (const w of byWord.keys()) {
@@ -246,11 +298,12 @@ const tally = (list) => {
   return m
 }
 for (let level = 2; level <= 6; level++) {
-  const list = [...course].filter(([, c]) => c.level === level).map(([w]) => w) // đã theo thứ tự thông dụng
+  const bands = []
+  const list = [...course].filter(([, c]) => c.level === level && !c.fresh).map(([w]) => w).sort((a, b) => score(b) - score(a) || (a < b ? -1 : 1))
+  for (let i = 0; i < list.length; i += 120) bands.push(list.slice(i, i + 120))
   let lesson = 0
-  for (let i = 0; i < list.length; i += 120) {
-    // Trong mỗi nhóm 120 từ cùng độ thông dụng, gom từ cùng chủ đề vào một bài.
-    const band = list.slice(i, i + 120)
+  // Trong mỗi nhóm 120 từ cùng độ thông dụng, gom từ cùng chủ đề vào một bài.
+  for (const band of bands) {
     const cat = (w) => mainEntry(w)?.cat ?? ''
     const top = (w) => cat(w).split(' > ')[0]
     const count = tally(band.map(cat))
@@ -265,6 +318,7 @@ for (let level = 2; level <= 6; level++) {
       lessonsOut.push({ level, lesson: ++lesson, title: (sn >= 5 && SUB_VI[s]) || (tn >= 6 && CAT_VI[t]) || '', words: g })
     }
   }
+  for (const l of newLessons.filter((x) => x.level === level)) lessonsOut.push({ ...l, lesson: ++lesson })
 }
 
 // ================================================================ câu ví dụ
@@ -278,6 +332,8 @@ function courseMatch(tok) {
 }
 const headOf = (tok) => tok.search(/[\uac00-\ud7a3]/)
 
+const multiWord = [...course.keys()].filter((w) => w.includes(' '))
+
 /** Các từ của giáo trình trong câu; pos ≥ 0 khi từ đứng nguyên dạng ở đầu cụm (khoét được chỗ trống). */
 function targets(ko) {
   const out = []
@@ -288,14 +344,14 @@ function targets(ko) {
     if (m && !m.outside) out.push({ word: m.word, pos: m.noun ? at + lead : -1 })
     at += tok.length + 1
   }
-  for (const w of PHRASES) if (w.includes(' ') && ko.includes(w)) out.push({ word: w, pos: -1 })
+  for (const w of multiWord) if (ko.includes(w)) out.push({ word: w, pos: PHRASES.includes(w) ? -1 : ko.indexOf(w) })
   return out
 }
 
 const hardest = (ko) => Math.max(1, ...targets(ko).map((t) => course.get(t.word).level))
 for (const [ko, vi] of dictVi) sentences.push({ ko, vi, level: hardest(ko) })
 // Bỏ câu một từ và câu có chú thích trong ngoặc: không hợp với bài sắp xếp, nghe hiểu.
-for (const s of situations) for (const { ko, vi } of s.items) if (ko.includes(' ') && !vi.includes('(')) sentences.push({ ko, vi, level: hardest(ko) })
+for (const s of situations) for (const { ko, vi } of [...s.items, ...s.dialogue]) if (ko.includes(' ') && !vi.includes('(')) sentences.push({ ko, vi, level: hardest(ko) })
 
 const exOf = new Map() // từ → [{ ko, vi, pos }]
 for (const s of [...sentences].sort((a, b) => a.ko.length - b.ko.length)) {
@@ -303,6 +359,19 @@ for (const s of [...sentences].sort((a, b) => a.ko.length - b.ko.length)) {
     const l = exOf.get(t.word) ?? []
     if (l.length < 4 && !l.some((y) => y.ko === s.ko)) l.push({ ko: s.ko, vi: s.vi, pos: t.pos })
     exOf.set(t.word, l)
+  }
+}
+
+// Từ mà bộ nhận diện không nối được với câu soạn riêng (rút gọn, dễ lẫn với từ khác): so thẳng theo mặt chữ.
+for (const w of course.keys()) if (!exOf.has(w)) {
+  const stem = w.endsWith('다') ? w.slice(0, -1) : ''
+  const heads = !stem ? [w] : [stem, ...(w === '줄짓다' ? ['줄지'] : [...stem].length > 2 ? [stem.slice(0, -1)] : [])]
+  for (const h of heads) {
+    const fits = (tok) => (stem ? tok.startsWith(h) : tok === h || (tok.startsWith(h) && /^(은|는|이|가|을|를|의|에|에서|으로|로|도|과|와|이다|입니다|이에요)$/.test(tok.slice(h.length).replace(/[^가-힣]/g, ''))))
+    const s = sentences.find((x) => x.written && x.ko.split(' ').some((t) => fits(t.replace(/^[^가-힣]+/, ''))))
+    if (!s) continue
+    exOf.set(w, [{ ko: s.ko, vi: s.vi, pos: stem ? -1 : s.ko.search(new RegExp(`(?<![가-힣])${h}`)) }])
+    break
   }
 }
 
@@ -334,6 +403,7 @@ function dictExamples(w, entries, max, wantPhrase) {
     let at = 0
     let pos = -2
     let hard = 0
+    if (w.includes(' ') && t.includes(w)) pos = t.indexOf(w)
     for (const tok of t.split(' ')) {
       const lead = headOf(tok)
       const m = lead < 0 ? null : matcher.match(tok)
@@ -369,7 +439,7 @@ const db = new DatabaseSync(file)
 db.exec(`
 PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA page_size=4096;
 CREATE TABLE words(id INTEGER PRIMARY KEY, word TEXT NOT NULL UNIQUE, pron TEXT NOT NULL, rom TEXT NOT NULL, ini TEXT NOT NULL, hanja TEXT NOT NULL, hanViet TEXT NOT NULL,
-  meaningVi TEXT NOT NULL, pos TEXT NOT NULL, related TEXT NOT NULL, defKo TEXT NOT NULL, defVi TEXT NOT NULL, level INTEGER NOT NULL, lesson INTEGER NOT NULL, orderInLevel INTEGER NOT NULL);
+  meaningVi TEXT NOT NULL, pos TEXT NOT NULL, related TEXT NOT NULL, defKo TEXT NOT NULL, defVi TEXT NOT NULL, level INTEGER NOT NULL, lesson INTEGER NOT NULL, orderInLevel INTEGER NOT NULL, topic TEXT NOT NULL);
 CREATE TABLE lessons(level INTEGER NOT NULL, lesson INTEGER NOT NULL, title TEXT NOT NULL, preview TEXT NOT NULL, wordCount INTEGER NOT NULL, PRIMARY KEY(level, lesson)) WITHOUT ROWID;
 CREATE TABLE examples(id INTEGER PRIMARY KEY, wordId INTEGER NOT NULL, ko TEXT NOT NULL, vi TEXT NOT NULL, pos INTEGER NOT NULL);
 CREATE TABLE sentences(id INTEGER PRIMARY KEY, level INTEGER NOT NULL, ko TEXT NOT NULL, vi TEXT NOT NULL, words TEXT NOT NULL);
@@ -377,7 +447,8 @@ CREATE TABLE chars(ch TEXT PRIMARY KEY, hanViet TEXT NOT NULL, eum TEXT NOT NULL
 CREATE TABLE dict(id INTEGER PRIMARY KEY, word TEXT NOT NULL, hom INTEGER NOT NULL, pos TEXT NOT NULL, pron TEXT NOT NULL, rom TEXT NOT NULL, ini TEXT NOT NULL, hanja TEXT NOT NULL, hanViet TEXT NOT NULL, meaningVi TEXT NOT NULL, senses TEXT NOT NULL);
 CREATE TABLE grammar(id INTEGER PRIMARY KEY, level INTEGER NOT NULL, afterLesson INTEGER NOT NULL, orderNo INTEGER NOT NULL, title TEXT NOT NULL, pattern TEXT NOT NULL, body TEXT NOT NULL, examples TEXT NOT NULL);
 CREATE TABLE readings(id INTEGER PRIMARY KEY, level INTEGER NOT NULL, afterLesson INTEGER NOT NULL, orderNo INTEGER NOT NULL, title TEXT NOT NULL, titleKo TEXT NOT NULL, body TEXT NOT NULL, questions TEXT NOT NULL);
-CREATE TABLE phrases(id INTEGER PRIMARY KEY, grp TEXT NOT NULL, icon TEXT NOT NULL, title TEXT NOT NULL, titleKo TEXT NOT NULL, tip TEXT NOT NULL, body TEXT NOT NULL);
+CREATE TABLE exam(id INTEGER PRIMARY KEY, type TEXT NOT NULL, body TEXT NOT NULL);
+CREATE TABLE phrases(id INTEGER PRIMARY KEY, grp TEXT NOT NULL, icon TEXT NOT NULL, title TEXT NOT NULL, titleKo TEXT NOT NULL, tip TEXT NOT NULL, body TEXT NOT NULL, dialogue TEXT NOT NULL);
 BEGIN;`)
 
 const POS_VI = {
@@ -387,7 +458,22 @@ const POS_VI = {
 const plain = (s) => s.toLowerCase().replace(/[^a-z]/g, '')
 const cleanPron = (p) => (p && /^[\uac00-\ud7a3 ]+$/.test(p) ? p : '')
 
-const insW = db.prepare('INSERT INTO words VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+/** Chủ đề: ưu tiên bảng xếp tay, rồi tới phân loại nghĩa của đúng mục từ đang dùng. */
+const topicMap = new Map(lines('curated/topics.txt').filter((l) => l.includes(':') && !l.startsWith('#')).flatMap((l) => {
+  const [id, list] = l.split(':')
+  if (!subTopic(id)) throw new Error(`topics.txt: không có nhóm "${id}"`)
+  return list.split(',').map((w) => [w.trim(), id])
+}))
+for (const w of topicMap.keys()) if (!course.has(w)) console.warn(`topics.txt: "${w}" không có trong giáo trình`)
+const noTopic = []
+function topicOf(w, entries) {
+  const cat = [...entries, ...graded(w), ...(byWord.get(w) ?? [])].find((e) => e.cat)?.cat ?? ''
+  const id = topicMap.get(w) ?? topicOfCat(cat)
+  if (!id) noTopic.push(cat ? `${w} (${cat})` : w)
+  return id
+}
+
+const insW = db.prepare('INSERT INTO words VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
 const insL = db.prepare('INSERT INTO lessons VALUES(?,?,?,?,?)')
 const insE = db.prepare('INSERT INTO examples(wordId, ko, vi, pos) VALUES(?,?,?,?)')
 const usedChars = new Map()
@@ -403,11 +489,11 @@ for (let level = 1; level <= 6; level++) {
       const main = entries[0]
       const origin = [...new Set(entries.map((e) => cleanOrigin(e.origin)).filter(Boolean))].slice(0, 2)
       const hv = [...new Set(origin.map(hanViet).filter(Boolean))].join(' / ')
-      const vi = c.vi || shortGloss(entries) || EXTRA_VI[w]
+      const vi = c.vi || shortGloss(entries) || EXTRA_VI[w] || ''
       if (!vi) stat.noVi.push(w)
       const pron = cleanPron(main?.pron) || pronounce(w)
       insW.run(++wid, w, pron === w ? '' : pron, plain(romanize(w, pron)), initials(w), origin.join(' / '), hv, vi, [...new Set(entries.map((e) => POS_VI[e.pos]).filter(Boolean))].slice(0, 2).join(', '),
-        c.related.join(', '), tidy(main?.senses[0]?.def), tidy(main?.senses[0]?.viDef), level, l.lesson, ++order)
+        c.related.join(', '), tidy(main?.senses[0]?.def), tidy(main?.senses[0]?.viDef), level, l.lesson, ++order, topicOf(w, entries))
       for (const o of origin) {
         const chars = [...o]
         // Âm Hàn của từng chữ Hán, khi số chữ khớp số âm tiết.
@@ -454,8 +540,38 @@ for (const e of krdict) {
 const spread = (i, n, total) => Math.max(1, Math.min(total, Math.round(((i + 1) * total) / (n + 0.5))))
 const lessonCount = (level) => lessonsOut.filter((x) => x.level === level).length
 const insG = db.prepare('INSERT INTO grammar VALUES(?,?,?,?,?,?,?,?)')
-const insP = db.prepare('INSERT INTO phrases VALUES(?,?,?,?,?,?,?)')
-for (const s of situations) insP.run(s.id, s.group, s.icon, s.title, s.titleKo, s.tip, JSON.stringify(s.items))
+const insP = db.prepare('INSERT INTO phrases VALUES(?,?,?,?,?,?,?,?)')
+for (const s of situations) insP.run(s.id, s.group, s.icon, s.title, s.titleKo, s.tip, JSON.stringify(s.items), JSON.stringify(s.dialogue))
+{
+  // Ngân hàng đề thi thử: body = { lines: [[người nói, lời]], qs: [{ q, o: [đúng, sai, sai, sai] }], note, answer?, ins? }.
+  const insX = db.prepare('INSERT INTO exam VALUES(?,?,?)')
+  let u = null
+  const units = []
+  for (const raw of lines('curated/exam.txt')) {
+    const l = raw.trim()
+    if (l.startsWith('## ')) { const [id, type] = l.slice(3).split('|').map((x) => x.trim()); units.push(u = { id: Number(id), type, lines: [], qs: [], note: '' }); continue }
+    if (!l || !u || l.startsWith('#')) continue
+    const rest = l.slice(1).trim()
+    if (l[0] === '?') u.qs.push({ q: rest, o: [] })
+    else if (l[0] === '*') { if (!u.qs.length) u.qs.push({ q: '', o: [] }); u.qs.at(-1).o.unshift(rest) }
+    else if (l[0] === '-') u.qs.at(-1).o.push(rest)
+    else if (l[0] === '>') u.note = rest
+    else if (l[0] === '+') u.ins = rest
+    else if (l[0] === '=') u.answer = rest
+    else if (u.answer !== undefined) u.answer += '\n' + l
+    else { const m = /^([가-힣]{1,4}): (.+)$/.exec(l); const sp = m && !['날짜', '장소', '신청', '상품', '시간', '요금', '제목'].includes(m[1]) ? m : null; u.lines.push(sp ? [sp[1], sp[2]] : ['', l]) }
+  }
+  const seen = new Set()
+  for (const { id, type, ...b } of units) {
+    const bad = seen.has(id) ? 'trùng id' : !b.note ? 'thiếu giải thích' : b.qs.some((q) => q.o.length !== 4 || new Set(q.o).size !== 4) ? 'mỗi câu cần 1 đúng, 3 sai khác nhau'
+      : type === 'order' && b.lines.length !== 4 ? 'cần đúng 4 câu' : type === 'insert' && !(b.ins && b.lines[0][1].includes('[ ]')) ? 'thiếu [ ] hoặc câu cần chèn'
+        : /^(write|speak)/.test(type) ? (b.answer ? '' : 'thiếu bài mẫu') : !b.qs.length && !['order', 'insert'].includes(type) ? 'thiếu câu hỏi' : ''
+    if (bad) throw new Error(`exam.txt ${id}: ${bad}`)
+    seen.add(id)
+    insX.run(id, type, JSON.stringify(b))
+  }
+  console.log('Ngân hàng đề:', units.length, 'mục,', units.reduce((n, x) => n + (x.qs.length || 1), 0), 'câu')
+}
 const insR = db.prepare('INSERT INTO readings VALUES(?,?,?,?,?,?,?,?)')
 for (let level = 1; level <= 6; level++) {
   const gs = grammar.filter((g) => g.level === level)
@@ -488,6 +604,7 @@ console.log('Từ:', wid, stat.total.slice(1).join('/'), '· bài:', [1, 2, 3, 4
 console.log('Từ có câu dịch:', stat.translated.slice(1).join('/'), '· câu ví dụ:', stat.examples, '· từ điển:', nd, '· chữ Hán:', usedChars.size)
 console.log('Ngữ pháp:', grammar.length, '· bài đọc:', readings.length, '· tình huống giao tiếp:', situations.length, '· câu có bản dịch:', new Set(sentences.map((s) => s.ko)).size)
 console.log('Không có ví dụ:', stat.noEx.length, stat.noEx.slice(0, 60).join(' '))
+console.log('Không có chủ đề:', noTopic.length, noTopic.slice(0, 40).join(', '))
 console.log('Không có nghĩa:', stat.noVi.length, stat.noVi.slice(0, 40).join(' '))
 if (process.env.VERBOSE) {
   for (const lv of [1, 2]) {

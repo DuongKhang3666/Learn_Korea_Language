@@ -1,120 +1,140 @@
 # Chào hỏi
-안녕하세요=xin chào; 안녕히 가세요=tạm biệt (chào người đi); 안녕히 계세요=tạm biệt (chào người ở lại); 감사합니다=cảm ơn (trang trọng); 고맙다=biết ơn, cảm ơn; 죄송합니다=xin lỗi (trang trọng); 미안하다=xin lỗi, áy náy; 네=vâng, dạ; 아니요=không (trả lời); 반갑다=vui mừng (được gặp)
+안녕하세요=xin chào; 안녕=chào (thân mật); 안녕히 가세요=tạm biệt (chào người đi); 안녕히 계세요=tạm biệt (chào người ở lại); 감사합니다=cảm ơn (trang trọng); 죄송합니다=xin lỗi (trang trọng); 네=vâng, dạ; 아니요=không (trả lời); 반갑다=vui mừng (được gặp); 고맙다=biết ơn, cảm ơn
 # Tôi và bạn
-저=tôi, em, con (khiêm tốn); 나=tôi, mình, tớ; 우리=chúng tôi, chúng ta; 너=bạn, cậu, mày; 씨=anh, chị, bạn (gọi sau tên); 이름=tên; 사람=người; 친구=bạn bè; 여러분=các bạn, quý vị; 이다=là
-# Nước và ngôn ngữ
-나라=đất nước, quốc gia; 한국=Hàn Quốc; 베트남=Việt Nam; 중국=Trung Quốc; 일본=Nhật Bản; 미국=Mỹ; 한국어=tiếng Hàn; 영어=tiếng Anh; 말=lời nói, tiếng nói; con ngựa; 외국인=người nước ngoài
+저=tôi, em, con (khiêm tốn); 나=tôi, mình, tớ; 제=của tôi, của em (khiêm tốn); tôi; 내=của tôi; tôi; 우리=chúng tôi, chúng ta; 너=bạn, cậu, mày; 씨=anh, chị, bạn (gọi sau tên); 이름=tên; 사람=người; 이다=là
+# Nước và người
+나라=đất nước, quốc gia; 한국=Hàn Quốc; 베트남=Việt Nam; 중국=Trung Quốc; 일본=Nhật Bản; 미국=Mỹ; 외국=nước ngoài; 외국인=người nước ngoài; 국적=quốc tịch; 고향=quê hương
+# Các nước khác
+영국=Anh; 프랑스=Pháp; 독일=Đức; 러시아=Nga; 캐나다=Canada; 태국=Thái Lan; 몽골=Mông Cổ; 말레이시아=Malaysia; 인도네시아=Indonesia; 영어=tiếng Anh
 # Nghề nghiệp
-학생=học sinh; 선생님=thầy giáo, cô giáo; 회사원=nhân viên công ty; 의사=bác sĩ; 간호사=y tá; 가수=ca sĩ; 배우=diễn viên; 기자=nhà báo, phóng viên; 주부=người nội trợ; 직업=nghề nghiệp
+학생=học sinh; 선생님=thầy giáo, cô giáo; 회사원=nhân viên công ty; 의사=bác sĩ; 가수=ca sĩ; 배우=diễn viên; 주부=người nội trợ; 직업=nghề nghiệp; 직원=nhân viên; 종업원=người phục vụ, nhân viên quán
 # Đây, đó, kia
-이것=cái này; 그것=cái đó; 저것=cái kia; 여기=đây, ở đây; 거기=đó, ở đó; 저기=kia, đằng kia; 무엇=cái gì; 누구=ai; 어디=đâu; 이=này; hai (Hán Hàn); răng
+이것=cái này; 그것=cái đó; 저것=cái kia; 여기=đây, ở đây; 거기=đó, ở đó; 저기=kia, đằng kia; 이=này; hai (Hán Hàn); răng; 그=đó, ấy; 누구=ai; 어디=đâu; 무엇=cái gì
 # Đồ vật quanh em
-책=sách; 공책=quyển vở; 연필=bút chì; 볼펜=bút bi; 가방=túi, cặp; 책상=bàn học, bàn làm việc; 의자=ghế; 시계=đồng hồ; 컴퓨터=máy vi tính; 휴대폰=điện thoại di động
+책=sách; 공책=quyển vở; 연필=bút chì; 볼펜=bút bi; 가방=túi, cặp; 책상=bàn học, bàn làm việc; 의자=ghế; 컴퓨터=máy vi tính; 지우개=cục tẩy; 필통=hộp bút
 # Trường học
-학교=trường học; 대학교=trường đại học; 교실=lớp học, phòng học; 도서관=thư viện; 공부하다=học, học tập; 배우다=học (điều gì, từ ai); 가르치다=dạy; 수업=giờ học, tiết học; 숙제=bài tập về nhà; 시험=kỳ thi, bài kiểm tra
+학교=trường học; 대학교=trường đại học; 대학=trường đại học, cao đẳng; 교실=lớp học, phòng học; 도서관=thư viện; 수업=giờ học, tiết học; 숙제=bài tập về nhà; 시험=kỳ thi, bài kiểm tra; 칠판=bảng (viết phấn); 사전=từ điển
+# Học tập
+공부하다=học, học tập; 배우다=học (điều gì, từ ai); 가르치다=dạy; 질문=câu hỏi; 대답=câu trả lời; 연습=luyện tập; 설명=giải thích; 열심히=chăm chỉ; 외국어=ngoại ngữ; 말=lời nói, tiếng nói; con ngựa
 # Có và không có
-있다=có; ở; 없다=không có; 아니다=không phải là; 많다=nhiều; 적다=ít; 지갑=cái ví; 돈=tiền; 우산=cái ô; 열쇠=chìa khóa; 안경=kính đeo mắt
+있다=có; ở; 없다=không có; 아니다=không phải là; 많다=nhiều; 적다=ít; 뭐=gì, cái gì (nói); 것=cái, thứ, điều; 지갑=cái ví; 돈=tiền; 우산=cái ô; 열쇠=chìa khóa; 안경=kính đeo mắt
 # Gia đình
-가족=gia đình; 아버지=bố; 어머니=mẹ; 부모님=bố mẹ; 형=anh trai (em trai gọi); 오빠=anh trai (em gái gọi); 누나=chị gái (em trai gọi); 언니=chị gái (em gái gọi); 동생=em; 아이=đứa trẻ, con
-# Họ hàng và người thân
-할아버지=ông; 할머니=bà; 아빠=ba, bố (thân mật); 엄마=má, mẹ (thân mật); 아들=con trai; 딸=con gái; 남편=chồng; 아내=vợ; 아저씨=chú, bác (người đàn ông); 아주머니=cô, bác (người phụ nữ)
+가족=gia đình; 아버지=bố; 어머니=mẹ; 부모님=bố mẹ; 형=anh trai (em trai gọi); 오빠=anh trai (em gái gọi); 누나=chị gái (em trai gọi); 언니=chị gái (em gái gọi); 동생=em; 남동생=em trai; 여동생=em gái
+# Họ hàng và người quen
+할아버지=ông; 할머니=bà; 딸=con gái; 남편=chồng; 아내=vợ; 아저씨=chú, bác (người đàn ông); 아주머니=cô, bác (người phụ nữ); 아이=đứa trẻ, con; 아기=em bé; 주인=chủ, chủ quán
 # Số thuần Hàn
 하나=một (thuần Hàn); 둘=hai (thuần Hàn); 셋=ba (thuần Hàn); 넷=bốn (thuần Hàn); 다섯=năm (thuần Hàn); 여섯=sáu (thuần Hàn); 일곱=bảy (thuần Hàn); 여덟=tám (thuần Hàn); 아홉=chín (thuần Hàn); 열=mười (thuần Hàn)
 # Số Hán Hàn
-일=một (Hán Hàn); ngày; việc; 삼=ba (Hán Hàn); 사=bốn (Hán Hàn); 오=năm (Hán Hàn); 육=sáu (Hán Hàn); 칠=bảy (Hán Hàn); 팔=tám (Hán Hàn); cánh tay; 구=chín (Hán Hàn); 공=số không; quả bóng; 십=mười (Hán Hàn)
+일=một (Hán Hàn); ngày; việc; 삼=ba (Hán Hàn); 사=bốn (Hán Hàn); 오=năm (Hán Hàn); 육=sáu (Hán Hàn); 칠=bảy (Hán Hàn); 팔=tám (Hán Hàn); cánh tay; 구=chín (Hán Hàn); 영=số không; 십=mười (Hán Hàn)
+# Hàng chục (thuần Hàn)
+스물=hai mươi (thuần Hàn); 서른=ba mươi (thuần Hàn); 마흔=bốn mươi (thuần Hàn); 여든=tám mươi (thuần Hàn); 일흔=bảy mươi (thuần Hàn); 아흔=chín mươi (thuần Hàn); 한=một (đứng trước đơn vị đếm); 두=hai (đứng trước đơn vị đếm); 세=ba (đứng trước đơn vị đếm); 살=tuổi
+# Hàng chục (Hán Hàn)
+이십=hai mươi (Hán Hàn); 삼십=ba mươi (Hán Hàn); 사십=bốn mươi (Hán Hàn); 오십=năm mươi (Hán Hàn); 육십=sáu mươi (Hán Hàn); 칠십=bảy mươi (Hán Hàn); 팔십=tám mươi (Hán Hàn); 구십=chín mươi (Hán Hàn); 번호=số; 전화번호=số điện thoại
 # Số lớn và tiền
-백=một trăm; 천=một nghìn; 만=mười nghìn, vạn; 영=số không; 원=won (tiền Hàn); 번=lần; số; 전화번호=số điện thoại; 몇=mấy, bao nhiêu; 얼마=bao nhiêu (tiền); 숫자=chữ số, con số
+백=một trăm; 천=một nghìn; 만=mười nghìn, vạn; 십만=một trăm nghìn; 백만=một triệu; 천만=mười triệu; 억=một trăm triệu; 원=won (tiền Hàn); 얼마=bao nhiêu (tiền); 몇=mấy, bao nhiêu
 # Đơn vị đếm
-개=cái, quả (đơn vị đếm); con chó; 명=người (đơn vị đếm); 살=tuổi; 권=quyển (đếm sách); 병=chai, lọ; bệnh; 잔=ly, chén; 마리=con (đếm động vật); 장=tờ, tấm; 대=chiếc, cái (xe, máy); 나이=tuổi tác
+개=cái, quả (đơn vị đếm); con chó; 명=người (đơn vị đếm); 권=quyển (đếm sách); 병=chai, lọ; bệnh; 잔=ly, chén; 마리=con (đếm động vật); 번=lần; số; 인분=suất, phần (ăn); 호=số (nhà, phòng, kỳ báo); 가지=loại, thứ (đơn vị đếm)
 # Thứ trong tuần
 월요일=thứ hai; 화요일=thứ ba; 수요일=thứ tư; 목요일=thứ năm; 금요일=thứ sáu; 토요일=thứ bảy; 일요일=chủ nhật; 요일=thứ (trong tuần); 주말=cuối tuần; 무슨=gì, nào (hỏi loại)
 # Ngày tháng
-오늘=hôm nay; 어제=hôm qua; 내일=ngày mai; 모레=ngày kia; 날짜=ngày tháng; 월=tháng (trong năm); 년=năm; 생일=sinh nhật; 언제=khi nào; 달=tháng; mặt trăng
+오늘=hôm nay; 어제=hôm qua; 내일=ngày mai; 모레=ngày kia; 그저께=hôm kia; 날짜=ngày tháng; 날=ngày; 월=tháng (trong năm); 년=năm; 달=tháng; mặt trăng
+# Mười hai tháng
+일월=tháng một; 이월=tháng hai; 삼월=tháng ba; 사월=tháng tư; 오월=tháng năm; 유월=tháng sáu; 칠월=tháng bảy; 팔월=tháng tám; 구월=tháng chín; 시월=tháng mười; 십일월=tháng mười một; 십이월=tháng mười hai
 # Giờ giấc
-시=giờ; 분=phút; vị, người (kính ngữ); 시간=thời gian, tiếng; 지금=bây giờ; 아침=buổi sáng; bữa sáng; 점심=bữa trưa; 저녁=buổi tối; bữa tối; 밤=ban đêm; hạt dẻ; 오전=buổi sáng (trước 12 giờ); 오후=buổi chiều (sau 12 giờ)
+시=giờ; 분=phút; vị, người (kính ngữ); 시간=thời gian, tiếng; 지금=bây giờ; 아침=buổi sáng; bữa sáng; 점심=bữa trưa; 저녁=buổi tối; bữa tối; 밤=ban đêm; hạt dẻ; 낮=ban ngày; 오전=buổi sáng (trước 12 giờ); 오후=buổi chiều (sau 12 giờ)
+# Bao lâu, khi nào
+언제=khi nào; 며칠=mấy ngày; ngày mấy; 하루=một ngày; 일주일=một tuần; 주일=tuần; 주=tuần; 동안=trong khoảng (thời gian); 기간=thời hạn, khoảng thời gian; 요즘=dạo này; 때=khi, lúc
+# Trước, sau, năm này năm khác
+전=trước; 후=sau; 다음=tiếp theo, sau; 지난주=tuần trước; 지난달=tháng trước; 지난해=năm ngoái (năm trước); 작년=năm ngoái; 올해=năm nay; 내년=năm sau; 이번=lần này, này (tuần này, tháng này)
 # Sinh hoạt hằng ngày
-일어나다=thức dậy; đứng dậy; 자다=ngủ; 씻다=rửa; 먹다=ăn; 마시다=uống; 하다=làm; 일하다=làm việc; 쉬다=nghỉ ngơi; 만나다=gặp; 보통=bình thường, thông thường
+일어나다=thức dậy; đứng dậy; 자다=ngủ; 잠=giấc ngủ; 씻다=rửa; 세수=rửa mặt; 샤워=tắm vòi sen; 먹다=ăn; 마시다=uống; 일하다=làm việc; 쉬다=nghỉ ngơi; 보통=bình thường, thông thường
 # Đi và đến
-가다=đi; 오다=đến; 다니다=đi lại đều đặn (học, làm); 나가다=đi ra ngoài; 들어오다=đi vào (phía người nói); 집=nhà; 회사=công ty; 은행=ngân hàng; 병원=bệnh viện; 시장=chợ
+가다=đi; 오다=đến; 다니다=đi lại đều đặn (học, làm); 나가다=đi ra ngoài; 나오다=đi ra (phía người nói); 들어가다=đi vào; 들어오다=đi vào (phía người nói); 돌아가다=trở về, quay lại; 돌아오다=trở về đây; 다녀오다=đi rồi về
 # Nơi chốn
-식당=nhà hàng, quán ăn; 가게=cửa hàng; 백화점=trung tâm thương mại; 우체국=bưu điện; 약국=hiệu thuốc; 공원=công viên; 극장=nhà hát, rạp; 서점=hiệu sách; 화장실=nhà vệ sinh; 커피숍=quán cà phê
+집=nhà; 회사=công ty; 은행=ngân hàng; 병원=bệnh viện; 시장=chợ; 식당=nhà hàng, quán ăn; 가게=cửa hàng; 백화점=trung tâm thương mại; 우체국=bưu điện; 약국=hiệu thuốc; 곳=nơi, chỗ
+# Nơi đi chơi
+공원=công viên; 극장=nhà hát, rạp; 영화관=rạp chiếu phim; 서점=hiệu sách; 커피숍=quán cà phê; 노래방=phòng karaoke; 박물관=viện bảo tàng; 수영장=bể bơi; 운동장=sân vận động, sân trường; 장소=địa điểm
+# Nơi làm việc và dịch vụ
+사무실=văn phòng; 대사관=đại sứ quán; 시청=tòa thị chính; 여행사=công ty du lịch; 미용실=tiệm làm tóc; 목욕탕=nhà tắm công cộng; 화장실=nhà vệ sinh; 기숙사=ký túc xá; 하숙집=nhà trọ có nấu ăn; 편의점=cửa hàng tiện lợi; 슈퍼마켓=siêu thị
 # Vị trí
-위=trên; 아래=dưới; 앞=trước; 뒤=sau; 옆=bên cạnh; 안=trong; 밖=ngoài; 사이=giữa, khoảng cách; 근처=gần đây, khu vực gần; 오른쪽=bên phải
+위=trên; 아래=dưới; 밑=bên dưới; 앞=trước; 뒤=sau; 옆=bên cạnh; 안=trong; 밖=ngoài; 사이=giữa, khoảng cách; 가운데=ở giữa; 근처=gần đây, khu vực gần
+# Hướng đi
+길=đường; 오른쪽=bên phải; 왼쪽=bên trái; 쪽=phía, hướng; 이쪽=phía này; 그쪽=phía đó; 저쪽=phía kia; 건너편=phía đối diện; 바로=ngay, ngay lập tức; 올라가다=đi lên
 # Món ăn Hàn
-음식=món ăn, thức ăn; 밥=cơm; 김치=kim chi; 국=canh; 비빔밥=cơm trộn; 불고기=thịt bò xào bulgogi; 김밥=cơm cuộn rong biển; 라면=mì gói; 냉면=mì lạnh; 반찬=món ăn kèm
-# Thịt, cá, trứng
-고기=thịt; 소고기=thịt bò; 돼지고기=thịt lợn; 닭고기=thịt gà; 생선=cá (thực phẩm); 계란=trứng gà; 두부=đậu phụ; 빵=bánh mì; 과자=bánh kẹo, snack; 떡=bánh gạo
-# Trái cây và rau
-과일=trái cây; 사과=quả táo; lời xin lỗi; 배=quả lê; bụng; thuyền; 포도=nho; 수박=dưa hấu; 딸기=dâu tây; 바나나=chuối; 귤=quýt; 야채=rau củ; 감자=khoai tây
-# Đồ uống
-물=nước; 커피=cà phê; 차=trà; xe; 우유=sữa; 주스=nước ép; 콜라=coca; 맥주=bia; 술=rượu; 얼음=đá lạnh; 컵=cái cốc
+음식=món ăn, thức ăn; 밥=cơm; 김치=kim chi; 비빔밥=cơm trộn; 불고기=thịt bò xào bulgogi; 김밥=cơm cuộn rong biển; 라면=mì gói; 냉면=mì lạnh; 떡볶이=bánh gạo cay; 잡채=miến trộn
+# Canh, lẩu và thịt
+고기=thịt; 갈비=sườn (nướng); 갈비탕=canh sườn bò; 삼계탕=gà hầm sâm; 김치찌개=canh kim chi; 된장찌개=canh tương đậu; 메뉴=thực đơn; 식사=bữa ăn; 시키다=gọi món; bảo làm; 빵=bánh mì
+# Trái cây
+과일=trái cây; 사과=quả táo; lời xin lỗi; 배=quả lê; bụng; thuyền; 포도=nho; 수박=dưa hấu; 딸기=dâu tây; 바나나=chuối; 귤=quýt; 감=quả hồng; 참외=dưa lê vàng; 오렌지=quả cam
+# Đồ uống và đồ ngọt
+물=nước; 커피=cà phê; 우유=sữa; 주스=nước ép; 콜라=coca; 사이다=nước ngọt có ga vị chanh; 음료수=nước giải khát; 술=rượu; 컵=cái cốc; 아이스크림=kem; 초콜릿=sô-cô-la
 # Vị và cảm giác ăn uống
-맛있다=ngon; 맛없다=không ngon, dở; 맵다=cay; 달다=ngọt; 짜다=mặn; 시다=chua; 쓰다=đắng; viết; dùng; đội; 배고프다=đói bụng; 배부르다=no bụng; 맛=vị
+맛있다=ngon; 맛없다=không ngon, dở; 맛=vị; 맵다=cay; 달다=ngọt; 짜다=mặn; 싱겁다=nhạt; 시다=chua; 쓰다=đắng; viết; dùng; đội; 고프다=đói (배가 고프다)
 # Mua sắm
-사다=mua; 팔다=bán; 비싸다=đắt; 싸다=rẻ; 값=giá, giá tiền; 쇼핑=mua sắm; 선물=quà; 주다=cho; 받다=nhận; 손님=khách
+사다=mua; 팔다=bán; 비싸다=đắt; 싸다=rẻ; 값=giá, giá tiền; 가격=giá cả; 쇼핑=mua sắm; 물건=đồ vật, hàng hóa; 고르다=chọn; 카드=thẻ; 손님=khách
+# Cho và nhận
+주다=cho; 드리다=biếu, dâng (kính ngữ của 주다); 받다=nhận; 선물=quà; 생일=sinh nhật; 생신=sinh nhật (kính ngữ); 편지=thư; 보내다=gửi; 우표=tem thư; 카메라=máy ảnh
 # Quần áo
-옷=quần áo; 바지=quần; 치마=váy; 셔츠=áo sơ mi; 양말=tất, vớ; 구두=giày da; 운동화=giày thể thao; 모자=mũ; 입다=mặc; 신다=đi, mang (giày, tất)
-# Màu sắc
-색=màu; 빨간색=màu đỏ; 파란색=màu xanh dương; 노란색=màu vàng; 까만색=màu đen; 하얀색=màu trắng; 초록색=màu xanh lá; 예쁘다=đẹp, xinh; 멋있다=ngầu, phong độ, đẹp; 어울리다=hợp, phù hợp
+옷=quần áo; 바지=quần; 치마=váy; 티셔츠=áo phông; 신발=giày dép; 구두=giày da; 운동화=giày thể thao; 모자=mũ; 입다=mặc; 신다=đi, mang (giày, tất)
 # To nhỏ, dài ngắn
-크다=to, lớn; 작다=nhỏ, bé; 길다=dài; 짧다=ngắn; 높다=cao; 낮다=thấp; 넓다=rộng; 좁다=hẹp, chật; 무겁다=nặng; 가볍다=nhẹ
-# Tốt xấu, mới cũ
-좋다=tốt, thích; 나쁘다=xấu, tồi; 새=mới; con chim; 좋아하다=thích; 싫다=ghét, không thích; 재미있다=thú vị, hay; 재미없다=chán, không hay; 쉽다=dễ; 어렵다=khó; 같다=giống, như nhau
+크다=to, lớn; 작다=nhỏ, bé; 길다=dài; 높다=cao; 낮다=thấp; 넓다=rộng; 무겁다=nặng; 가볍다=nhẹ; 예쁘다=đẹp, xinh; 멋있다=ngầu, phong độ, đẹp
+# Tốt xấu, thích ghét
+좋다=tốt, thích; 나쁘다=xấu, tồi; 좋아하다=thích; 싫다=ghét, không thích; 싫어하다=ghét, không thích; 재미있다=thú vị, hay; 재미없다=chán, không hay; 쉽다=dễ; 어렵다=khó; 힘들다=vất vả, mệt
+# Miêu tả
+같다=giống, như nhau; 다르다=khác nhau; 다른=khác; 아름답다=đẹp; 유명=sự nổi tiếng; 특별하다=đặc biệt; 어떻다=như thế nào, ra sao; 그렇다=như thế, đúng vậy; 한가하다=rảnh rỗi; 바쁘다=bận
 # Thời tiết
-날씨=thời tiết; 덥다=nóng (thời tiết); 춥다=lạnh (thời tiết); 따뜻하다=ấm áp; 시원하다=mát mẻ; 비=mưa; 눈=tuyết; mắt; 바람=gió; 맑다=trong, quang đãng; 흐리다=u ám, âm u
+날씨=thời tiết; 덥다=nóng (thời tiết); 춥다=lạnh (thời tiết); 따뜻하다=ấm áp; 시원하다=mát mẻ; 비=mưa; 눈=tuyết; mắt; 바람=gió; 불다=thổi (gió, kèn); 맑다=trong, quang đãng; 흐리다=u ám, âm u
 # Bốn mùa
-봄=mùa xuân; 여름=mùa hè; 가을=mùa thu; 겨울=mùa đông; 계절=mùa; 꽃=hoa; 나무=cây; 산=núi; 바다=biển; 하늘=bầu trời
+봄=mùa xuân; 여름=mùa hè; 가을=mùa thu; 겨울=mùa đông; 계절=mùa; 꽃=hoa; 나무=cây; 산=núi; 바다=biển; 고양이=mèo
 # Sở thích
-취미=sở thích; 영화=phim; 음악=âm nhạc; 노래=bài hát; 사진=ảnh; 그림=tranh; 운동=thể thao, vận động; 여행=du lịch; 춤=nhảy, múa; 게임=trò chơi, game
+취미=sở thích; 영화=phim; 음악=âm nhạc; 노래=bài hát; 가요=ca khúc, nhạc phổ thông; 사진=ảnh; 그림=tranh; 운동=thể thao, vận động; 여행=du lịch; 게임=trò chơi, game; 구경=ngắm, tham quan
 # Nghe, nhìn, đọc, viết
-보다=xem, nhìn; 듣다=nghe; 읽다=đọc; 말하다=nói; 이야기하다=nói chuyện, kể chuyện; 부르다=gọi; hát; 찍다=chụp (ảnh); 그리다=vẽ; 텔레비전=tivi; 신문=báo
+보다=xem, nhìn; 듣다=nghe; 읽다=đọc; 말하다=nói; 이야기하다=nói chuyện, kể chuyện; 부르다=gọi; hát; 찍다=chụp (ảnh); 그리다=vẽ; 단어=từ vựng; 글=bài viết, chữ
+# Phim ảnh, âm nhạc
+텔레비전=tivi; 드라마=phim truyền hình; 뉴스=tin tức, thời sự; 신문=báo; 프로그램=chương trình; 연극=kịch; 콘서트=buổi hòa nhạc; 영화배우=diễn viên điện ảnh; 피아노=đàn piano; 춤=nhảy, múa; 추다=nhảy (춤을 추다); 춤추다=nhảy múa
 # Thể thao
-축구=bóng đá; 야구=bóng chày; 농구=bóng rổ; 수영=bơi lội; 테니스=quần vợt; 등산=leo núi; 자전거=xe đạp; 타다=đi, cưỡi (xe, tàu); 걷다=đi bộ; 뛰다=chạy, nhảy
+축구=bóng đá; 야구=bóng chày; 농구=bóng rổ; 수영=bơi lội; 테니스=quần vợt; 탁구=bóng bàn; 태권도=taekwondo; 스키=trượt tuyết; 등산=leo núi; 치다=đánh (bóng, đàn); vỗ; 걷다=đi bộ
 # Phương tiện đi lại
-버스=xe buýt; 지하철=tàu điện ngầm; 택시=taxi; 기차=tàu hỏa; 비행기=máy bay; 역=nhà ga; 정류장=trạm xe buýt; 공항=sân bay; 표=vé; 내리다=xuống (xe); rơi xuống
-# Đường đi
-길=đường; 왼쪽=bên trái; 쪽=phía, hướng; 똑바로=thẳng; 건너편=phía đối diện; 멀다=xa; 가깝다=gần; 빠르다=nhanh; 느리다=chậm; 걸리다=mất (thời gian); mắc phải
+버스=xe buýt; 지하철=tàu điện ngầm; 지하철역=ga tàu điện ngầm; 택시=taxi; 기차=tàu hỏa; 비행기=máy bay; 자전거=xe đạp; 자동차=ô tô; 역=nhà ga; 정류장=trạm xe buýt; 터미널=bến xe
+# Đi lại
+타다=đi, cưỡi (xe, tàu); 내리다=xuống (xe); rơi xuống; 갈아타다=đổi (xe, tàu); 걸리다=mất (thời gian); mắc phải; 표=vé; 공항=sân bay; 교통=giao thông; 운전=lái xe; 멀다=xa; 가깝다=gần; 빠르다=nhanh
+# Địa danh Hàn Quốc
+서울=Seoul; 부산=Busan; 인천=Incheon; 제주도=đảo Jeju; 남산=núi Namsan; 남대문=cổng Namdaemun; 동대문=cổng Dongdaemun; 건물=tòa nhà; 한복=hanbok, áo truyền thống Hàn; 문화=văn hóa
 # Câu hỏi
-왜=tại sao; 어떻게=như thế nào; 어떤=như thế nào, nào; 어느=nào (chọn một); 누가=ai (chủ ngữ); 얼마나=bao lâu, bao nhiêu; 질문=câu hỏi; 대답=câu trả lời; 묻다=hỏi; 알다=biết
-# Hiểu và không hiểu
-모르다=không biết; 이해하다=hiểu; 생각하다=suy nghĩ; 기억하다=nhớ, ghi nhớ; 잊다=quên; 단어=từ vựng; 문장=câu; 뜻=nghĩa, ý nghĩa; 글=bài viết, chữ; 한글=chữ Hangeul
-# Trạng từ hay dùng
-아주=rất; 너무=quá, rất; 정말=thật sự; 조금=một chút; 많이=nhiều; 잘=tốt, giỏi; 못=không thể; 다=tất cả, hết; 더=hơn, thêm; 제일=nhất
-# Thường xuyên hay thỉnh thoảng
-항상=luôn luôn; 자주=thường xuyên; 가끔=thỉnh thoảng; 매일=mỗi ngày; 다시=lại, lần nữa; 또=lại, nữa; 빨리=nhanh; 천천히=chậm rãi, từ từ; 일찍=sớm; 늦게=muộn
+왜=tại sao; 어떻게=như thế nào; 어떤=như thế nào, nào; 어느=nào (chọn một); 누가=ai (chủ ngữ); 얼마나=bao lâu, bao nhiêu; 묻다=hỏi; 이유=lý do; 알다=biết; 모르다=không biết
+# Suy nghĩ và trao đổi
+생각하다=suy nghĩ; 마음=lòng, tấm lòng; 대화=cuộc trò chuyện; 말씀=lời nói (kính ngữ); 알리다=báo cho biết; 안내=hướng dẫn; 회의=cuộc họp; 맞다=đúng; 잘못=lỗi; sai; 수첩=sổ tay
+# Trạng từ mức độ
+아주=rất; 너무=quá, rất; 정말=thật sự; 참=thật, quả là; 조금=một chút; 좀=một chút; làm ơn; 많이=nhiều; 더=hơn, thêm; 가장=nhất; 제일=nhất; 별로=không… mấy
+# Trạng từ cách thức
+잘=tốt, giỏi; 못=không thể; 다=tất cả, hết; 꼭=nhất định; 특히=đặc biệt là; 주로=chủ yếu; 같이=cùng nhau; 함께=cùng, cùng với; 혼자=một mình; 빨리=nhanh; 천천히=chậm rãi, từ từ
+# Trạng từ thời gian
+자주=thường xuyên; 매일=mỗi ngày; 다시=lại, lần nữa; 또=lại, nữa; 계속=liên tục, tiếp tục; 아직=vẫn, chưa; 일찍=sớm; 늦게=muộn; 먼저=trước, trước tiên; 나중=sau này, lát nữa; 잠시=một lát, chốc lát
 # Nối câu
-그리고=và; 그런데=nhưng, thế mà; nhân tiện; 하지만=nhưng; 그래서=vì vậy; 그러면=nếu vậy thì; 같이=cùng nhau; 함께=cùng, cùng với; 혼자=một mình; 먼저=trước, trước tiên; 나중=sau này, lát nữa
+그리고=và; 그런데=nhưng, thế mà; nhân tiện; 하지만=nhưng; 그렇지만=nhưng, tuy nhiên; 그래서=vì vậy; 그러니까=vì vậy, cho nên; 그러면=nếu vậy thì; 그럼=vậy thì; 여러=nhiều (loại, người); 여러분=các bạn, quý vị
+# Đáp lời
+예=vâng, dạ (trang trọng); 그래=ừ, được; 글쎄요=để xem đã, tôi không chắc; 아=a, à; 와=ồ, oa; 음=ừm; 여보세요=a lô; 실례=thất lễ; 어서=mau, nhanh lên; 안녕히=bình an (trong lời chào)
 # Cơ thể
-몸=cơ thể; 머리=đầu; tóc; 얼굴=khuôn mặt; 코=mũi; 입=miệng; 귀=tai; 손=tay, bàn tay; 발=bàn chân; 다리=chân; cây cầu; 목=cổ; 어깨=vai
+몸=cơ thể; 머리=đầu; tóc; 얼굴=khuôn mặt; 코=mũi; 입=miệng; 귀=tai; 손=tay, bàn tay; 발=bàn chân; 다리=chân; cây cầu; 목=cổ
 # Đau ốm
-아프다=đau, ốm; 감기=cảm cúm; 열나다=bị sốt; 기침=ho; 약=thuốc; 건강=sức khỏe; 조심하다=cẩn thận; 피곤하다=mệt mỏi; 푹=(nghỉ, ngủ) say, kỹ; 괜찮다=ổn, không sao
-# Cảm xúc
-기분=tâm trạng; 기쁘다=vui mừng; 슬프다=buồn; 행복하다=hạnh phúc; 사랑하다=yêu; 무섭다=sợ, đáng sợ; 웃다=cười; 울다=khóc; 걱정하다=lo lắng; 화나다=tức giận
+아프다=đau, ốm; 감기=cảm cúm; 열나다=bị sốt; 약=thuốc; 건강=sức khỏe; 피곤하다=mệt mỏi; 괜찮다=ổn, không sao; 담배=thuốc lá; 피우다=hút (thuốc); làm nở; 나다=mọc, phát sinh; 조용하다=yên tĩnh
+# Cảm xúc và quan hệ
+기분=tâm trạng; 기쁘다=vui mừng; 슬프다=buồn; 사랑하다=yêu; 웃다=cười; 울다=khóc; 친구=bạn bè; 사귀다=kết bạn, hẹn hò; 친하다=thân thiết; 친절하다=tử tế, thân thiện
 # Ngôi nhà
-방=phòng; 문=cửa; 창문=cửa sổ; 부엌=nhà bếp; 거실=phòng khách; 침대=giường; 냉장고=tủ lạnh; 아파트=căn hộ, chung cư; 층=tầng; 살다=sống
+방=phòng; 문=cửa; 창문=cửa sổ; 부엌=nhà bếp; 거실=phòng khách; 침대=giường; 가구=đồ nội thất; 에어컨=máy điều hòa; 아파트=căn hộ, chung cư; 층=tầng; 살다=sống
 # Việc nhà
-청소하다=dọn dẹp; 빨래하다=giặt giũ; 요리하다=nấu ăn; 만들다=làm, chế tạo; 열다=mở; 닫다=đóng; 켜다=bật; 끄다=tắt; 깨끗하다=sạch sẽ; 더럽다=bẩn
-# Đồ ăn trên bàn
-그릇=bát; 숟가락=thìa; 젓가락=đũa; 접시=đĩa; 식탁=bàn ăn; 설탕=đường (gia vị); 소금=muối; 고추=ớt; 마늘=tỏi; 기름=dầu
-# Điện thoại và thư từ
-전화=điện thoại; 전화하다=gọi điện; 편지=thư; 이메일=email; 보내다=gửi; 인터넷=internet; 메시지=tin nhắn; 번호=số; 주소=địa chỉ; 연락하다=liên lạc
-# Hẹn gặp
-약속=cuộc hẹn; lời hứa; 시작하다=bắt đầu; 끝나다=kết thúc; 기다리다=đợi; 늦다=muộn; 바쁘다=bận; 초대하다=mời; 파티=bữa tiệc; 오래=lâu; 이따가=lát nữa
-# Kế hoạch
-방학=kỳ nghỉ (của học sinh); 휴가=kỳ nghỉ (của người đi làm); 계획=kế hoạch; 준비하다=chuẩn bị; 예약하다=đặt trước; 호텔=khách sạn; 여권=hộ chiếu; 비자=thị thực, visa; 도착하다=đến nơi; 출발하다=xuất phát
+청소하다=dọn dẹp; 요리하다=nấu ăn; 만들다=làm, chế tạo; 열다=mở; 닫다=đóng; 켜다=bật; 끄다=tắt; 깨끗하다=sạch sẽ; 그릇=bát; 소금=muối; 불=lửa; đèn
+# Làm và trở thành
+하다=làm; 되다=trở thành; được; 사용=sử dụng; 생활=sinh hoạt, đời sống; 아르바이트=việc làm thêm; 퇴근=tan làm; 졸업=tốt nghiệp; 지내다=sống, trải qua; 지나다=trôi qua; đi qua; 못하다=không làm được, kém; 잘하다=làm giỏi
+# Điện thoại và hẹn gặp
+전화=điện thoại; 전화하다=gọi điện; 인터넷=internet; 주소=địa chỉ; 약속=cuộc hẹn; lời hứa; 만나다=gặp; 기다리다=đợi; 시작하다=bắt đầu; 끝나다=kết thúc; 늦다=muộn; 이따가=lát nữa
+# Kế hoạch và chuyến đi
+방학=kỳ nghỉ (của học sinh); 휴가=kỳ nghỉ (của người đi làm); 계획=kế hoạch; 준비하다=chuẩn bị; 호텔=khách sạn; 여권=hộ chiếu; 도착하다=đến nơi; 출발하다=xuất phát; 산책=đi dạo; 중=trong, đang
 # Dịp đặc biệt
-결혼하다=kết hôn; 축하하다=chúc mừng; 케이크=bánh kem; 설날=Tết Nguyên đán; 추석=Tết Trung thu; 명절=ngày lễ tết; 인사하다=chào hỏi; 절=lạy; chùa; 한복=hanbok, áo truyền thống Hàn; 놀다=chơi
-# Động vật
-동물=động vật; 강아지=chó con; 고양이=mèo; 소=bò; 돼지=lợn; 닭=gà; 호랑이=hổ; 물고기=cá (đang sống); 토끼=thỏ
+파티=bữa tiệc; 초대하다=mời; 축하하다=chúc mừng; 케이크=bánh kem; 인사하다=chào hỏi; 놀다=chơi; 감사=sự biết ơn; 죄송하다=có lỗi, xin lỗi; 미안하다=xin lỗi, áy náy; 처음=lần đầu tiên
 # Động tác
-앉다=ngồi; 서다=đứng; 눕다=nằm; 들다=cầm, xách; 놓다=đặt, để; 넣다=bỏ vào; 찾다=tìm; 잃어버리다=đánh mất; 가져오다=mang đến; 빌리다=mượn, thuê
+앉다=ngồi; 들다=cầm, xách; 넣다=bỏ vào; 찾다=tìm; 찾아보다=tìm thử, tra cứu; 걸다=treo; gọi (điện); 빌리다=mượn, thuê; 가지다=có, sở hữu; 바꾸다=đổi; 말다=đừng, thôi
 # Nhờ vả và giúp đỡ
-도와주다=giúp đỡ; 부탁하다=nhờ vả; 필요하다=cần; 가지다=có, sở hữu; 보여주다=cho xem; 바꾸다=đổi; 고치다=sửa; 물어보다=hỏi thử; 잠깐=một lát; 여보세요=a lô
-# Giới thiệu bản thân
-소개하다=giới thiệu; 고향=quê hương; 전공=chuyên ngành; 유학생=du học sinh; 처음=lần đầu tiên; 남자=con trai, đàn ông; 여자=con gái, phụ nữ; 어른=người lớn; 대학생=sinh viên; 반=lớp; một nửa
-# Nơi ở và thành phố
-도시=thành phố; 서울=Seoul; 시골=nông thôn; 건물=tòa nhà; 엘리베이터=thang máy; 계단=cầu thang; 주차장=bãi đỗ xe; 편의점=cửa hàng tiện lợi; 슈퍼마켓=siêu thị; 세탁소=tiệm giặt là
-# Nhiều ít, trước sau
-모두=tất cả, mọi người; 전부=toàn bộ; 다른=khác; 다르다=khác nhau; 비슷하다=tương tự; 작년=năm ngoái; 올해=năm nay; 내년=năm sau; 지난주=tuần trước; 다음=tiếp theo, sau
-# Tính cách và ngoại hình
-친절하다=tử tế, thân thiện; 착하다=hiền lành, ngoan; 조용하다=yên tĩnh; 시끄럽다=ồn ào; 젊다=trẻ; 키=chiều cao; 귀엽다=đáng yêu; 똑똑하다=thông minh; 재미=sự thú vị; 인기=sự nổi tiếng, được yêu thích
+돕다=giúp; 도와주다=giúp đỡ; 부탁하다=nhờ vả; 필요하다=cần; 보여주다=cho xem; 소개하다=giới thiệu; 잠깐=một lát; 모두=tất cả, mọi người; 학생증=thẻ sinh viên; 전공=chuyên ngành
+# Người và kính ngữ
+남자=con trai, đàn ông; 여자=con gái, phụ nữ; 대학생=sinh viên; 반=lớp; một nửa; 키=chiều cao; 계시다=ở (kính ngữ của 있다); 주무시다=ngủ (kính ngữ của 자다); 잡수시다=ăn, dùng bữa (kính ngữ)

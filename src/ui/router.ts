@@ -11,8 +11,14 @@ export const route = signal(current())
 const savedDepth = () => (history.state as { depth?: number } | null)?.depth
 let depth = savedDepth() ?? 0
 
+/** Hướng đi của lần chuyển màn sắp tới, CSS dựa vào đó để trượt đúng chiều. */
+let tabbing = false
+
 window.addEventListener('hashchange', () => {
-  depth = savedDepth() ?? depth
+  const to = savedDepth()
+  document.documentElement.dataset.nav = tabbing ? 'tab' : to !== undefined && to < depth ? 'back' : 'forward'
+  tabbing = false
+  depth = to ?? depth
   history.replaceState({ depth }, '')
   route.value = current()
   window.scrollTo(0, 0)
@@ -27,12 +33,15 @@ export const nav = {
   },
   /** Chuyển tab: không chồng thêm lịch sử. */
   tab(path: string) {
+    if (path === route.value) return void window.scrollTo({ top: 0, behavior: document.documentElement.dataset.motion === 'off' ? 'auto' : 'smooth' })
     depth = 0
+    tabbing = true
     location.replace('#' + encodeURI(path))
   },
   back() {
     if (depth > 0) history.back()
     else {
+      tabbing = true
       location.replace('#/')
     }
   },

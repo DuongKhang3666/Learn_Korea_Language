@@ -1,6 +1,7 @@
 import { isNative } from './platform'
 import { dayString } from './repo'
 import { settings, updateSettings } from './settings'
+import { migrateCourse } from './migrate'
 import * as U from './user'
 
 /** Sao lưu / khôi phục tiến độ bằng file JSON, dùng chung cho bản web, iPhone và Android. */
@@ -44,6 +45,7 @@ export async function importJson(text: string): Promise<number> {
   }))
   const flags = arr(root.flags).map((f) => ({ key: str(f.key), value: num(f.value) })).filter((f) => f.key)
   await U.replaceAll({ cards, logs, custom, lessons, flags })
+  migrateCourse()
   return cards.length
 }
 

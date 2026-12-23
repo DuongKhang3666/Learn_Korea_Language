@@ -1,10 +1,9 @@
 import { useEffect } from 'preact/hooks'
-import { Volume2 } from 'lucide-preact'
 import { answerFeedback } from '../data/feedback'
 import { confusables, pronounce } from '../data/hangul'
 import { shuffle, type StudyItem } from '../data/repo'
 import { speak } from '../data/tts'
-import { Pron, shortMeaning } from '../ui/components'
+import { ListenButton, Pron, shortMeaning, WordFace } from '../ui/components'
 
 export type QType = 'WORD_TO_MEANING' | 'MEANING_TO_WORD' | 'LISTEN_TO_WORD' | 'LISTEN_SOUND'
 export const QTYPES: { id: QType; title: string }[] = [
@@ -51,18 +50,18 @@ export function QuestionView({ q, chosen, onChoose }: { q: Question; chosen: num
   const title = QTYPES.find((t) => t.id === q.type)!.title
   return (
     <div class="question">
-      <div class="label accent-primary">{title}</div>
+      <h2 class="q-title">{title}</h2>
       <div class="q-prompt">
         {q.type === 'WORD_TO_MEANING' && (
           <>
-            <div class={`word-face ${q.item.word.length > 4 ? 'long' : ''}`} lang="ko">{q.item.word}</div>
+            <WordFace text={q.item.word} />
             {chosen >= 0 && <Pron word={q.item.word} pron={q.item.pron} class="pron-m" />}
           </>
         )}
         {q.type === 'MEANING_TO_WORD' && <div class="title-l center">{shortMeaning(q.item.meaning)}</div>}
         {listen && (
           <>
-            <button type="button" class="icon-btn tonal xl" aria-label="Nghe lại" onClick={() => speak(q.item.word)}><Volume2 size={44} /></button>
+            <ListenButton sound={q.item.word} />
             {q.type === 'LISTEN_SOUND' && <div class="small muted center">{shortMeaning(q.item.meaning)}</div>}
           </>
         )}

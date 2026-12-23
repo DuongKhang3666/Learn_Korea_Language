@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import { PenLine, Volume2 } from 'lucide-preact'
 import { compose, LEADS, pronounce, romanize, VOWELS } from '../data/hangul'
+import { answerFeedback } from '../data/feedback'
 import * as R from '../data/repo'
 import { speak } from '../data/tts'
 import { flags, setFlag, userVersion } from '../data/user'
-import { Card, Page, Progress, TtsWarning } from '../ui/components'
+import { Card, Page, Progress, TtsWarning, ListenButton, ResultHero, WordFace } from '../ui/components'
 import { nav, useKept } from '../ui/router'
 
 /** Nhập môn bảng chữ: nguyên âm, phụ âm, ghép chữ, patchim, quy tắc đọc và luyện nghe. */
@@ -231,7 +232,7 @@ function Composer() {
       <p class="small">Mỗi âm tiết = phụ âm đầu + nguyên âm, có thể thêm patchim. Nguyên âm đứng (ㅏㅓㅣ…) nằm bên phải, nguyên âm nằm (ㅗㅜㅡ…) nằm bên dưới. Âm tiết bắt đầu bằng nguyên âm thì thêm ㅇ câm ở đầu.</p>
       <Card class="board">
         <button type="button" class="compose-out" aria-label={`Nghe ${out}`} onClick={() => speak(out)}>
-          <span class="word-face" lang="ko">{out}</span>
+          <WordFace text={out} cell={128} />
           <span class="row gap-s center"><Volume2 size={20} /> {romanize(out)}</span>
         </button>
       </Card>
@@ -257,8 +258,7 @@ function ListeningQuiz() {
   useEffect(() => { if (q) speak(q.options[q.answer]) }, [q])
   if (!q) return (
     <div class="result">
-      <div class="emoji">{correct >= 8 ? '🎉' : '💪'}</div>
-      <div class="title-l">Đúng {correct}/{qs.length}</div>
+      <ResultHero right={correct} total={qs.length} title={`Đúng ${correct}/${qs.length} câu`} />
       <p class="muted">{correct >= 8 ? 'Tai bạn đã quen âm Hàn rồi.' : 'Âm thường, bật hơi và căng cần thời gian để quen — cứ học tiếp và quay lại luyện sau.'}</p>
       <button type="button" class="btn outlined block" onClick={() => { setSeed(seed + 1); setI(0); setChosen(-1); setCorrect(0) }}>Luyện lại</button>
     </div>
@@ -266,9 +266,9 @@ function ListeningQuiz() {
   return (
     <div class="question">
       <Progress value={i / qs.length} />
-      <div class="label accent-primary center">Câu {i + 1}/{qs.length} · Nghe và chọn chữ đúng</div>
+      <div class="row between"><h2 class="q-title">Nghe và chọn chữ đúng</h2><span class="label">{i + 1}/{qs.length}</span></div>
       <div class="q-prompt">
-        <button type="button" class="icon-btn tonal xl" aria-label="Nghe lại" onClick={() => speak(q.options[q.answer])}><Volume2 size={44} /></button>
+        <ListenButton sound={q.options[q.answer]} />
       </div>
       <div class="options three">
         {q.options.map((o, k) => (
@@ -276,6 +276,7 @@ function ListeningQuiz() {
             onClick={() => {
               if (chosen >= 0) { speak(o); return }
               setChosen(k)
+              answerFeedback(k === q.answer)
               if (k === q.answer) setCorrect(correct + 1)
             }}>
             <span class="headline" lang="ko">{o}</span>

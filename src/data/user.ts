@@ -147,6 +147,14 @@ export function putLesson(p: LessonProgress) {
   bump()
 }
 
+/** Thay toàn bộ tiến độ bài học (khi giáo trình được xếp lại). */
+export function replaceLessons(list: LessonProgress[]) {
+  lessons.clear()
+  list.forEach((p) => lessons.set(lessonKey(p.level, p.lesson), p))
+  write('lessons', (s) => { s.clear(); list.forEach((p) => s.put(p)) })
+  bump()
+}
+
 export function setFlag(key: string, value = Date.now()) {
   flags.set(key, value)
   write('flags', (s) => s.put({ key, value }))

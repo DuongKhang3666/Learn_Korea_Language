@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'preact/hooks'
 import { content } from '../data/content'
+import { answerFeedback, finishFeedback } from '../data/feedback'
 import * as R from '../data/repo'
-import { speak } from '../data/tts'
-import { Card, ExampleRow, Page, Progress, Rom, TtsWarning } from '../ui/components'
+import { canSpeak, speak } from '../data/tts'
+import { Card, ExampleRow, Page, Rom, TtsWarning, AnswerBar, ResultHero } from '../ui/components'
 import { nav } from '../ui/router'
 
 interface GrammarExample { ko: string; tokens: string[]; vi: string }
@@ -33,12 +34,8 @@ export function Grammar({ id }: { id: number }) {
     return (
       <Page title={title}>
         <div class="result">
-          <div class="emoji">🎉</div>
-          <div class="title-l center">Hoàn thành: {g.title}</div>
-          <Card tone="secondary">
-            <div class="label">Ghi nhớ</div>
-            <div class="title-m">{g.pattern}</div>
-          </Card>
+          <ResultHero title={`Hoàn thành: ${g.title}`} />
+          <div class="pattern" lang="ko" style={{ alignSelf: 'stretch' }}>{g.pattern}</div>
           {next && <button type="button" class="btn filled block" onClick={() => nav.replace(R.itemRoute(next))}>Tiếp theo: {R.itemLabel(next)}</button>}
           <button type="button" class="btn outlined block" onClick={() => setMode('read')}>Xem lại bài</button>
           <button type="button" class="btn outlined block" onClick={() => nav.back()}>Xong</button>
@@ -49,9 +46,8 @@ export function Grammar({ id }: { id: number }) {
 
   if (mode === 'practice') {
     return (
-      <Page title={title}>
-        <OrderingPractice examples={examples} onDone={() => { R.completeGrammar(g.id); setNext(R.nextItem()); setMode('done') }} />
-      </Page>
+      <OrderingPractice title={title} examples={examples} onExit={() => setMode('read')}
+        onDone={() => { R.completeGrammar(g.id); finishFeedback(); setNext(R.nextItem()); setMode('done') }} />
     )
   }
 
@@ -66,7 +62,7 @@ export function Grammar({ id }: { id: number }) {
       <h3 class="section-title">Ví dụ</h3>
       <Card>
         <div class="examples flush">
-          {examples.map((ex, i) => <ExampleRow key={i} ko={ex.ko} vi={ex.vi} />)}
+          {examples.map((ex, i) => <ExampleRow key={i} ko={ex.ko} vi={ex.vi} save />)}
         </div>
       </Card>
     </Page>
@@ -74,7 +70,7 @@ export function Grammar({ id }: { id: number }) {
 }
 
 /** Bài tập: chạm các cụm từ theo đúng thứ tự để tạo thành câu. */
-function OrderingPractice({ examples, onDone }: { examples: GrammarExample[]; onDone: () => void }) {
+function OrderingPractice({ title, examples, onDone, onExit }: { title: string; examples: GrammarExample[]; onDone: () => void; onExit: () => void }) {
   // Chỉ dùng câu có từ 3 phần trở lên cho bài sắp xếp.
   const items = useMemo(() => {
     const long = examples.filter((e) => e.tokens.length >= 3)
@@ -98,14 +94,22 @@ function OrderingPractice({ examples, onDone }: { examples: GrammarExample[]; on
   const check = () => {
     const ok = chosen.map((i) => ex.tokens[i]).join(' ') === ex.ko
     setChecked(ok)
+    answerFeedback(ok)
     speak(ex.ko)
   }
 
   return (
-    <>
-      <Progress value={(index + 1) / items.length} />
-      <div class="label accent-primary">Câu {index + 1}/{items.length} · Sắp xếp thành câu đúng</div>
-      <Card><div class="title-m">{ex.vi}</div></Card>
+    <Page title={title} onBack={onExit} progress={{ at: index + (checked === null ? 0 : 1), of: items.length, count: `${index + 1}/${items.length}` }} footer={checked === null
+      ? <button type="button" class="btn filled block lg" disabled={chosen.length !== ex.tokens.length} onClick={check}>Kiểm tra</button>
+      : (
+        <AnswerBar ok={checked} label={index + 1 < items.length ? 'Câu tiếp' : 'Hoàn thành'} onNext={nextSentence}>
+          <div class="title-m" lang="ko">{ex.ko}</div><Rom text={ex.ko} />
+        </AnswerBar>
+      )}>
+      <div class="step column gap" key={index}>
+        <h2 class="q-title">Sắp xếp thành câu đúng</h2>
+        <div class="body-l">{ex.vi}</div>
+      </div>
       <div class="answer-box" aria-label="Câu đang ghép">
         {chosen.map((i) => (
           <button type="button" key={i} class="token outlined" lang="ko" onClick={() => checked === null && setChosen(chosen.filter((x) => x !== i))}>{ex.tokens[i]}</button>
@@ -113,24 +117,10 @@ function OrderingPractice({ examples, onDone }: { examples: GrammarExample[]; on
       </div>
       <div class="token-pool">
         {pool.filter((i) => !chosen.includes(i)).map((i) => (
-          <button type="button" key={i} class="token filled" lang="ko" onClick={() => { if (checked === null) { setChosen([...chosen, i]); speak(ex.tokens[i]) } }}>{ex.tokens[i]}</button>
+          <button type="button" key={i} class="token filled" lang="ko" onClick={() => { if (checked === null) { setChosen([...chosen, i]); if (canSpeak(ex.tokens[i])) speak(ex.tokens[i]) } }}>{ex.tokens[i]}</button>
         ))}
       </div>
-      {checked === null ? (
-        <button type="button" class="btn filled block" disabled={chosen.length !== ex.tokens.length} onClick={check}>Kiểm tra</button>
-      ) : (
-        <>
-          <Card tone={checked ? 'secondary' : 'error'}>
-            <div class="title-s">{checked ? 'Chính xác! 👍' : 'Chưa đúng. Câu đúng là:'}</div>
-            <div class="title-l" lang="ko">{ex.ko}</div>
-            <Rom text={ex.ko} />
-          </Card>
-          <div class="row gap">
-            {!checked && <button type="button" class="btn text" onClick={() => { setChosen([]); setChecked(null) }}>Thử lại</button>}
-            <button type="button" class="btn filled grow" onClick={nextSentence}>{index + 1 < items.length ? 'Câu tiếp' : 'Hoàn thành'}</button>
-          </div>
-        </>
-      )}
-    </>
+      {checked === false && <button type="button" class="btn text" style={{ alignSelf: 'center' }} onClick={() => { setChosen([]); setChecked(null) }}>Thử lại</button>}
+    </Page>
   )
 }

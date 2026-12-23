@@ -7,7 +7,7 @@ import { settings } from '../data/settings'
 import { canSpeak, speak } from '../data/tts'
 import { userVersion } from '../data/user'
 import { xpInfo } from '../data/xp'
-import { Card, Page, Pron, Progress, TopBar, TtsWarning, WordDetails, shortMeaning } from '../ui/components'
+import { AnswerBar, Card, CountUp, Page, Pron, ResultHero, TopBar, TtsWarning, WordDetails, shortMeaning } from '../ui/components'
 import { forget, nav, useKept } from '../ui/router'
 import { BuildView, FillView, MatchView } from './exercises'
 import { planLesson, requeue, type Step } from './lessonSteps'
@@ -43,7 +43,7 @@ export function Lesson({ level, lesson }: { level: number; lesson: number }) {
 
   const start = (learn: boolean) => {
     const blanks = content.blanksFor(st.words.map((w) => w.word), 40, 200)
-    set({ steps: planLesson({ words: st.words, pool: st.pool, blanks, canListen: canSpeak() }, learn), index: 0, chosen: -1, results: new Map(), phase: 'steps' })
+    set({ steps: planLesson({ words: st.words, pool: st.pool, blanks, canListen: canSpeak(...st.words.map((w) => w.word)) }, learn), index: 0, chosen: -1, results: new Map(), phase: 'steps' })
     window.scrollTo(0, 0)
   }
 
@@ -71,22 +71,16 @@ export function Lesson({ level, lesson }: { level: number; lesson: number }) {
     const s = st.steps[st.index]
     const back = st.steps[st.index - 1]?.kind === 'learn'
     return (
-      <Page title={title} onBack={leave} footer={s.kind === 'learn' ? (
+      <Page title={title} onBack={leave} progress={{ at: st.index + (st.chosen >= 0 ? 1 : 0), of: st.steps.length, count: `${st.index + 1}/${st.steps.length}` }} footer={s.kind === 'learn' ? (
         <div class="row gap">
           {back && <button type="button" class="btn outlined" onClick={() => set({ index: st.index - 1, chosen: -1 })}>Trước</button>}
           <button type="button" class="btn filled lg grow" onClick={forward}>{st.steps[st.index + 1]?.kind === 'learn' ? 'Từ tiếp theo' : 'Luyện các từ vừa học'}</button>
         </div>
       ) : st.chosen >= 0 && (
-        <div class="answer-bar">
-          <div class={`feedback ${st.ok ? 'ok' : 'bad'}`} role="status">
-            {s.kind === 'match' ? 'Ghép đúng hết rồi! 👏' : st.ok ? 'Chính xác! 👍' : (
-              <span>Đáp án: <b lang="ko">{s.item.word}</b>{s.item.pron && <span lang="ko"> [{s.item.pron}]</span>} — {shortMeaning(s.item.meaning)}</span>
-            )}
-          </div>
-          <button type="button" class="btn filled block lg" onClick={forward}>{st.index + 1 < st.steps.length ? 'Tiếp tục' : 'Xem kết quả'}</button>
-        </div>
+        <AnswerBar ok={st.ok} label={st.index + 1 < st.steps.length ? 'Tiếp tục' : 'Xem kết quả'} onNext={forward}>
+          {s.kind !== 'match' && <><b lang="ko">{s.item.word}</b>{s.item.pron && <span lang="ko"> [{s.item.pron}]</span>}: {shortMeaning(s.item.meaning)}</>}
+        </AnswerBar>
       )}>
-        <Progress value={(st.index + (st.chosen >= 0 ? 1 : 0)) / st.steps.length} />
         <div class="step" key={st.index}>
           {s.kind === 'learn' && <LearnCard item={s.item} />}
           {s.kind === 'choice' && <QuestionView q={s.q} chosen={st.chosen} onChoose={(i) => answer(i, i === s.q.answerIndex)} />}
@@ -106,11 +100,9 @@ export function Lesson({ level, lesson }: { level: number; lesson: number }) {
   return (
     <Page title={title} onBack={leave}>
       <div class="result">
-        <div class="emoji pop">{correct === st.words.length ? '🎉' : '💪'}</div>
-        <div class="headline">Hoàn thành bài {lesson}!</div>
-        <div class="grid3">
-          <div class="stat"><b>{correct}/{st.words.length}</b><span>từ đúng</span></div>
-          <div class="stat"><b>+{st.gained}</b><span>XP</span></div>
+        <ResultHero right={correct} total={st.words.length} title={`Hoàn thành bài ${lesson}`} />
+        <div class="grid2" style={{ alignSelf: 'stretch' }}>
+          <div class="stat gold"><b>+<CountUp to={st.gained} /></b><span>XP</span></div>
           <div class="stat"><b>{R.streak()}</b><span>ngày liên tiếp</span></div>
         </div>
         <p class="muted center">Các từ đã vào lịch ôn tập. Từ trả lời sai sẽ được hỏi lại sớm hơn.</p>
@@ -146,7 +138,7 @@ function Overview({ st, title, name, onQuiz, onLearn, onBack }: { st: LessonStat
       <main class="page-body">
         <TtsWarning />
         {!st.alreadyDone && newToday >= s.newPerDay && (
-          <Card tone="tertiary">
+          <Card tone="gold">
             <div class="title-s">Hôm nay bạn đã học {newToday} từ mới</div>
             <p class="small">Mục tiêu là {s.newPerDay} từ. Học thêm vẫn được, nhưng vài ngày tới số từ cần ôn sẽ tăng nhanh.</p>
           </Card>

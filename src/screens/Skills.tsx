@@ -12,7 +12,7 @@ import { nav } from '../ui/router'
 type Best = ReturnType<typeof bestMatch> | null
 
 /** Câu mẫu tô màu theo kết quả chấm từng âm tiết. */
-function ColoredSentence({ text, marks }: { text: string; marks: Mark[] }) {
+export function ColoredSentence({ text, marks }: { text: string; marks: Mark[] }) {
   let k = 0
   return (
     <div class="title-l center" lang="ko">
@@ -25,7 +25,7 @@ function ColoredSentence({ text, marks }: { text: string; marks: Mark[] }) {
   )
 }
 
-const verdict = (s: number) => (s >= 90 ? 'Xuất sắc! 🎉' : s >= 75 ? 'Tốt lắm!' : s >= 50 ? 'Khá, thử lại cho chuẩn hơn nhé.' : 'Chưa đúng, nghe mẫu rồi thử lại.')
+export const verdict = (s: number) => (s >= 90 ? 'Xuất sắc!' : s >= 75 ? 'Tốt lắm!' : s >= 50 ? 'Khá, thử lại cho chuẩn hơn nhé.' : 'Chưa đúng, nghe mẫu rồi thử lại.')
 
 function LevelPicker({ level, onPick }: { level: number; onPick: (l: number) => void }) {
   return (

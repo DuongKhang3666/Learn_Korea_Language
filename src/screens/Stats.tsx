@@ -1,25 +1,28 @@
 import { useMemo } from 'preact/hooks'
+import { BookOpen, Brain, ChevronRight, Drama, FileText, Flame, MessagesSquare, Network, TriangleAlert, Trophy } from 'lucide-preact'
 import { STATE_LEARNING, STATE_RELEARNING, STATE_REVIEW } from '../data/fsrs'
+import { content } from '../data/content'
 import * as R from '../data/repo'
 import { flags, userVersion } from '../data/user'
 import { settings } from '../data/settings'
 import { Card, Page, Progress } from '../ui/components'
 import { nav } from '../ui/router'
 
-interface Badge { icon: string; title: string; desc: string; value: number; goal: number }
+interface Badge { icon: typeof Flame; unit: string; title: string; desc: string; value: number; goal: number }
 
 /** Huy hiệu tính từ dữ liệu sẵn có. */
-function achievements(words: number, mature: number, streak: number, grammar: number, readings: number, phrases: number, examPassed: number[]): Badge[] {
+function achievements(words: number, mature: number, streak: number, grammar: number, readings: number, phrases: number, dialogues: number, examPassed: number[]): Badge[] {
   return [
-    ...[10, 100, 500, 1000, 3000, 6000].map((g) => ({ icon: '📚', title: `Học ${g} từ`, desc: `Đã học ${words}/${g} từ`, value: words, goal: g })),
-    ...[100, 1000, 3000].map((g) => ({ icon: '🧠', title: `Thuộc ${g} từ`, desc: `Từ ở trạng thái ôn tập: ${mature}/${g}`, value: mature, goal: g })),
-    ...[3, 7, 30, 100, 365].map((g) => ({ icon: '🔥', title: `Chuỗi ${g} ngày`, desc: `Chuỗi hiện tại: ${streak}/${g} ngày`, value: streak, goal: g })),
-    ...[10, 50, 100, 182].map((g) => ({ icon: '📐', title: `${g} bài ngữ pháp`, desc: `Đã xong ${grammar}/${g}`, value: grammar, goal: g })),
-    ...[5, 25, 70].map((g) => ({ icon: '📖', title: `${g} bài đọc`, desc: `Đã xong ${readings}/${g}`, value: readings, goal: g })),
-    ...[5, 15, 30].map((g) => ({ icon: '💬', title: `${g} tình huống giao tiếp`, desc: `Đã xong ${phrases}/${g}`, value: phrases, goal: g })),
+    ...[10, 100, 500, 1000, 3000, 6000, 10000].map((g) => ({ icon: BookOpen, unit: 'từ', title: `Học ${g} từ`, desc: `Đã học ${words}/${g} từ`, value: words, goal: g })),
+    ...[100, 1000, 3000].map((g) => ({ icon: Brain, unit: 'thuộc', title: `Thuộc ${g} từ`, desc: `Từ ở trạng thái ôn tập: ${mature}/${g}`, value: mature, goal: g })),
+    ...[3, 7, 30, 100, 365].map((g) => ({ icon: Flame, unit: 'ngày', title: `Chuỗi ${g} ngày`, desc: `Chuỗi hiện tại: ${streak}/${g} ngày`, value: streak, goal: g })),
+    ...[10, 50, 100, R.grammarList().length].map((g) => ({ icon: Network, unit: 'ngữ pháp', title: `${g} bài ngữ pháp`, desc: `Đã xong ${grammar}/${g}`, value: grammar, goal: g })),
+    ...[5, 25, 70, content.readingsAll().length].map((g) => ({ icon: FileText, unit: 'bài đọc', title: `${g} bài đọc`, desc: `Đã xong ${readings}/${g}`, value: readings, goal: g })),
+    ...[5, 15, 30, R.situations().length].map((g) => ({ icon: MessagesSquare, unit: 'tình huống', title: `${g} tình huống giao tiếp`, desc: `Đã xong ${phrases}/${g}`, value: phrases, goal: g })),
+    ...[5, 20, R.situations().length].map((g) => ({ icon: Drama, unit: 'đóng vai', title: `Đóng vai ${g} hội thoại`, desc: `Đã xong ${dialogues}/${g}`, value: dialogues, goal: g })),
     ...R.LEVELS.map((l) => {
       const ok = examPassed.includes(l)
-      return { icon: '🏆', title: `Đậu thi thử ${R.levelName(l)}`, desc: ok ? 'Đạt từ 60 điểm' : 'Chưa đạt', value: ok ? 1 : 0, goal: 1 }
+      return { icon: Trophy, unit: '', title: `Đậu thi thử ${R.levelName(l)}`, desc: ok ? 'Đạt từ 60 điểm' : 'Chưa đạt', value: ok ? 1 : 0, goal: 1 }
     }),
   ]
 }
@@ -70,7 +73,7 @@ export function Stats() {
   return (
     <Page title="Thống kê">
       <div class="grid2">
-        <Tile value={`🔥 ${data.streak}`} label="ngày liên tiếp" />
+        <Tile value={String(data.streak)} label="ngày liên tiếp" />
         <Tile value={String(total)} label="từ đã học" />
         <Tile value={String(mature)} label="đã thuộc (ôn tập)" />
         <Tile value={data.ret.total ? `${Math.floor((data.ret.passed * 100) / data.ret.total)}%` : '—'} label="tỉ lệ nhớ (30 ngày)" />
@@ -79,8 +82,7 @@ export function Stats() {
       <Card><div>{retentionAdvice(data.ret.total, data.ret.passed, target)}</div></Card>
       {data.leeches > 0 && (
         <Card onClick={() => nav.go('/leeches')}>
-          <div class="title-s">⚠️ {data.leeches} từ hay quên</div>
-          <div class="small">Xem danh sách, ôn riêng hoặc tạm ẩn</div>
+          <div class="row gap"><span class="icon-circle gold"><TriangleAlert size={20} /></span><div class="grow"><div class="title-s">{data.leeches} từ hay quên</div><div class="small muted">Xem danh sách, ôn riêng hoặc tạm ẩn</div></div><ChevronRight size={20} /></div>
         </Card>
       )}
 
@@ -88,24 +90,39 @@ export function Stats() {
       {(() => {
         const keys = [...flags.keys()]
         const passed = R.LEVELS.filter((l) => (flags.get(R.examFlag(l)) ?? -1) >= 60)
-        const badges = achievements(total, mature, data.streak, keys.filter((k) => k.startsWith('g:')).length, keys.filter((k) => k.startsWith('r:')).length, keys.filter((k) => k.startsWith('p:')).length, passed)
+        const badges = achievements(total, mature, data.streak, keys.filter((k) => k.startsWith('g:')).length, keys.filter((k) => k.startsWith('r:')).length, keys.filter((k) => k.startsWith('p:')).length, keys.filter((k) => k.startsWith('dl:')).length, passed)
+        const got = badges.filter((b) => b.value >= b.goal)
+        const rest = badges.filter((b) => b.value < b.goal)
+        // Gần đạt nhất lên trước: mục tiêu trong tầm tay mới kéo mình học tiếp.
+        const near = [...rest].sort((a, b) => b.value / b.goal - a.value / a.goal).slice(0, 3)
+        const row = (b: Badge) => (
+          <div class="badge-row" key={b.title}>
+            <span class="icon-circle"><b.icon size={20} /></span>
+            <div class="grow">
+              <div class="title-s">{b.title}</div>
+              <div class="small muted">{b.desc}</div>
+              <Progress value={b.value / b.goal} />
+            </div>
+          </div>
+        )
         return (
-          <Card>
-            <div class="label">Đã mở {badges.filter((b) => b.value >= b.goal).length}/{badges.length} huy hiệu</div>
-            {badges.map((b, i) => {
-              const done = b.value >= b.goal
-              return (
-                <div class="badge-row" key={i}>
-                  <span class="badge-icon">{done ? b.icon : '🔒'}</span>
-                  <div style={{ flex: 1 }}>
-                    <div class={`title-s ${done ? '' : 'muted'}`}>{b.title}</div>
-                    <div class="small">{b.desc}</div>
-                    {!done && <Progress value={Math.min(1, b.value / b.goal)} />}
-                  </div>
+          <>
+            {got.length > 0 && (
+              <Card>
+                <div class="label">Đã nhận {got.length}/{badges.length} huy hiệu</div>
+                <div class="seals mt12">
+                  {got.map((b) => <div class="seal" key={b.title} title={b.title}><span><b.icon size={22} /></span>{b.unit ? `${b.goal} ${b.unit}` : b.title.replace('Đậu thi thử ', '')}</div>)}
                 </div>
-              )
-            })}
-          </Card>
+              </Card>
+            )}
+            {near.length > 0 && <Card><div class="label">Sắp đạt</div>{near.map(row)}</Card>}
+            {rest.length > near.length && (
+              <details class="card">
+                <summary class="title-s">Các huy hiệu còn lại ({rest.length - near.length})</summary>
+                {rest.filter((b) => !near.includes(b)).map(row)}
+              </details>
+            )}
+          </>
         )
       })()}
 

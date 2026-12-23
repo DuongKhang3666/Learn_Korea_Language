@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { BookOpen, Check, ChevronDown, ChevronUp, FileText, Languages, Network, Trophy } from 'lucide-preact'
+import { BookOpen, Check, ChevronDown, FileText, Languages, Network, Trophy } from 'lucide-preact'
 import * as R from '../data/repo'
 import { settings, updateSettings } from '../data/settings'
 import { flags, userVersion } from '../data/user'
-import { Card, Progress, toast } from '../ui/components'
+import { Card, Collapse, Progress, toast } from '../ui/components'
 import { nav } from '../ui/router'
 
 const LEVEL_DESC: Record<number, [string, string]> = {
@@ -58,7 +58,7 @@ export function Course() {
         <Progress value={done / Math.max(1, items.length)} />
         <div class="small">{count('vocab')} bài từ vựng · {count('grammar')} ngữ pháp · {count('reading')} bài đọc</div>
         <div class="row gap wrap-row">
-          <button type="button" class="btn sm on-primary" onClick={() => nav.go(`/exam?level=${level}`)}><Trophy size={16} /> Thi thử</button>
+          <button type="button" class="btn sm on-primary" onClick={() => nav.go(`/exam?level=${level}`)}><Trophy size={16} /> Kiểm tra</button>
           {next && next.level !== level && (
             <button type="button" class="btn sm on-primary" onClick={() => { updateSettings({ startLevel: level }); toast(`Bài tiếp theo sẽ lấy từ TOPIK ${level}`) }}>Học từ cấp này</button>
           )}
@@ -71,7 +71,7 @@ export function Course() {
       {level === 1 && (
         <Card onClick={() => nav.go('/hangul')}>
           <div class="row gap">
-            <span class="icon-circle tertiary"><Languages size={20} /></span>
+            <span class="icon-circle"><Languages size={20} /></span>
             <div class="grow">
               <div class="title-m">Nhập môn: bảng chữ Hangul</div>
               <div class="small muted">Nguyên âm, phụ âm, ghép chữ, patchim, quy tắc đọc</div>
@@ -91,15 +91,15 @@ export function Course() {
         return (
           <section class={`card unit ${here ? 'here' : ''}`} key={k}>
             <button type="button" class="unit-head" aria-expanded={open} onClick={() => { opened.set(k, !open); redraw((x) => x + 1) }}>
-              <span class={`unit-no ${full ? 'done' : ''}`}>{full ? <Check size={20} /> : u.index + 1}</span>
+              <span class={`unit-no ${full ? 'done' : ''}`} style={{ '--p': n / u.items.length }}>{full ? <Check size={20} /> : u.index + 1}</span>
               <span class="grow">
                 <span class="title-m block">Chặng {u.index + 1}</span>
                 {topics.length > 0 && <span class="small ellipsis block">{topics.join(', ')}</span>}
                 <span class="small muted">Bài {u.from}–{u.to}{n > 0 && ` · xong ${n}/${u.items.length}`}</span>
               </span>
-              {open ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+              <ChevronDown size={22} />
             </button>
-            {open && (
+            <Collapse open={open}>{() => (
               <div class="path">
                 {u.items.map((p) => {
                   const isDone = R.isDone(p)
@@ -112,12 +112,12 @@ export function Course() {
                         <span class="title-s block">{p.kind === 'vocab' ? p.title || <span lang="ko">{p.preview}</span> : p.title}</span>
                         {p.kind === 'vocab' && p.title && <span class="small muted ellipsis block" lang="ko">{p.preview}</span>}
                       </span>
-                      {isNext && <span class="btn filled sm">Học</span>}
+                      {isNext && <span class="btn gold sm">Học</span>}
                     </button>
                   )
                 })}
               </div>
-            )}
+            )}</Collapse>
           </section>
         )
       })}
