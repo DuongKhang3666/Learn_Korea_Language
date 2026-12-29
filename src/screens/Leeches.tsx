@@ -1,12 +1,16 @@
+import { useState } from 'preact/hooks'
 import * as R from '../data/repo'
 import { userVersion } from '../data/user'
-import { EmptyState, Page, Pron } from '../ui/components'
+import { Chip, EmptyState, Page, Pron } from '../ui/components'
 import { nav } from '../ui/router'
 
 /** Từ hay quên: quên từ R.LEECH_LAPSES lần trở lên, cùng các thẻ đang tạm ẩn. */
 export function Leeches() {
   userVersion.value
-  const list = R.leeches()
+  const all = R.leeches()
+  const [level, setLevel] = useState(0)
+  const levels = R.LEVELS.filter((l) => all.some((x) => x.item.level === l))
+  const list = level && levels.includes(level) ? all.filter((x) => x.item.level === level) : all
   return (
     <Page title="Từ hay quên">
       <p class="small muted">
@@ -14,6 +18,12 @@ export function Leeches() {
         tự đặt một câu với từ, hoặc luyện viết. Từ quá khó có thể tạm ẩn khỏi lịch ôn.
       </p>
       {list.length === 0 && <EmptyState title="Chưa có từ nào hay quên" body="Khi một từ bị quên nhiều lần, nó sẽ hiện ở đây." />}
+      {levels.length > 1 && (
+        <div class="chips scroll-row" role="group" aria-label="Lọc theo cấp">
+          <Chip selected={list === all} onClick={() => setLevel(0)}>Mọi cấp <span class="count">{all.length}</span></Chip>
+          {levels.map((l) => <Chip key={l} selected={list !== all && level === l} onClick={() => setLevel(l)}>{R.levelName(l)} <span class="count">{all.filter((x) => x.item.level === l).length}</span></Chip>)}
+        </div>
+      )}
       <div class="list">
         {list.map(({ card, item }) => (
           <div class="list-row" key={card.key}>

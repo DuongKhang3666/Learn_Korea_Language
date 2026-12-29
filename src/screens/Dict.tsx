@@ -10,6 +10,7 @@ import { Card, Chip, EmptyState, HanViet, LevelBadge, Page, Pron, SpeakButton, W
 import { ConjugationTable } from './Conjugation'
 import { IconTile } from '../ui/icons'
 import { nav, route } from '../ui/router'
+import { ConfuseLinks } from './Traps'
 
 /** Giữ từ đang tra; mỗi nhóm nhớ số dòng đã mở và chỗ đang xem để quay lại đúng chỗ. */
 const last: { query: string; found: Filter; seen: Map<string, { shown: number; y: number }> } = { query: '', found: ALL, seen: new Map() }
@@ -59,7 +60,11 @@ export function Dict() {
     setFound({ ...found, ...f })
   }
   const open = (f: Partial<Filter>) => leave(filterPath({ ...chosen, ...f }))
-  const source = typed ? results : R.courseWords()
+  const version = userVersion.value
+  const source = useMemo(() => {
+    const base = typed ? results : R.courseWords()
+    return filter.known === undefined ? base : base.filter((w) => R.isInReview(R.wordKey(w.word)) === filter.known)
+  }, [typed, results, filter.known, version])
   const counts = useMemo(() => countGroups(source, filter), [source, filter])
   const list = useMemo(() => (typed || picked ? applyFilter(source, filter) : []), [source, filter, typed, picked])
   const split = typed ? null : nextSplit(list, filter)
@@ -90,7 +95,7 @@ export function Dict() {
                 !typed || (picked && results.length > 0) ? (
                   <>
                     <EmptyState title="Không có từ nào trong nhóm này" body={typed ? `"${query.trim()}" có ${num(results.length)} kết quả ở các nhóm khác.` : 'Chọn mức hoặc loại từ khác, hoặc bỏ lọc.'} />
-                    <button type="button" class="btn outlined" onClick={() => swap({ pos: null, level: null })}>Bỏ lọc</button>
+                    <button type="button" class="btn outlined" onClick={() => swap({ pos: null, level: null, known: undefined })}>Bỏ lọc</button>
                   </>
                 ) : <EmptyState title="Không tìm thấy" body="Thử gõ ít chữ hơn, hoặc gõ dạng từ điển (kết thúc bằng 다 với động từ, tính từ)." />
               ) : <Results parts={parts} shown={shown} total={list.length} onMore={() => { last.seen.set(path, { shown: shown + STEP, y: 0 }); redraw((n) => n + 1) }} />}
@@ -142,6 +147,15 @@ function Browse({ counts, onPick, onTry }: { counts: Counts; onPick: Pick; onTry
       <LevelTiles counts={counts} onPick={onPick} />
       <h2 class="section-title">Theo chủ đề</h2>
       <TopicTiles counts={counts} onPick={onPick} />
+      <h2 class="section-title">Theo tiến độ</h2>
+      <div class="grid2">
+        {([[true, 'Từ đã học'], [false, 'Từ chưa học']] as const).map(([known, label]) => (
+          <button type="button" class="card group-tile" key={label} onClick={() => onPick({ known })}>
+            <span class="title-s block">{label}</span>
+            <span class="small muted block">{num(R.courseWords().filter((w) => R.isInReview(R.wordKey(w.word)) === known).length)} từ</span>
+          </button>
+        ))}
+      </div>
       <h2 class="section-title">Theo loại từ</h2>
       <div class="grid2">
         {POS_GROUPS.filter((g) => g.id !== 'other' && counts.pos.get(g.id)).map((g) => (
@@ -225,6 +239,11 @@ function Filters({ counts, filter, onPick }: { counts: Counts; filter: Filter; o
           <Chip key={l} selected={filter.level === l} onClick={() => onPick({ level: filter.level === l ? null : l })}>
             {levelLabel(l)} <span class="count">{num(counts.level.get(l) ?? 0)}</span>
           </Chip>
+        ))}
+      </div>
+      <div class="chips scroll-row" role="group" aria-label="Đã học hay chưa">
+        {([[undefined, 'Tất cả'], [true, 'Đã học'], [false, 'Chưa học']] as const).map(([k, label]) => (
+          <Chip key={label} selected={filter.known === k} onClick={() => onPick({ known: k })}>{label}</Chip>
         ))}
       </div>
       <div class="chips scroll-row" role="group" aria-label="Loại từ">
@@ -338,6 +357,7 @@ export function WordPage({ word }: { word: string }) {
           <button type="button" class="btn filled block" onClick={() => nav.go(`/add/${word}`)}><Plus size={18} /> Thêm vào Từ của tôi</button>
         </>
       )}
+      <ConfuseLinks word={word} />
       {data.forms.length > 0 && (
         <Card>
           <div class="title-s">Có thể là dạng chia của</div>

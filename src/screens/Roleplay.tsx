@@ -3,7 +3,7 @@ import { Eye, Mic, Volume2 } from 'lucide-preact'
 import { finishFeedback } from '../data/feedback'
 import * as R from '../data/repo'
 import { bestMatch, listenOnce, recognitionSupported, stopListening } from '../data/speech'
-import { speak, speakDialogue, stopSpeaking } from '../data/tts'
+import { dialogueKey, speak, speakDialogue, speaking, spokenLine, stopSpeaking } from '../data/tts'
 import { XP } from '../data/xp'
 import { Card, Chip, Page, Rom, SaveButton, SpeakButton, TtsWarning, CountUp, ResultHero } from '../ui/components'
 import { forget, nav, useKept } from '../ui/router'
@@ -43,6 +43,8 @@ export function Roleplay({ id }: { id: number }) {
   }
 
   if (st.phase === 'intro') {
+    const talk = lines.map((l) => [l.sp, l.ko] as [string, string])
+    const now = speaking.value === dialogueKey(talk) ? spokenLine.value : lines.findIndex((l) => l.ko === speaking.value)
     return (
       <Page title={s.title} onBack={leave} footer={<button type="button" class="btn filled block lg" onClick={start}>Bắt đầu đóng vai</button>}>
         <TtsWarning />
@@ -50,11 +52,11 @@ export function Roleplay({ id }: { id: number }) {
         <div class="row gap wrap-row">
           <Chip selected={hide} onClick={() => setHide(!hide)}>Ẩn nghĩa</Chip>
           <span class="grow" />
-          <button type="button" class="btn tonal sm" onClick={() => speakDialogue(lines.map((l) => [l.sp, l.ko]))}><Volume2 size={18} /> Nghe cả hội thoại</button>
+          <button type="button" class="btn tonal sm" onClick={() => speakDialogue(talk)}><Volume2 size={18} /> Nghe cả hội thoại</button>
         </div>
         <div class="chat">
           {lines.map((l, i) => (
-            <div class={`bubble ${l.sp === ME ? 'me' : ''}`} key={i}>
+            <div class={`bubble ${l.sp === ME ? 'me' : ''} ${i === now ? 'spoken' : ''}`} key={i}>
               {l.sp !== ME && <div class="tiny muted" lang="ko">{l.sp}</div>}
               <button type="button" class="link title-m" lang="ko" onClick={() => speak(l.ko)}>{l.ko}</button>
               <Rom text={l.ko} class="small" />

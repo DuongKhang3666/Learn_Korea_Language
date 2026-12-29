@@ -5,6 +5,7 @@ import * as R from '../data/repo'
 import { canSpeak, speak } from '../data/tts'
 import { Card, ExampleRow, Page, Rom, TtsWarning, AnswerBar, ResultHero } from '../ui/components'
 import { nav } from '../ui/router'
+import { WordTiles } from '../ui/tiles'
 
 interface GrammarExample { ko: string; tokens: string[]; vi: string }
 
@@ -110,16 +111,8 @@ function OrderingPractice({ title, examples, onDone, onExit }: { title: string; 
         <h2 class="q-title">Sắp xếp thành câu đúng</h2>
         <div class="body-l">{ex.vi}</div>
       </div>
-      <div class="answer-box" aria-label="Câu đang ghép">
-        {chosen.map((i) => (
-          <button type="button" key={i} class="token outlined" lang="ko" onClick={() => checked === null && setChosen(chosen.filter((x) => x !== i))}>{ex.tokens[i]}</button>
-        ))}
-      </div>
-      <div class="token-pool">
-        {pool.filter((i) => !chosen.includes(i)).map((i) => (
-          <button type="button" key={i} class="token filled" lang="ko" onClick={() => { if (checked === null) { setChosen([...chosen, i]); if (canSpeak(ex.tokens[i])) speak(ex.tokens[i]) } }}>{ex.tokens[i]}</button>
-        ))}
-      </div>
+      <WordTiles key={`t${index}`} tokens={ex.tokens} bank={pool} picked={chosen} onPicked={setChosen} disabled={checked !== null} showBank={checked === null}
+        onPick={(i) => { if (canSpeak(ex.tokens[i])) speak(ex.tokens[i]) }} />
       {checked === false && <button type="button" class="btn text" style={{ alignSelf: 'center' }} onClick={() => { setChosen([]); setChecked(null) }}>Thử lại</button>}
     </Page>
   )

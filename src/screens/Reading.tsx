@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
-import { Check, CircleCheck, Volume2, X } from 'lucide-preact'
+import { Check, FileText, MessagesSquare, Volume2, X } from 'lucide-preact'
 import { content, type Reading as ReadingRow } from '../data/content'
 import { answerFeedback, finishFeedback } from '../data/feedback'
 import * as R from '../data/repo'
 import { hasHangul, romanize, syllables } from '../data/hangul'
-import { canSpeak, speak, speakDialogue, stopSpeaking } from '../data/tts'
+import { canSpeak, dialogueKey, speak, speakDialogue, speaking, spokenLine, stopSpeaking } from '../data/tts'
 import { userVersion } from '../data/user'
-import { Card, Chip, HanViet, LevelBadge, Page, Pron, TtsWarning, Modal, ResultHero } from '../ui/components'
+import { Card, Chip, HanViet, LevelBadge, Page, Pron, TtsWarning, Modal, Progress, ResultHero } from '../ui/components'
+import { FoldGroups, Tick } from '../ui/groups'
+import { LevelChips, useLevel } from '../ui/level'
 import { nav } from '../ui/router'
 
 type Tok = [string, string]
@@ -50,6 +52,8 @@ export function Reading({ id }: { id: number }) {
   }
 
   const allAnswered = questions.every((_, i) => i in answers)
+  const lines = paras.map((p) => [p.sp ?? '', paraText(p)] as [string, string])
+  const now = speaking.value === dialogueKey(lines) ? spokenLine.value : paras.findIndex((p) => paraText(p) === speaking.value)
   const size = paras.reduce((n, p) => n + syllables(paraText(p)).length, 0)
 
   return (
@@ -75,13 +79,13 @@ export function Reading({ id }: { id: number }) {
         <Chip selected={showVi} onClick={() => setShowVi(!showVi)}>Bản dịch</Chip>
         <Chip selected={hidden} onClick={() => setHidden(!hidden)}>Ẩn chữ để nghe</Chip>
         <span class="grow" />
-        <button type="button" class="btn tonal sm" onClick={() => speakDialogue(paras.map((p) => [p.sp ?? '', paraText(p)] as [string, string]))}><Volume2 size={18} /> Nghe cả bài</button>
+        <button type="button" class="btn tonal sm" onClick={() => speakDialogue(lines)}><Volume2 size={18} /> Nghe cả bài</button>
       </div>
 
       <Card>
         <div class={`reading ${hidden ? 'veiled' : ''}`}>
           {paras.map((p, i) => (
-            <div class="reading-para" key={i}>
+            <div class={`reading-para ${i === now ? 'spoken' : ''}`} key={i}>
               <div class="row gap align-top">
                 <div class={`reading-text ${showRom ? 'ruby' : ''}`} lang="ko">
                   {p.sp && <TokenView tok={[`${p.sp}:`, '']} showRom={showRom} bold />}
@@ -167,36 +171,44 @@ function WordLookup({ tok, onClose }: { tok: Tok; onClose: () => void }) {
   )
 }
 
-/** Danh sách mọi bài đọc, chia theo cấp. */
+const isRead = (r: ReadingRow) => R.isDone({ kind: 'reading', level: r.level, id: r.id, afterLesson: r.afterLesson, title: r.title, titleKo: r.titleKo })
+
+/** Chia bài đọc của một cấp thành hội thoại và đoạn văn. */
+export function readingGroups(rows: ReadingRow[]) {
+  const talk = (r: ReadingRow) => parse<Para>(r.body).some((p) => p.sp)
+  return [
+    { key: 'talk', title: 'Hội thoại', mark: <span class="icon-circle secondary"><MessagesSquare size={20} /></span>, rows: rows.filter(talk) },
+    { key: 'text', title: 'Đoạn văn', mark: <span class="icon-circle secondary"><FileText size={20} /></span>, rows: rows.filter((r) => !talk(r)) },
+  ].filter((g) => g.rows.length)
+}
+
+/** Danh sách bài đọc của một cấp, chia theo thể loại. */
 export function ReadingList() {
   userVersion.value
-  const list = useMemo<ReadingRow[]>(() => content.readingsAll(), [])
-  const isRead = (r: ReadingRow) => R.isDone({ kind: 'reading', level: r.level, id: r.id, afterLesson: r.afterLesson, title: r.title, titleKo: r.titleKo })
-  const levels = [...new Set(list.map((r) => r.level))]
+  const all = useMemo<ReadingRow[]>(() => content.readingsAll(), [])
+  const [level, setLevel] = useLevel()
+  const rows = all.filter((r) => r.level === level)
+  const groups = useMemo(() => readingGroups(rows), [level])
+  const done = rows.filter(isRead).length
+  const next = rows.find((r) => !isRead(r))
   return (
     <Page title="Bài đọc">
-      <p class="small muted">
-        Đã đọc {list.filter(isRead).length}/{list.length} bài. Bài đọc xen giữa lộ trình theo từng cấp, kèm câu hỏi đọc hiểu. Chạm vào từ lạ để xem nghĩa.
-      </p>
-      {levels.map((level) => {
-        const rs = list.filter((r) => r.level === level)
-        return (
-          <Card key={level}>
-            <div class="title-m accent-primary">{R.levelName(level)} · {rs.filter(isRead).length}/{rs.length}</div>
-            <div class="list">
-            {rs.map((r) => (
-              <button type="button" class="list-row" key={r.id} onClick={() => nav.go(`/reading/${r.id}`)}>
-                <div class="grow">
-                  <div class="title-m">{r.title}</div>
-                  <div class="small muted" lang="ko">{r.titleKo}</div>
-                </div>
-                {isRead(r) && <CircleCheck class="accent" aria-label="Đã đọc" />}
-              </button>
-            ))}
-            </div>
-          </Card>
-        )
-      })}
+      <p class="muted">Bài đọc xen giữa lộ trình, kèm câu hỏi đọc hiểu. Chạm vào từ lạ để xem nghĩa.</p>
+      <LevelChips value={level} onChange={setLevel} />
+      <Card tone="secondary">
+        <div class="title-m">{R.levelName(level)}: đã đọc {done}/{rows.length} bài</div>
+        <Progress value={done / Math.max(1, rows.length)} />
+        {next && <button type="button" class="btn filled block" onClick={() => nav.go(`/reading/${next.id}`)}>Đọc tiếp: {next.title}</button>}
+      </Card>
+      <FoldGroups key={level} store={`readings-${level}`} open={groups.find((g) => next && g.rows.includes(next))?.key} groups={groups.map((g) => ({
+        key: g.key, title: g.title, mark: g.mark, total: g.rows.length, done: g.rows.filter(isRead).length,
+        body: () => g.rows.map((r) => (
+          <button type="button" class="list-row" key={r.id} onClick={() => nav.go(`/reading/${r.id}`)}>
+            <span class="grow"><span class="title-m block">{r.title}</span><span class="small muted block" lang="ko">{r.titleKo}</span></span>
+            <Tick id={R.readingFlag(r.id)} done={isRead(r)} label="Đã đọc" />
+          </button>
+        )),
+      }))} />
     </Page>
   )
 }

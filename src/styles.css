@@ -109,6 +109,8 @@ audio { width: 100%; margin: 8px 0; }
 .muted { color: var(--on-variant); }
 .accent { color: var(--secondary); font-weight: 600; }
 .accent-primary { color: var(--primary); }
+.accent-secondary { color: var(--secondary); }
+.accent-gold { color: var(--gold-ink); }
 .accent-tertiary { color: var(--tertiary); }
 .accent-ok { color: var(--ok); }
 .accent-error, .error-text { color: var(--error); }
@@ -535,6 +537,49 @@ span.veiled, div.small { transition: filter var(--t2); }
 .reading.veiled { filter: none; }
 .reading.veiled .reading-text, .reading.veiled .reading-vi { filter: blur(8px); }
 
+.turn { transition: transform var(--t2) var(--out); }
+[aria-expanded="true"] > .turn { transform: rotate(180deg); }
+.fold-card, .hub.fold-card { margin-top: 0; }
+.unit-block { display: flex; flex-direction: column; }
+.unit-block-head { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; text-align: left; color: inherit; font: inherit; }
+.unit-block-head > * + * { margin-top: 0; }
+.unit-block-body { display: flex; flex-direction: column; gap: 12px; padding: 12px 0 4px; }
+.guide-list > div + div { margin-top: 10px; }
+.guide-list dd { margin: 2px 0 0; }
+.list-row.guide-link { border: 1px solid var(--card-line); background: var(--card); }
+.guide-link > * + * { margin-top: 0; }
+.row-icon { display: grid; place-items: center; width: 28px; flex: none; }
+.fold-row + .fold-row { border-top: 1px solid var(--card-line); }
+.fold-row > .list-row { border-bottom: 0; }
+.fold-list .list-row { border-bottom: 0; border-top: 1px solid var(--card-line); padding-left: 24px; min-height: 60px; }
+.fold-list .fold-list .list-row { padding-left: 32px; }
+.fold-list .fold-row + .fold-row { border-top: 0; }
+.fold-pad { padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+
+/* Các bài của một nhóm câu: mỗi bài một ô có số và điểm cao nhất. */
+.set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 8px; }
+.set-tile {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 66px; padding: 6px 2px;
+  border: 2px solid var(--outline-v); border-radius: var(--r-btn); background: var(--card); color: inherit; font-variant-numeric: tabular-nums;
+  transition: transform var(--t1), background var(--t2), border-color var(--t2);
+}
+.set-tile:active { transform: scale(.95); }
+.set-tile.done { background: var(--ok-c); border-color: transparent; color: var(--on-secondary-c); }
+.set-tile.next { border-color: var(--primary); background: var(--primary-c); color: var(--on-primary-c); }
+.set-tile > svg { position: absolute; top: 5px; right: 5px; }
+.just, .set-tile.just > svg { animation: bump-in .42s .26s var(--spring) backwards; }
+
+/* Câu đang được đọc trong bài đọc, hội thoại. */
+.reading-para.spoken { background: var(--gold-c); color: var(--on-gold-c); border-radius: 4px; box-shadow: 0 0 0 8px var(--gold-c); }
+.bubble { transition: box-shadow var(--t2); }
+.bubble.spoken { box-shadow: 0 0 0 2px var(--primary); }
+
+/* Tìm chỗ sai: chạm vào cụm sai trong câu. */
+.err-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.err-tok { min-height: 48px; padding: 6px 12px; border: 2px solid var(--outline-v); border-radius: 12px; background: var(--card); color: inherit; font: 600 20px/1.3 var(--ko); transition: background var(--t2), border-color var(--t2); }
+.err-tok.bad { background: var(--error-c); border-color: var(--error); color: var(--on-error-c); text-decoration: line-through; }
+.err-tok.miss { border-color: var(--outline); border-style: dashed; }
+
 /* ------------------------------------------------------------------ học & ôn */
 
 .lesson-flow { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; color: var(--on-variant); font-size: 14px; }
@@ -608,6 +653,7 @@ span.veiled, div.small { transition: filter var(--t2); }
 .q-prompt { min-height: clamp(150px, 100dvh - 590px, 330px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
 .sent-l { font-size: 23px; line-height: 1.6; text-align: center; }
 .number-face { font-size: 44px; font-weight: 700; line-height: 1.2; text-align: center; font-variant-numeric: tabular-nums; }
+.gap-word { color: var(--primary); animation: drop var(--t3) var(--spring); display: inline-block; }
 .gap-blank { display: inline-block; width: 72px; height: 1.2em; margin: 0 3px; border: 1px solid var(--grid); border-radius: var(--r-cell); background: var(--card); vertical-align: -5px; }
 .options { display: grid; gap: 10px; }
 .options.two { grid-template-columns: 1fr 1fr; }
@@ -659,21 +705,27 @@ span.veiled, div.small { transition: filter var(--t2); }
 .syllable:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--outline-v); }
 .syllable:disabled { opacity: .25; box-shadow: none; }
 
-.order-answer, .answer-box {
-  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; align-content: flex-start; min-height: 76px; padding: 10px;
-  border-radius: var(--r-btn); background: var(--surface-2); border: 1px solid var(--grid);
+/* Ghép câu (ui/tiles.tsx): các cụm nằm tuyệt đối, bay giữa khung câu và chỗ cũ bằng transform. */
+.jig { position: relative; margin: 4px 0; }
+.jig.ready { transition: height var(--t3) var(--out); }
+.jig-tray { position: absolute; inset: 0 0 auto; border-radius: var(--r-btn); border: 1px solid var(--grid); background: var(--surface-2); }
+.jig-hint { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px 14px; text-align: center; font-family: var(--sans); transition: opacity var(--t2); }
+.jig-slot { position: absolute; border: 1.5px dashed var(--outline-v); border-radius: 12px; transition: opacity var(--t2); }
+.jig .off { opacity: 0; pointer-events: none; }
+.jig-tile { position: absolute; left: 0; top: 0; z-index: 1; display: flex; max-width: calc(100% - 24px); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.jig.ready .jig-tile { transition: transform var(--t3) var(--out), opacity var(--t2); }
+.jig-tile.top { z-index: 2; }
+.jig.ready .jig-tile.drag { z-index: 3; transition: none; }
+.jig-tile button {
+  min-height: 46px; margin-bottom: 4px; padding: 6px 14px; border: 2px solid var(--outline-v); border-radius: 12px;
+  background: var(--card); color: inherit; font-size: 19px; cursor: grab; touch-action: none;
+  box-shadow: 0 3px 0 var(--outline-v); transition: transform var(--t1), box-shadow var(--t1), background var(--t2), border-color var(--t2);
 }
-.order-answer { margin: 4px 0; }
-.order-bank, .token-pool { display: flex; flex-wrap: wrap; gap: 10px 8px; justify-content: center; }
-.order-bank { margin-bottom: 16px; }
-.order-answer .tok, .order-bank .tok, .token {
-  min-height: 46px; padding: 6px 14px; border: 2px solid var(--outline-v); border-radius: 12px;
-  background: var(--card); color: inherit; font-size: 19px; cursor: pointer; justify-content: center;
-  box-shadow: 0 3px 0 var(--outline-v); transition: transform var(--t1), box-shadow var(--t1), opacity var(--t2);
-}
-.order-answer .tok, .answer-box .token { animation: drop var(--t2) var(--spring); }
-:is(.order-answer, .order-bank) .tok:active:not(:disabled), .token:active { transform: translateY(3px); box-shadow: 0 0 0 var(--outline-v); }
-.order-bank .tok.used { background: transparent; color: transparent; box-shadow: none; opacity: .6; }
+.jig-tile button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--outline-v); }
+.jig-tile button:disabled { cursor: default; }
+.jig-tile.placed button { border-color: var(--primary); box-shadow: 0 3px 0 var(--primary); }
+.jig-tile.ok button { border-color: var(--ok); background: var(--ok-c); color: var(--on-secondary-c); box-shadow: 0 3px 0 var(--ok); }
+.jig-tile.drag button, .jig-tile.drag button:active:not(:disabled) { transform: scale(1.06); box-shadow: 0 10px 22px rgb(10 20 51 / .24); cursor: grabbing; }
 
 /* ------------------------------------------------------------------ thanh phản hồi sau mỗi câu */
 

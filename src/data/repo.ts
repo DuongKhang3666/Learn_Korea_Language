@@ -1,8 +1,9 @@
 import { GAP_FLAG } from './migrate'
-import { content, type BlankRow, type CharInfo, type DictEntry, type Grammar, type SentenceRow, type Situation, type Word, type WordBrief } from './content'
+import { content, type BlankRow, type CharInfo, type DictEntry, type Grammar, type SentenceRow, type Situation, type Extra, type Word, type WordBrief } from './content'
 import { DAY_MS, Fsrs, MIN_MS, newCard, STATE_LEARNING, STATE_NEW, STATE_RELEARNING, STATE_REVIEW, type Card } from './fsrs'
 import { canConjugate } from './conjugate'
 import { boxFlag, dueAt, dueFlag, grade } from './grammarReview'
+import { grammarGroup, grammarSentenceId, orderRefs, sentenceRef, wordRef, type Ref, type WordInfo } from './sets'
 import { hasHangul, isSyllable, romanize } from './hangul'
 import { lemmaCandidates } from './lemma'
 import { settings } from './settings'
@@ -392,7 +393,9 @@ export function sentences(level: number, n: number, minTokens = 2): SentenceRow[
   const pool = allSentences().filter((s) => tokens(s) >= minTokens)
   if (level > 0) return shuffle(pool.filter((s) => s.level === level && s.ko.length <= maxSentenceLen(level) + 12)).slice(0, n)
   const known = learnedWords()
-  const ranked = shuffle(pool).map((s) => {
+  // Từ quen nhưng ngữ pháp của cấp trên thì vẫn khó: không lấy câu quá cấp cao nhất đã học.
+  const top = Math.max(1, ...[...known].map((w) => wordInfo().get(w)?.level ?? 0))
+  const ranked = shuffle(pool.filter((s) => s.level <= top)).map((s) => {
     const ws = s.words.split('|').filter(Boolean)
     const hit = ws.filter((w) => known.has(w)).length
     return { s, hit, miss: ws.length - hit }
@@ -417,6 +420,67 @@ export const targetWords = (level: number, n: number) => (level > 0 ? levelWords
 export const levelWords = (level: number, n: number) => content.randomWordsAt(level, n).map(wordToItem)
 
 export const distractors = (level: number, n: number) => content.randomWords(Math.max(level, 1), n).map(wordToItem)
+
+// ---------------------------------------------------------------- bài cố định (sets.ts)
+
+let briefCache: WordBrief[] | null = null
+const brief = () => (briefCache ??= content.wordsBrief())
+let infoCache: Map<string, WordInfo> | null = null
+/** Cấp, bài, chủ đề, loại từ của mọi từ trong giáo trình. */
+export const wordInfo = () => (infoCache ??= new Map(brief().map((w) => [w.word, w])))
+
+/** Câu dùng được cho mọi dạng bài: có từ 3 cụm trở lên và không quá dài so với cấp. */
+const fitsSet = (s: SentenceRow) => tokens(s) >= 3 && s.ko.length <= maxSentenceLen(s.level) + 12
+
+const refCache = new Map<string, Ref[]>()
+const cachedRefs = (key: string, make: () => Ref[]) => {
+  if (!refCache.has(key)) refCache.set(key, orderRefs(make()))
+  return refCache.get(key)!
+}
+export const sentenceRefs = (level: number) => cachedRefs(`s${level}`, () =>
+  allSentences().filter((s) => s.level === level && fitsSet(s)).map((s) => sentenceRef(s.id, level, s.words.split('|').filter(Boolean), wordInfo(), UNIT_SIZE)))
+export const wordRefs = (level: number) => cachedRefs(`w${level}`, () => brief().filter((w) => w.level === level).map((w) => wordRef(w.id, w, UNIT_SIZE)))
+
+/** Câu ví dụ của một bài ngữ pháp. */
+export interface GrammarSentence { id: number; g: Grammar; ko: string; vi: string }
+let grammarSentenceCache: GrammarSentence[] | null = null
+export const grammarSentences = () => (grammarSentenceCache ??= grammarList().flatMap((g) =>
+  (JSON.parse(g.examples) as { ko: string; vi: string }[]).map((e, i) => ({ id: grammarSentenceId(g.id, i), g, ko: e.ko, vi: e.vi }))))
+export const grammarRefs = (level: number) => cachedRefs(`g${level}`, () => grammarSentences().filter((x) => x.g.level === level)
+  .map((x) => ({ id: x.id, word: `g${x.g.id}`, topic: '', pos: '', lesson: x.g.afterLesson, unit: grammarGroup(level, Math.ceil(x.g.afterLesson / UNIT_SIZE)) })))
+
+export const sentencesById = (ids: number[]) => { const want = new Set(ids); return allSentences().filter((s) => want.has(s.id)) }
+export const wordsById = (ids: number[]) => content.wordsById(ids).map(wordToItem)
+/** Câu của các bài ngữ pháp đã học; chưa học bài nào thì lấy TOPIK 1. */
+export function learnedGrammarSentences(n: number) {
+  const known = grammarSentences().filter((x) => U.flags.has(grammarFlag(x.g.id)))
+  return shuffle(known.length ? known : grammarSentences().filter((x) => x.g.level === 1)).slice(0, n)
+}
+
+/** Lưu phần trăm cao nhất của một bài và tính là có học hôm nay. */
+export function saveBest(flag: string, percent: number) {
+  U.setFlag(flag, Math.max(percent, U.flags.get(flag) ?? 0))
+  markDay()
+}
+
+const extraCache = new Map<Extra['kind'], Extra[]>()
+export function extras(kind: Extra['kind']) {
+  if (!extraCache.has(kind)) extraCache.set(kind, content.extras(kind))
+  return extraCache.get(kind)!
+}
+
+/** Chữ Hán gốc có trong từ của giáo trình, chữ nào có trong nhiều từ hơn đứng trước. level = cấp thấp nhất có chữ này. */
+export interface HanjaRow extends CharInfo { level: number; words: WordBrief[] }
+let hanjaCache: HanjaRow[] | null = null
+export function hanjaIndex(): HanjaRow[] {
+  if (hanjaCache) return hanjaCache
+  const by = new Map<string, WordBrief[]>()
+  for (const w of brief()) for (const c of hanChars(w.hanja)) by.set(c, [...(by.get(c) ?? []), w])
+  return (hanjaCache = content.charsAll().flatMap((c) => {
+    const words = by.get(c.ch)
+    return words && c.hanViet ? [{ ...c, level: words[0].level, words }] : []
+  }).sort((a, b) => b.words.length - a.words.length || a.level - b.level))
+}
 
 // ---------------------------------------------------------------- tra từ
 
@@ -465,9 +529,9 @@ export function search(raw: string): SearchHit[] {
   return [...hits.values()]
 }
 
-let brief: SearchHit[] | null = null
+let hits: SearchHit[] | null = null
 /** Mọi từ trong giáo trình, để duyệt theo loại từ và mức TOPIK. */
-export const courseWords = () => (brief ??= content.wordsBrief().map(wordHit))
+export const courseWords = () => (hits ??= brief().map(wordHit))
 
 /** Dạng từ điển của một từ đã chia hoặc gắn tiểu từ: 먹었어요 → 먹다. */
 export function dictionaryForms(q: string): SearchHit[] {

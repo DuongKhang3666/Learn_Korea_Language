@@ -1,20 +1,30 @@
+import type { ComponentChildren } from 'preact'
 import { useRef, useState } from 'preact/hooks'
+import { Bell, ChevronRight, CircleHelp, Download, GraduationCap, Info, Palette, Save, Volume2 } from 'lucide-preact'
 import { daysSinceBackup, importJson, saveBackup } from '../data/backup'
 import { settings, updateSettings } from '../data/settings'
 import { isNative } from '../data/platform'
 import { setReminder } from '../data/reminder'
-import { audioReady } from '../data/audio'
+import { audioReady, packState } from '../data/audio'
+import { offlineReady } from '../data/offline'
 import { refreshVoice, speak, ttsStatus, ttsVoiceName, voiceList } from '../data/tts'
 import { persistent } from '../data/user'
-import { Card, Chip, Dialog, Page, Segmented, Slider, Switch, toast } from '../ui/components'
+import { Chip, Dialog, Page, Segmented, Slider, Switch, toast } from '../ui/components'
 import * as R from '../data/repo'
 import { answerFeedback } from '../data/feedback'
+import { FoldCard, useFolds } from '../ui/groups'
 import { nav } from '../ui/router'
 import { AudioPacks } from './AudioPacks'
 
 declare const __APP_VERSION__: string
 
+/** Một phần của Cài đặt, gập lại còn tên và trạng thái hiện tại. */
+function Part({ id, title, sub, icon, folds, children }: { id: string; title: string; sub: string; icon: ComponentChildren; folds: ReturnType<typeof useFolds>; children: () => ComponentChildren }) {
+  return <FoldCard pad title={title} sub={sub} mark={<span class="icon-circle">{icon}</span>} on={folds.has(id)} onToggle={() => folds.toggle(id)}>{children}</FoldCard>
+}
+
 export function Settings() {
+  const folds = useFolds('settings')
   const s = settings.value
   const fileRef = useRef<HTMLInputElement>(null)
   const [pending, setPending] = useState<string | null>(null)
@@ -29,8 +39,13 @@ export function Settings() {
 
   return (
     <Page title="Cài đặt">
-      <h2 class="section-title">Học tập</h2>
-      <Card>
+      <button type="button" class="card list-row guide-link" onClick={() => nav.go('/guide')}>
+        <span class="icon-circle"><CircleHelp size={20} /></span>
+        <span class="grow"><span class="title-m block">Hướng dẫn sử dụng</span><span class="small muted block">Cách học mỗi ngày, bàn phím, sao lưu</span></span>
+        <ChevronRight size={20} class="muted" />
+      </button>
+
+      <Part id="learn" title="Học tập" sub={`${s.newPerDay} từ mới mỗi ngày`} icon={<GraduationCap size={20} />} folds={folds}>{() => <>
         <div>Số từ mới mỗi ngày: <b>{s.newPerDay}</b></div>
         <Slider label="Số từ mới mỗi ngày" value={s.newPerDay} min={5} max={40} step={5} onInput={(v) => updateSettings({ newPerDay: v })} />
         <div>Mức ghi nhớ mong muốn: <b>{Math.round(s.retention * 100)}%</b></div>
@@ -47,12 +62,9 @@ export function Settings() {
         <p class="small muted">Bài tiếp theo lấy từ cấp này trở lên. "Tự động": học tiếp sau bài xa nhất đã xong.</p>
         <button type="button" class="btn outlined" onClick={() => nav.go('/placement')}>Kiểm tra trình độ</button>
         <Switch label="Gõ từ khi ôn tập" checked={s.typeAnswer} onChange={(v) => updateSettings({ typeAnswer: v })} />
-      </Card>
+      </>}</Part>
 
-      {isNative && (
-        <>
-          <h2 class="section-title">Nhắc học</h2>
-          <Card>
+      {isNative && <Part id="remind" title="Nhắc học" sub={s.reminder ? `Mỗi ngày lúc ${s.reminder}` : 'Đang tắt'} icon={<Bell size={20} />} folds={folds}>{() => <>
             <Switch label="Nhắc học mỗi ngày" checked={!!s.reminder} onChange={async (v) => toast(await setReminder(v ? '20:00' : ''))} />
             {s.reminder && (
               <label class="row gap">
@@ -63,12 +75,9 @@ export function Settings() {
                 }} />
               </label>
             )}
-          </Card>
-        </>
-      )}
+      </>}</Part>}
 
-      <h2 class="section-title">Phát âm</h2>
-      <Card>
+      <Part id="voice" title="Phát âm" sub={`Tốc độ ${s.ttsRate.toFixed(1).replace('.', ',')}×`} icon={<Volume2 size={20} />} folds={folds}>{() => <>
         <div>
           {audioReady() && !s.ttsVoice ? 'Giọng có sẵn của app' : status === 'ready' ? `Giọng của máy · ${ttsVoiceName.value}` : status === 'loading' ? 'Đang tìm giọng đọc…' : 'Chưa có giọng tiếng Hàn'}
         </div>
@@ -93,19 +102,17 @@ export function Settings() {
           Cài thêm giọng cho máy: iPhone vào Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Hàn → tải "Yuna" (bản Nâng cao nghe tự nhiên hơn).
           Android cài giọng Tiếng Hàn cho "Dịch vụ lời nói của Google".
         </p>
-      </Card>
+      </>}</Part>
 
-      <AudioPacks />
+      {packState.value.some((p) => p.bytes) && <Part id="audio" title="Dùng khi không có mạng" sub={offlineReady.value ? 'Đã sẵn sàng' : 'Mở app một lần khi có mạng'} icon={<Download size={20} />} folds={folds}>{() => <AudioPacks />}</Part>}
 
-      <h2 class="section-title">Giao diện</h2>
-      <Card>
+      <Part id="look" title="Giao diện" sub={['Sáng tối theo máy', 'Nền sáng', 'Nền tối'][s.theme]} icon={<Palette size={20} />} folds={folds}>{() => <>
         <Segmented value={s.theme} options={[{ id: 0, label: 'Theo máy' }, { id: 1, label: 'Sáng' }, { id: 2, label: 'Tối' }]} onChange={(v) => updateSettings({ theme: v })} />
         <Switch label="Giảm chuyển động" checked={s.reduceMotion} onChange={(v) => updateSettings({ reduceMotion: v })} />
         <p class="small muted">Bật khi thấy hiệu ứng gây xao nhãng hoặc chóng mặt. Nếu máy đã bật giảm chuyển động thì app tự theo.</p>
-      </Card>
+      </>}</Part>
 
-      <h2 class="section-title">Dữ liệu</h2>
-      <Card>
+      <Part id="data" title="Dữ liệu" sub="Sao lưu, khôi phục, chuyển máy" icon={<Save size={20} />} folds={folds}>{() => <>
         <p class="small muted">
           Tiến độ chỉ lưu trong máy này. Hãy sao lưu thường xuyên — file sao lưu dùng chung cho bản web, iPhone và Android,
           nên có thể chuyển tiến độ sang máy khác.
@@ -128,9 +135,9 @@ export function Settings() {
           <button type="button" class="btn outlined" onClick={() => fileRef.current?.click()}>Khôi phục</button>
           <input ref={fileRef} type="file" accept="application/json,.json,text/plain" hidden onChange={onFile} />
         </div>
-      </Card>
+      </>}</Part>
 
-      <h2 class="section-title">Nguồn dữ liệu</h2>
+      <Part id="about" title="Nguồn dữ liệu" sub="Từ điển, giáo trình, giấy phép" icon={<Info size={20} />} folds={folds}>{() => <>
       <p class="small muted">
         Danh mục từ và ngữ pháp theo cấp: 국제 통용 한국어 표준 교육과정, bản 11/2020, của Viện Quốc ngữ Hàn Quốc (KOGL loại 1) · Cấu trúc đề thi: NIIED · Nghĩa, ví dụ và từ điển: 한국어기초사전 (Từ điển tiếng Hàn cơ bản) của Viện Quốc ngữ Hàn Quốc (CC BY-SA 2.0 KR) ·
         Tần suất từ: FrequencyWords (CC BY-SA 4.0) · Âm Hán Việt: Wiktionary (CC BY-SA), Unicode Unihan · Ôn tập: thuật toán FSRS-5 · Phông chữ: Be Vietnam Pro (OFL 1.1) · Icon: Lucide (ISC) · Âm thanh: giọng máy tạo bằng mô hình Supertonic 3 của Supertone (OpenRAIL-M).
@@ -139,6 +146,8 @@ export function Settings() {
         TOPIK không công bố danh sách từ riêng, nên cấp của từ theo danh mục trên chỉ mang tính tham khảo. Câu hỏi thi thử do app soạn, không phải đề đã thi.
         Bài ngữ pháp, bài đọc và các câu có bản dịch được biên soạn riêng cho app.
       </p>
+      </>}</Part>
+
       <p class="small muted center">Phiên bản {__APP_VERSION__}</p>
 
       {pending !== null && (

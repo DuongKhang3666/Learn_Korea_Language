@@ -2,6 +2,7 @@
  * Gộp các mp3 đã chọn (tools/.cache/tts/chosen.json: khoá → đường dẫn trong clips/) thành các phần ~1 MB
  * trong public/audio/ kèm mục lục index.bin. Tên phần có mã băm nội dung nên phần không đổi thì máy người dùng khỏi tải lại.
  */
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -39,7 +40,9 @@ for (const [pack, items] of Object.entries(texts)) {
   flush()
   console.log(pack, items.length, 'câu,', (total / 1048576).toFixed(1), 'MB,', n, 'phần')
 }
-const keep = new Set([...parts.map((p) => p.name), 'index.bin', 'LICENSE.txt'])
+// Phần câu đã lên git thì giữ lại dù không còn dùng: app Android bản cũ vẫn tải chúng từ GitHub Pages theo tên.
+const released = execFileSync('git', ['ls-files', '.'], { cwd: out, encoding: 'utf8' }).split('\n').filter((f) => /^s\d-/.test(f))
+const keep = new Set([...parts.map((p) => p.name), ...released, 'index.bin', 'LICENSE.txt'])
 for (const f of readdirSync(out)) if (!keep.has(f)) rmSync(join(out, f))
 writeFileSync(join(out, 'index.bin'), buildIndex(parts, clips))
 console.log(`${clips.length} câu, thiếu ${missing}`)

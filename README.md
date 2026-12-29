@@ -31,7 +31,7 @@ Hướng dẫn chi tiết ở mục [Cài đặt](#cài-đặt).
 | TOPIK 6 | 2.493 | 249 | 56 | 14 |
 | **Tổng** | **10.204** | **1.017** | **358** | **126** |
 
-Ngoài ra có **60 tình huống giao tiếp** (720 mẫu câu) kèm **60 hội thoại đóng vai**, 235 mục đề thi thử, gần 29.000 câu ví dụ, hơn 10.700 câu có bản dịch, gần 2.000 chữ Hán gốc có âm Hán Việt và từ điển Hàn – Việt gần 55.000 mục.
+Ngoài ra có **60 tình huống giao tiếp** (720 mẫu câu) kèm **60 hội thoại đóng vai**, 235 mục đề thi thử, gần 29.000 câu ví dụ, hơn 10.700 câu có bản dịch, gần 2.000 chữ Hán gốc có âm Hán Việt, 72 nhóm từ dễ nhầm, 149 câu sai người Việt hay mắc và từ điển Hàn – Việt gần 55.000 mục.
 
 Từ và cấp của từ lấy theo danh mục từ vựng của **국제 통용 한국어 표준 교육과정** (Chương trình chuẩn quốc tế về tiếng Hàn) do Viện Quốc ngữ Hàn Quốc công bố, bản sửa ngày 17/11/2020, là bản mới nhất tìm được tính đến tháng 12/2026. Cả 336 mục ngữ pháp trong danh mục đó đều có bài học. TOPIK không công bố danh sách từ riêng, nên cấp chỉ mang tính tham khảo.
 
@@ -69,7 +69,26 @@ Từ và cấp của từ lấy theo danh mục từ vựng của **국제 통�
 - **Âm thanh cho từ, câu, bài đọc, hội thoại và bài nghe**, giọng nam và nữ. Tải theo từng cấp để nghe khi không có mạng.
 - **Giao tiếp**: mẫu câu ở quán ăn, tàu điện, bệnh viện, phỏng vấn…, nghe nhanh hoặc chậm. Câu cần nhớ thì bấm dấu trang để đưa vào lịch ôn.
 - **Đóng vai**: app nói một vai, bạn nói vai còn lại bằng micro và được chấm điểm.
+- **Nghe đoạn văn**: nghe cả bài khi chưa thấy chữ, trả lời câu hỏi rồi nghe lại từng câu.
+- **Nghe chép**: nghe một câu rồi ghép các cụm từ hoặc gõ lại, có nút nghe chậm.
 - **Luyện nói**: đọc to câu mẫu, máy chấm từng âm tiết theo cách đọc thật.
+
+### Luyện tập theo bài
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/bai-luyen.png" alt="Bài cố định, nhớ điểm"><br><sub>Bài cố định, nhớ điểm</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/ghep-cau.png" alt="Nghe chép, ghép câu"><br><sub>Nghe chép, ghép câu</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/de-nham.png" alt="Từ dễ nhầm"><br><sub>Từ dễ nhầm</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/cho-sai.png" alt="Tìm chỗ sai"><br><sub>Tìm chỗ sai</sub></td>
+  </tr>
+</table>
+
+- **Bài cố định khoảng 10 câu** cho trắc nghiệm từ vựng, luyện câu, viết câu, nghe chép, luyện nói và ngữ pháp, chia theo cấp TOPIK rồi theo chủ đề, chặng hoặc loại từ. App nhớ điểm cao nhất của từng bài, từ 70% là đạt.
+- **Ghép câu** bằng cách chạm hoặc kéo thả từng cụm từ.
+- **Từ dễ nhầm**: 72 nhóm như 은/는 và 이/가, 다르다 và 틀리다, có giải thích, ví dụ và câu phân biệt.
+- **Tìm chỗ sai**: 149 câu có lỗi người Việt hay mắc về trợ từ, đuôi câu, số đếm…, kèm lý do.
+- **Chữ Hán gốc**: từ một chữ Hán học cả chùm từ tiếng Hàn, có bài đoán nghĩa theo âm Hán Việt.
 
 ### Ôn tập, luyện thi và tra cứu
 
@@ -84,8 +103,8 @@ Từ và cấp của từ lấy theo danh mục từ vựng của **국제 통�
 
 - **Ôn tập ngắt quãng** theo thuật toán FSRS-5: Hàn → Nghĩa, Nghĩa → Hàn, Nghe hoặc trộn cả ba; có thể bật gõ từ trước khi lật thẻ. Ngữ pháp đã học được hỏi lại sau 1, 3, 7, 16, 35, 90 ngày.
 - **Thi thử TOPIK I và II** theo cấu trúc hiện hành của NIIED, cả đề giấy (PBT) lẫn đề máy (IBT): đúng số câu, thời gian, thang điểm và mốc đạt cấp, xem lại từng câu kèm giải thích. Có đề ngắn khoảng 30 phút và **TOPIK Nói** có ghi âm.
-- **Tra từ** bằng tiếng Hàn (kể cả dạng đã chia như 먹었어요), phụ âm đầu (ㅎㄱ), phiên âm, chữ Hán, tiếng Việt hoặc âm Hán Việt. Duyệt theo mức TOPIK, 20 chủ đề và loại từ.
-- **Bài luyện ngắn**: chia động từ (15 đuôi, đủ nhóm bất quy tắc), số đếm, sắp xếp câu, điền từ, nghe hiểu, dịch Việt → Hàn.
+- **Tra từ** bằng tiếng Hàn (kể cả dạng đã chia như 먹었어요), phụ âm đầu (ㅎㄱ), phiên âm, chữ Hán, tiếng Việt hoặc âm Hán Việt. Duyệt theo mức TOPIK, 20 chủ đề, loại từ và từ đã học hay chưa.
+- **Bài luyện ngắn**: chia động từ (15 đuôi, đủ nhóm bất quy tắc), số đếm.
 - **Từ của tôi**: tự thêm từ gặp ngoài đời vào lịch ôn. **Sổ tay ngữ pháp**: tra mọi mẫu theo nghĩa hoặc chữ Hàn.
 - **Thống kê** chuỗi ngày, tỉ lệ nhớ, XP và huy hiệu. **Sao lưu** tiến độ ra file, dùng chung cho Android và iPhone. **Nhắc học mỗi ngày** (bản Android).
 
@@ -95,7 +114,7 @@ Từ và cấp của từ lấy theo danh mục từ vựng của **국제 통�
 
 1. Tải file `HocTiengHan-v….apk` mới nhất ở [Releases](https://github.com/DuongKhang3666/Learn_Korea_Language/releases/latest).
 2. Mở file trên điện thoại và cho phép "Cài ứng dụng không rõ nguồn gốc" (APK được ký bằng debug key).
-3. Âm thanh của mọi từ đã có trong app. Muốn nghe câu và bài đọc khi không có mạng, vào Cài đặt → **Âm thanh offline** và tải cấp đang học.
+3. Âm thanh của mọi từ đã có trong app. Muốn nghe câu và bài đọc khi không có mạng, vào Cài đặt → **Dùng khi không có mạng** và tải cấp đang học.
 
 ### iPhone / iPad
 
@@ -104,7 +123,7 @@ Từ và cấp của từ lấy theo danh mục từ vựng của **국제 통�
 3. Mở app từ màn hình chính. Lần đầu app tải khoảng 9 MB dữ liệu, sau đó dùng được khi không có mạng.
 
 Lưu ý:
-- Muốn nghe khi không có mạng, vào Cài đặt trong app → **Âm thanh offline** và tải gói của cấp đang học.
+- Muốn nghe khi không có mạng, vào Cài đặt trong app → **Dùng khi không có mạng** để tải thêm. Âm thanh của cấp đang học được tải sẵn sau lần mở đầu.
 - Từ ngoài giáo trình và câu tự gõ đọc bằng giọng **Yuna** của iPhone (Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Hàn).
 - Luyện nói cần mạng và quyền dùng micro. Bản iPhone không có thông báo nhắc học.
 - Tiến độ lưu trong trình duyệt: xoá dữ liệu Safari hoặc xoá app khỏi màn hình chính là mất. Hãy **sao lưu** thường xuyên trong Cài đặt.
@@ -157,13 +176,13 @@ npm run data
 
 `tools/data/nikl_vocab.tsv` và `nikl_grammar.tsv` là danh mục từ và ngữ pháp của chương trình chuẩn, quyết định từ nào thuộc cấp nào.
 
-Nội dung soạn tay nằm trong `tools/curated/`: từ TOPIK 1 theo chủ đề, ngữ pháp, bài đọc, tình huống giao tiếp, hội thoại đóng vai (`dialogues.txt`), ngân hàng đề thi (`exam.txt`), câu có bản dịch, bản dịch câu ví dụ của từ điển (`dict_vi.txt`), nghĩa sửa lại (`gloss.txt`), từ mới (`new_2026.txt`), nghĩa chữ Hán.
+Nội dung soạn tay nằm trong `tools/curated/`: từ TOPIK 1 theo chủ đề, ngữ pháp, từ dễ nhầm (`confuse.txt`), câu sai hay mắc (`mistakes.txt`), bài đọc, tình huống giao tiếp, hội thoại đóng vai (`dialogues.txt`), ngân hàng đề thi (`exam.txt`), câu có bản dịch, bản dịch câu ví dụ của từ điển (`dict_vi.txt`), nghĩa sửa lại (`gloss.txt`), từ mới (`new_2026.txt`), nghĩa chữ Hán.
 
 ## Giới hạn
 
 - Mọi từ trong lộ trình có ít nhất một câu ví dụ kèm bản dịch.
 - Câu hỏi thi thử do app soạn theo dạng bài của TOPIK, không phải đề đã thi (đề thật có bản quyền). Câu có tranh được thay bằng câu chữ. Ngân hàng có 235 mục nên làm nhiều đề liên tiếp sẽ gặp lại câu cũ. Điểm nghe, đọc quy đổi theo số câu đúng; viết và nói do bạn tự chấm.
-- Bài ngữ pháp, bài đọc, mẫu câu giao tiếp, hội thoại và câu có bản dịch được soạn với sự hỗ trợ của AI, chưa qua giáo viên hiệu đính. Nếu thấy chỗ sai, hãy mở [Issue](https://github.com/DuongKhang3666/Learn_Korea_Language/issues).
+- Bài ngữ pháp, bài đọc, mẫu câu giao tiếp, hội thoại, từ dễ nhầm, câu sai hay mắc và câu có bản dịch được soạn với sự hỗ trợ của AI, chưa qua giáo viên hiệu đính. Nếu thấy chỗ sai, hãy mở [Issue](https://github.com/DuongKhang3666/Learn_Korea_Language/issues).
 - Âm thanh do máy tạo (mô hình Supertonic 3), không phải người đọc. Từng câu đã được một mô hình nhận dạng tiếng nói nghe lại, nhưng chưa qua người bản xứ kiểm tra; từ một âm tiết đứng riêng là chỗ dễ chưa chuẩn nhất.
 - Âm Hán Việt được ghép tự động từ chữ Hán gốc nên có thể còn sót lỗi.
 

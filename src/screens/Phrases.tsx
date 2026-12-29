@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
-import { Check, ChevronRight, Drama, Lightbulb, Volume2 } from 'lucide-preact'
+import { ChevronRight, Drama, Lightbulb, Volume2 } from 'lucide-preact'
 import type { Situation } from '../data/content'
 import { finishFeedback } from '../data/feedback'
 import * as R from '../data/repo'
@@ -7,6 +7,7 @@ import { speak, speakDialogue, stopSpeaking } from '../data/tts'
 import { userVersion } from '../data/user'
 import { XP } from '../data/xp'
 import { Card, Chip, Page, Rom, SaveButton, SpeakButton, TtsWarning, AnswerBar, CountUp, ResultHero } from '../ui/components'
+import { FoldGroups, Tick } from '../ui/groups'
 import { IconTile } from '../ui/icons'
 import { forget, nav, useKept } from '../ui/router'
 import { phraseQuestions, SentenceQuestionView, WrongList, type SQuestion } from './sentences'
@@ -18,24 +19,24 @@ export function PhraseList({ roleplay = false }: { roleplay?: boolean }) {
   const groups = [...new Set(list.map((s) => s.grp))]
   const done = roleplay ? R.dialogueDone : R.phrasesDone
   const count = list.filter((s) => done(s.id)).length
+  const next = list.find((s) => !done(s.id))
+  const to = (s: Situation) => `/${roleplay ? 'roleplay' : 'phrases'}/${s.id}`
   return (
     <Page title={roleplay ? 'Đóng vai hội thoại' : 'Giao tiếp'}>
       <p class="muted">{roleplay ? `App nói một vai, bạn nói vai còn lại. Đã xong ${count}/${list.length} hội thoại.` : `Mẫu câu dùng được ngay. Đã học ${count}/${list.length} tình huống.`}</p>
-      {groups.map((g) => (
-        <section key={g}>
-          <h2 class="section-title">{g}</h2>
-          <div class="grid2">
-            {list.filter((s) => s.grp === g).map((s) => (
-              <Card key={s.id} class="situation" onClick={() => nav.go(`/${roleplay ? 'roleplay' : 'phrases'}/${s.id}`)}>
-                <IconTile name={s.icon} tone="secondary" />
-                <span class="title-s">{s.title}</span>
-                <span class="small muted" lang="ko">{s.titleKo}</span>
-                {done(s.id) && <span class="situation-done"><Check size={16} aria-label="Đã học" /></span>}
-              </Card>
-            ))}
-          </div>
-        </section>
-      ))}
+      {next && <button type="button" class="btn filled block" onClick={() => nav.go(to(next))}>{count ? 'Tiếp theo' : 'Bắt đầu'}: {next.title}</button>}
+      <FoldGroups store={roleplay ? 'roleplays' : 'phrases'} open={next?.grp} unit={roleplay ? 'hội thoại' : 'tình huống'} groups={groups.map((g) => {
+        const rows = list.filter((s) => s.grp === g)
+        return {
+          key: g, title: g, mark: <IconTile name={rows[0].icon} tone="secondary" />, total: rows.length, done: rows.filter((s) => done(s.id)).length,
+          body: () => rows.map((s) => (
+            <button type="button" class="list-row" key={s.id} onClick={() => nav.go(to(s))}>
+              <span class="grow"><span class="title-m block">{s.title}</span><span class="small muted block" lang="ko">{s.titleKo}</span></span>
+              <Tick id={to(s)} done={done(s.id)} label="Đã học" />
+            </button>
+          )),
+        }
+      })} />
     </Page>
   )
 }

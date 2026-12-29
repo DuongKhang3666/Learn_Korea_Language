@@ -448,6 +448,7 @@ CREATE TABLE dict(id INTEGER PRIMARY KEY, word TEXT NOT NULL, hom INTEGER NOT NU
 CREATE TABLE grammar(id INTEGER PRIMARY KEY, level INTEGER NOT NULL, afterLesson INTEGER NOT NULL, orderNo INTEGER NOT NULL, title TEXT NOT NULL, pattern TEXT NOT NULL, body TEXT NOT NULL, examples TEXT NOT NULL);
 CREATE TABLE readings(id INTEGER PRIMARY KEY, level INTEGER NOT NULL, afterLesson INTEGER NOT NULL, orderNo INTEGER NOT NULL, title TEXT NOT NULL, titleKo TEXT NOT NULL, body TEXT NOT NULL, questions TEXT NOT NULL);
 CREATE TABLE exam(id INTEGER PRIMARY KEY, type TEXT NOT NULL, body TEXT NOT NULL);
+CREATE TABLE extras(kind TEXT NOT NULL, id INTEGER NOT NULL, level INTEGER NOT NULL, topic TEXT NOT NULL, title TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY(kind, id)) WITHOUT ROWID;
 CREATE TABLE phrases(id INTEGER PRIMARY KEY, grp TEXT NOT NULL, icon TEXT NOT NULL, title TEXT NOT NULL, titleKo TEXT NOT NULL, tip TEXT NOT NULL, body TEXT NOT NULL, dialogue TEXT NOT NULL);
 BEGIN;`)
 
@@ -571,6 +572,53 @@ for (const s of situations) insP.run(s.id, s.group, s.icon, s.title, s.titleKo, 
     insX.run(id, type, JSON.stringify(b))
   }
   console.log('Ngân hàng đề:', units.length, 'mục,', units.reduce((n, x) => n + (x.qs.length || 1), 0), 'câu')
+}
+{
+  // Từ dễ nhầm (cf) và câu sai (er); định dạng ghi ở đầu hai file nguồn. Kiểu dữ liệu: src/data/extras.ts.
+  const insE = db.prepare('INSERT INTO extras VALUES(?,?,?,?,?,?)')
+  const cut = (l) => l.split('|').map((x) => x.trim())
+  const fail = (file, id, why) => { throw new Error(`${file} ${id}: ${why}`) }
+  const source = (file) => lines(`curated/${file}`).map((l) => l.trim()).filter((l) => l && !l.startsWith('//'))
+  const groups = []
+  for (const l of source('confuse.txt')) {
+    const rest = l.slice(1).trim()
+    if (l[0] === '#') { const [id, names, tip] = cut(rest); groups.push({ id: Number(id), names: names.split(' / '), tip, w: [], n: [], q: [], g: [] }); continue }
+    const c = groups.at(-1)
+    if (l[0] === '=') { const [w, d] = cut(rest); c.w.push({ w, d, ex: [] }) }
+    else if (l[0] === '-') c.w.at(-1).ex.push(cut(rest))
+    else if (l[0] === '!') c.n.push(rest)
+    else if (l[0] === '>') c.g = rest.split(' ').map(Number)
+    else if (l[0] === '?') {
+      const [s, opts, vi] = cut(rest)
+      const o = opts.split(' / ')
+      const all = o.length > 1 ? o : [o[0], ...c.names.filter((n) => n !== o[0])]
+      c.q.push({ s, a: o[0], o: all, vi })
+    } else fail('confuse.txt', c?.id, `dòng lạ "${l}"`)
+  }
+  const ids = new Set(grammar.map((g) => g.id))
+  for (const c of groups) {
+    const bad = !c.tip ? 'thiếu giải thích' : c.w.some((w) => !w.d || !w.ex.length || w.ex.some((e) => e.length !== 2 || !e[1])) ? 'mỗi từ cần giải thích và ví dụ có nghĩa' : c.q.length < 3 ? 'cần ít nhất 3 câu điền từ'
+      : c.q.some((q) => q.s.split('___').length !== 2 || !q.vi || q.o.length < 2 || new Set(q.o).size !== q.o.length) ? 'câu điền từ cần một chỗ trống, các đáp án khác nhau và nghĩa' : c.g.some((g) => !ids.has(g)) ? 'bài ngữ pháp không có' : ''
+    if (bad) fail('confuse.txt', c.id, bad)
+    insE.run('cf', c.id, Math.floor(c.id / 100), '', c.names.join(' / '), JSON.stringify({ tip: c.tip, w: c.w, n: c.n, q: c.q, g: c.g }))
+  }
+  let topic = null
+  let count = 0
+  for (const l of source('mistakes.txt')) {
+    if (l[0] === '@') { topic = cut(l.slice(1)); continue }
+    const [id, wrong, ko, vi, why] = cut(l)
+    const w = []
+    const b = []
+    // Cả cụm trong [ ] là chỗ sai, có thể gồm nhiều từ.
+    for (const part of wrong.match(/\[[^\]]+\]|[^\s[\]]+/g)) { if (part[0] === '[') { b.push(w.length); w.push(part.slice(1, -1)) } else w.push(part) }
+    const left = ko.split(' ')
+    const bad = !why ? 'thiếu cột' : !b.length || b.length === w.length ? 'chưa đánh dấu chỗ sai' : wrong.replace(/\[|\]/g, '') === ko ? 'câu sai giống câu đúng'
+      : w.find((t, i) => !b.includes(i) && !t.split(' ').every((x) => left.includes(x)))
+    if (bad) fail('mistakes.txt', id, bad)
+    insE.run('er', Number(id), Math.floor(Number(id) / 100), topic[0], topic[1], JSON.stringify({ w, b, ko, vi, n: why }))
+    count++
+  }
+  console.log('Từ dễ nhầm:', groups.length, 'nhóm,', groups.reduce((n, c) => n + c.q.length, 0), 'câu · câu sai:', count)
 }
 const insR = db.prepare('INSERT INTO readings VALUES(?,?,?,?,?,?,?,?)')
 for (let level = 1; level <= 6; level++) {

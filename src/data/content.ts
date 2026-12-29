@@ -42,7 +42,9 @@ export interface Situation { id: number; grp: string; icon: string; title: strin
 /** Một mục trong ngân hàng đề thi thử; body: xem `UnitBody` trong exam.ts. */
 export interface ExamRow { id: number; type: string; body: string }
 export interface LevelCount { level: number; total: number }
-export type WordBrief = Pick<Word, 'word' | 'pron' | 'hanja' | 'meaningVi' | 'pos' | 'level' | 'topic'>
+export type WordBrief = Pick<Word, 'id' | 'word' | 'pron' | 'hanja' | 'hanViet' | 'meaningVi' | 'pos' | 'level' | 'lesson' | 'topic'>
+/** Nội dung luyện thêm: kind "cf" = từ dễ nhầm, "er" = câu sai; topic = mã nhóm (câu sai); data: xem extras.ts. */
+export interface Extra { id: number; kind: 'cf' | 'er'; level: number; topic: string; title: string; data: string }
 export interface WordPos { word: string; level: number; lesson: number }
 
 const CACHE = 'hoctienghan-content'
@@ -60,6 +62,9 @@ async function gunzip(data: Uint8Array): Promise<Uint8Array> {
   return gunzipSync(data)
 }
 
+/** File dữ liệu là gzip, hoặc SQLite nếu trình duyệt đã tự giải nén. Trang lỗi của máy chủ hay bản lưu dở thì không phải. */
+const looksValid = (d: Uint8Array) => d.length > 1_000_000 && ((d[0] === 0x1f && d[1] === 0x8b) || (d[0] === 0x53 && d[1] === 0x51))
+
 /** Tải (hoặc lấy từ bộ nhớ đệm) file dữ liệu, báo tiến độ 0..1. */
 async function fetchContent(onProgress: (p: number) => void): Promise<Uint8Array> {
   const url = new URL(__CONTENT_URL__, document.baseURI).href
@@ -68,8 +73,9 @@ async function fetchContent(onProgress: (p: number) => void): Promise<Uint8Array
     cache = await caches.open(CACHE)
     const hit = await cache.match(url)
     if (hit) {
-      onProgress(1)
-      return new Uint8Array(await hit.arrayBuffer())
+      const saved = new Uint8Array(await hit.arrayBuffer())
+      if (looksValid(saved)) { onProgress(1); return saved }
+      await cache.delete(url) // bản lưu hỏng: tải lại
     }
   } catch {
     cache = null
@@ -92,11 +98,16 @@ async function fetchContent(onProgress: (p: number) => void): Promise<Uint8Array
   let off = 0
   for (const c of chunks) { buf.set(c, off); off += c.length }
 
+  if (!looksValid(buf)) throw new Error('Dữ liệu tải về bị lỗi')
+
   if (cache) {
+    const save = () => cache.put(url, new Response(buf as BlobPart, { headers: { 'content-type': 'application/gzip' } }))
     try {
-      // Xoá các phiên bản dữ liệu cũ rồi lưu bản mới.
-      for (const req of await cache.keys()) if (req.url !== url) await cache.delete(req)
-      await cache.put(url, new Response(buf as BlobPart, { headers: { 'content-type': 'application/gzip' } }))
+      // Bản cũ do service worker xoá khi bản mới đã sẵn sàng; chỉ xoá ở đây nếu không còn chỗ.
+      await save().catch(async () => {
+        for (const req of await cache.keys()) if (req.url !== url) await cache.delete(req)
+        await save()
+      })
     } catch { /* hết dung lượng: lần sau tải lại */ }
   }
   onProgress(1)
@@ -155,7 +166,7 @@ export const content = {
     all<Word>(`SELECT * FROM words WHERE level = ? AND word LIKE '%다' AND (pos LIKE '%động từ%' OR pos LIKE '%tính từ%') ORDER BY RANDOM() LIMIT ?`, [level, n]),
   wordsWithHanja: (ch: string) => all<Word>(`SELECT * FROM words WHERE hanja LIKE '%' || ? || '%' ORDER BY level, orderInLevel LIMIT 80`, [ch]),
   /** Mọi từ trong giáo trình theo thứ tự học, để duyệt theo nhóm. */
-  wordsBrief: () => all<WordBrief>('SELECT word, pron, hanja, meaningVi, pos, level, topic FROM words ORDER BY level, orderInLevel'),
+  wordsBrief: () => all<WordBrief>('SELECT id, word, pron, hanja, hanViet, meaningVi, pos, level, lesson, topic FROM words ORDER BY level, orderInLevel'),
   wordPositions: () => all<WordPos>('SELECT word, level, lesson FROM words ORDER BY level, orderInLevel'),
 
   sentencesAll: () => all<SentenceRow>('SELECT * FROM sentences ORDER BY id'),
@@ -163,6 +174,9 @@ export const content = {
   blanksFor: (list: string[], maxLen: number, n: number) =>
     inChunks(list, (m, c) => all<BlankRow>(`${BLANK} AND w.word IN (${m}) ORDER BY RANDOM() LIMIT ?`, [maxLen, ...c, n])),
   examples: (wordId: number) => all<Example>('SELECT * FROM examples WHERE wordId = ? ORDER BY id', [wordId]),
+  wordsById: (ids: number[]) => (ids.length ? all<Word>(`SELECT * FROM words WHERE id IN (${ids.map(() => '?').join(',')})`, ids) : []),
+  extras: (kind: Extra['kind']) => all<Extra>('SELECT * FROM extras WHERE kind = ? ORDER BY id', [kind]),
+  charsAll: () => all<CharInfo>('SELECT * FROM chars'),
   chars: (list: string[]) => inChunks(list, (m, c) => all<CharInfo>(`SELECT * FROM chars WHERE ch IN (${m})`, c)),
 
   searchWords: (q: string, rom: string, ini: string) =>

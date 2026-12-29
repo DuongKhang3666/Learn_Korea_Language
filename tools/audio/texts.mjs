@@ -68,6 +68,13 @@ for (const x of all('SELECT id, body FROM exam ORDER BY id')) {
 for (const s of all('SELECT level, ko FROM sentences ORDER BY level, id')) add(`s${s.level}`, s.ko)
 for (const e of all("SELECT w.level, e.ko FROM examples e JOIN words w ON w.id = e.wordId WHERE e.vi != '' ORDER BY w.level, e.id")) add(`s${e.level}`, e.ko)
 for (const g of all('SELECT level, examples FROM grammar ORDER BY level, id')) for (const e of JSON.parse(g.examples)) add(`s${g.level}`, e.ko)
+// Từ dễ nhầm và câu sai: ví dụ, câu điền từ đã điền, câu đúng.
+for (const e of all('SELECT kind, level, data FROM extras ORDER BY kind, id')) {
+  const d = JSON.parse(e.data)
+  if (e.kind === 'er') { add(`s${e.level}`, d.ko); continue }
+  for (const w of d.w) { for (const x of w.ex) add(`s${e.level}`, x[0]); if (/^[가-힣 ]+$/.test(w.w)) add(`s${e.level}`, w.w, 'F') }
+  for (const q of d.q) add(`s${e.level}`, q.s.replace('___', q.a))
+}
 // Từng cụm chạm vào nghe được trong bài đọc và bài xếp câu ngữ pháp.
 for (const r of all('SELECT level, body FROM readings ORDER BY level, id')) for (const p of JSON.parse(r.body)) for (const [t, w] of p.t) if (w) add(`s${r.level}`, t, 'F')
 for (const g of all('SELECT level, examples FROM grammar ORDER BY level, id')) for (const e of JSON.parse(g.examples)) for (const t of e.ko.split(' ')) add(`s${g.level}`, t, 'F')

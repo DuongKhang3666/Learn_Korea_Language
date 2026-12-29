@@ -3,6 +3,7 @@ import { useEffect, useState } from 'preact/hooks'
 import { App } from './app'
 import { openContent } from './data/content'
 import { migrateCourse } from './data/migrate'
+import { startOffline } from './data/offline'
 import { isNative } from './data/platform'
 import { initTts } from './data/tts'
 import { openUser } from './data/user'
@@ -26,7 +27,7 @@ function Root() {
       openUser(),
     ])
       .then(migrateCourse)
-      .then(() => { if (alive) setBoot({ phase: 'ready' }) })
+      .then(() => { if (alive) { setBoot({ phase: 'ready' }); startOffline() } })
       .catch((e: Error) => { if (alive) setBoot({ phase: 'error', message: e.message || String(e) }) })
     return () => { alive = false }
   }, [attempt])
@@ -61,6 +62,4 @@ function Root() {
 
 initTts()
 if (isNative) void handleHardwareBack()
-// Trong app Android mọi file đã nằm trong APK nên không cần service worker.
-else if (import.meta.env.PROD) void import('virtual:pwa-register').then(({ registerSW }) => registerSW({ immediate: true }))
 render(<Root />, document.getElementById('app')!)

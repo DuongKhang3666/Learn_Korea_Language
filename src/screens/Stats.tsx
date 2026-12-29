@@ -6,6 +6,7 @@ import * as R from '../data/repo'
 import { flags, userVersion } from '../data/user'
 import { settings } from '../data/settings'
 import { Card, Page, Progress } from '../ui/components'
+import { FoldCard, useFolds } from '../ui/groups'
 import { nav } from '../ui/router'
 
 interface Badge { icon: typeof Flame; unit: string; title: string; desc: string; value: number; goal: number }
@@ -48,6 +49,7 @@ function Tile({ value, label }: { value: string; label: string }) {
 
 export function Stats() {
   const v = userVersion.value
+  const folds = useFolds('stats', () => ['days', 'levels'])
   const data = useMemo(() => {
     const states = R.stateCounts()
     const days = R.dayCounts(30)
@@ -126,8 +128,7 @@ export function Stats() {
         )
       })()}
 
-      <h2 class="section-title">Lượt ôn 30 ngày qua</h2>
-      <Card>
+      <FoldCard pad title="Lượt ôn 30 ngày qua" sub={`${reviews30} lượt, nhớ đúng ${correct30}`} on={folds.has('days')} onToggle={() => folds.toggle('days')}>{() => <>
         <div class="bars" role="img" aria-label={`Tổng ${reviews30} lượt ôn trong 30 ngày, nhớ đúng ${correct30}`}>
           {data.values.map((d) => (
             <div class="bar-col" key={d.day} title={`${d.day}: ${d.total} lượt, nhớ ${d.correct}`}>
@@ -138,20 +139,18 @@ export function Stats() {
         </div>
         <div class="row between tiny mt8"><span>30 ngày trước</span><span>Hôm nay</span></div>
         <div class="row gap tiny mt8"><span class="legend ok" /> Nhớ <span class="legend miss" /> Quên</div>
-      </Card>
+      </>}</FoldCard>
 
-      <h2 class="section-title">Dự báo số từ cần ôn (14 ngày tới)</h2>
-      <Card>
+      <FoldCard pad title="Dự báo 14 ngày tới" sub={`${data.forecast.reduce((a, b) => a + b, 0)} lượt ôn`} on={folds.has('next')} onToggle={() => folds.toggle('next')}>{() => <>
         <div class="bars short" role="img" aria-label={`Tổng ${data.forecast.reduce((a, b) => a + b, 0)} lượt trong 14 ngày tới`}>
           {data.forecast.map((n, i) => (
             <div class="bar-col" key={i} title={`${n} từ`}><div class="bar primary" style={{ height: `${(n / maxF) * 100}%` }} /></div>
           ))}
         </div>
         <div class="row between tiny mt8"><span>Ngày mai</span><span>Tổng: {data.forecast.reduce((a, b) => a + b, 0)} lượt</span></div>
-      </Card>
+      </>}</FoldCard>
 
-      <h2 class="section-title">Tiến độ theo cấp</h2>
-      <Card>
+      <FoldCard pad title="Tiến độ theo cấp" sub={'Số từ đã học của từng cấp TOPIK'} on={folds.has('levels')} onToggle={() => folds.toggle('levels')}>{() => <>
         {data.levels.map((lp) => (
           <div class="row gap level-row" key={lp.level}>
             <span class="title-s level-label">{R.levelName(lp.level)}</span>
@@ -161,7 +160,7 @@ export function Stats() {
             </div>
           </div>
         ))}
-      </Card>
+      </>}</FoldCard>
     </Page>
   )
 }

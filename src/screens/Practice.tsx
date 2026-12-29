@@ -1,77 +1,10 @@
 import { useEffect, useState } from 'preact/hooks'
 import { content } from '../data/content'
 import * as R from '../data/repo'
-import { Card, Chip, Dialog, Page, Progress, Segmented, AnswerBar, ResultHero } from '../ui/components'
+import { Card, Dialog, Page, Progress, Segmented, ResultHero } from '../ui/components'
 import { nav, route, useKept } from '../ui/router'
 import { flags, setFlag } from '../data/user'
-import { loadQuestions, passageQuestions, SentenceQuestionView, SKINDS, WrongList, type SKind, type SQuestion } from './sentences'
-
-// ====================================================================== Luyện câu
-
-interface PState { started: boolean; questions: SQuestion[]; index: number; answered: boolean; chosen: number; correct: number; wrong: SQuestion[]; level: number; count: number; kinds: SKind[] }
-
-export function SentencePractice() {
-  const [st, set] = useKept<PState>('sentences', () => ({
-    started: false, questions: [], index: 0, answered: false, chosen: -1, correct: 0, wrong: [], level: 0, count: 10,
-    kinds: ['ORDER', 'FILL', 'LISTEN', 'MEANING'],
-  }))
-  const start = () => {
-    const questions = loadQuestions(st.level, st.kinds.length ? st.kinds : SKINDS.map((k) => k.id), st.count)
-    set({ questions, index: 0, answered: false, chosen: -1, correct: 0, wrong: [], started: true })
-  }
-  const leave = () => { set({ started: false }); nav.back() }
-  const toggle = (k: SKind) => {
-    if (st.kinds.includes(k)) { if (st.kinds.length > 1) set({ kinds: st.kinds.filter((x) => x !== k) }) }
-    else set({ kinds: [...st.kinds, k] })
-  }
-
-  if (!st.started) {
-    return (
-      <Page title="Luyện câu" onBack={leave} footer={<button type="button" class="btn filled block lg" onClick={start}>Bắt đầu</button>}>
-        <p class="body-l">Luyện dùng từ trong câu: sắp xếp câu, điền từ, nghe hiểu, đọc hiểu và đoán từ theo định nghĩa.</p>
-        <Card>
-          <div class="title-s">Nguồn câu</div>
-          <div class="chips">
-            <Chip selected={st.level === 0} onClick={() => set({ level: 0 })}>Từ đã học</Chip>
-            {R.LEVELS.map((l) => <Chip key={l} selected={st.level === l} onClick={() => set({ level: l })}>{R.levelName(l)}</Chip>)}
-          </div>
-        </Card>
-        <Card>
-          <div class="title-s">Dạng bài</div>
-          <div class="chips">{SKINDS.map((k) => <Chip key={k.id} selected={st.kinds.includes(k.id)} onClick={() => toggle(k.id)}>{k.short}</Chip>)}</div>
-        </Card>
-        <Card>
-          <div class="title-s">Số câu</div>
-          <div class="chips">{[10, 20, 30].map((n) => <Chip key={n} selected={st.count === n} onClick={() => set({ count: n })}>{n} câu</Chip>)}</div>
-        </Card>
-      </Page>
-    )
-  }
-
-  if (st.index >= st.questions.length) {
-    const total = st.questions.length
-    return (
-      <Page title="Luyện câu" onBack={leave}>
-        <div class="result">
-          {total === 0 ? <div class="title-m center">Chưa có câu phù hợp. Hãy chọn cấp khác.</div> : <ResultHero right={st.correct} total={total} title={`Đúng ${st.correct}/${total} câu`} />}
-          <WrongList items={st.wrong} />
-          <button type="button" class="btn filled block" onClick={start}>Làm lượt mới</button>
-          <button type="button" class="btn outlined block" onClick={leave}>Xong</button>
-        </div>
-      </Page>
-    )
-  }
-
-  const q = st.questions[st.index]
-  return (
-    <Page title="Luyện câu" onBack={leave} progress={{ at: st.index + (st.answered ? 1 : 0), of: st.questions.length, count: `${st.index + 1}/${st.questions.length}` }}
-      footer={st.answered && <AnswerBar ok={!st.wrong.includes(q)} label={st.index + 1 < st.questions.length ? 'Câu tiếp' : 'Xem kết quả'} onNext={() => { window.scrollTo(0, 0); set({ index: st.index + 1, answered: false, chosen: -1 }) }} />}>
-      <div class="step" key={st.index}><SentenceQuestionView q={q} answered={st.answered} chosen={st.chosen} reveal onAnswer={(c, ok) => set({
-        answered: true, chosen: c, correct: st.correct + (ok ? 1 : 0), wrong: ok ? st.wrong : [...st.wrong, q],
-      })} /></div>
-    </Page>
-  )
-}
+import { loadQuestions, passageQuestions, SentenceQuestionView, WrongList, type SKind, type SQuestion } from './sentences'
 
 // ====================================================================== Kiểm tra theo cấp
 

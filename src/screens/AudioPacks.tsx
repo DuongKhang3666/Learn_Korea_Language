@@ -1,7 +1,8 @@
 import { Check, Download, Trash2, X } from 'lucide-preact'
 import { useState } from 'preact/hooks'
 import { cancelDownload, downloading, downloadPack, packState, removePack } from '../data/audio'
-import { Card, Dialog, Progress, toast } from '../ui/components'
+import { offlineReady } from '../data/offline'
+import { Dialog, Progress, toast } from '../ui/components'
 
 const mb = (bytes: number) => `${(bytes / 1_000_000).toFixed(bytes < 10_000_000 ? 1 : 0).replace('.', ',')} MB`
 
@@ -26,9 +27,8 @@ export function AudioPacks() {
   }
   return (
     <>
-      <h2 class="section-title">Âm thanh offline</h2>
-      <Card>
-        <p class="small muted">Khi có mạng, câu nào nghe rồi thì app tự giữ lại. Tải trọn gói để nghe được mọi câu của cấp đó khi không có mạng.</p>
+        <p class="small">{offlineReady.value ? 'App, từ vựng và ngữ pháp đã nằm trong máy, mở được khi không có mạng.' : 'Đang chuẩn bị để mở được khi không có mạng. Hãy giữ mạng thêm một lát.'}</p>
+        <p class="small muted">Âm thanh của cấp đang học tự tải thêm. Khi có mạng, câu nào nghe rồi thì app tự giữ lại. Tải trọn gói để nghe được mọi câu của cấp đó khi không có mạng.</p>
         <div class="list">
           {list.map((p) => {
             const now = busy?.id === p.id
@@ -58,7 +58,6 @@ export function AudioPacks() {
             <Download size={18} /> Tải tất cả ({mb(left.reduce((n, p) => n + p.bytes - p.have, 0))})
           </button>
         )}
-      </Card>
       {remove && (
         <Dialog title="Xoá âm thanh?" body={`Gói "${remove.title}" sẽ bị xoá khỏi máy. Tiến độ học không đổi, và có thể tải lại bất cứ lúc nào.`} confirm="Xoá"
           onConfirm={() => { void removePack(remove.id).then(() => toast('Đã xoá')); setRemove(null) }} onCancel={() => setRemove(null)} />

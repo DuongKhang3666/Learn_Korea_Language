@@ -21,10 +21,35 @@ function prepareContent() {
     for (const f of readdirSync(outDir)) if (f.startsWith('content-')) rmSync(resolve(outDir, f))
     writeFileSync(target, gzipSync(raw, { level: 9 }))
   }
-  return { url: `data/${name}`, size: readFileSync(target).length }
+  return { url: `data/${name}`, size: readFileSync(target).length, sw: swContent(outDir, `data/${name}`) }
 }
 
-const data = process.env.VITEST ? { url: '', size: 0 } : prepareContent()
+/**
+ * Đoạn mã nạp thêm vào service worker: chỉ cài xong khi file dữ liệu đã nằm trong máy. Nhờ vậy bản cập nhật
+ * không thay bản cũ khi chưa đủ dữ liệu, mất mạng lúc nào cũng mở được app. Tên kèm hash để không dính bản đệm cũ.
+ */
+function swContent(outDir: string, url: string) {
+  const code = `const CONTENT = 'hoctienghan-content'
+const contentUrl = () => new URL('${url}', self.registration.scope).href
+self.addEventListener('install', (e) => e.waitUntil((async () => {
+  const cache = await caches.open(CONTENT)
+  if (await cache.match(contentUrl())) return
+  const res = await fetch(contentUrl())
+  if (!res.ok) throw new Error('content ' + res.status)
+  await cache.put(contentUrl(), res)
+})()))
+self.addEventListener('activate', (e) => e.waitUntil((async () => {
+  const cache = await caches.open(CONTENT)
+  for (const r of await cache.keys()) if (r.url !== contentUrl()) await cache.delete(r)
+})()))
+`
+  const name = `sw-${createHash('sha256').update(code).digest('hex').slice(0, 10)}.js`
+  for (const f of readdirSync(outDir)) if (f.startsWith('sw-') && f !== name) rmSync(resolve(outDir, f))
+  writeFileSync(resolve(outDir, name), code)
+  return `data/${name}`
+}
+
+const data = process.env.VITEST ? { url: '', size: 0, sw: '' } : prepareContent()
 const { version } = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')) as { version: string }
 
 export default defineConfig({
@@ -42,7 +67,7 @@ export default defineConfig({
     preact(),
     VitePWA({
       registerType: 'autoUpdate',
-      injectRegister: false, // main.tsx tự đăng ký, trừ khi chạy trong app Android
+      injectRegister: false, // src/data/offline.ts tự đăng ký, trừ khi chạy trong app Android
       includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon.png'],
       manifest: {
         name: 'Học Tiếng Hàn',
@@ -65,6 +90,9 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,wasm,png,svg,ico,woff2}', 'audio/index.bin'],
         // File dữ liệu lớn và âm thanh do app tự quản lý trong Cache Storage.
         globIgnores: ['data/**'],
+        importScripts: [data.sw],
+        skipWaiting: true,
+        clientsClaim: true,
         navigateFallback: 'index.html',
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         cleanupOutdatedCaches: true,

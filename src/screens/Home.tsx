@@ -8,6 +8,7 @@ import { isIos, isNative, isStandalone } from '../data/platform'
 import { settings, updateSettings } from '../data/settings'
 import { flags, persistent, userVersion } from '../data/user'
 import { Card, Logo, Progress, Slider, toast, TtsWarning, WordFace } from '../ui/components'
+import { useSeen } from '../ui/groups'
 import { nav } from '../ui/router'
 import { xpInfo } from '../data/xp'
 import { applyStartLevel, Placement } from './Placement'
@@ -159,6 +160,7 @@ function TodayPlan({ hangulDone }: { hangulDone: boolean }) {
   const due = R.dueCount()
   const reviewed = R.reviewsToday() - R.newToday()
   const newToday = R.newToday()
+  const seen = useSeen('new-today', newToday)
   const next = R.nextItem()
   const grammarDue = R.dueGrammar().length
   const grammarDone = R.grammarReviewedToday()
@@ -188,9 +190,9 @@ function TodayPlan({ hangulDone }: { hangulDone: boolean }) {
     <Card class="plan-card">
       <div class="row between">
         <div class="title-l">Hôm nay</div>
-        <span class="small">{Math.min(newToday, goal)}/{goal} từ mới</span>
+        <span class="small">{Math.min(seen, goal)}/{goal} từ mới</span>
       </div>
-      <Progress value={newToday / goal} />
+      <Progress value={seen / goal} />
       <ol class="plan">
         {steps.map((s) => (
           <li key={s.title}>
@@ -253,6 +255,7 @@ export function Onboarding() {
         <div class="row between"><span class="title-m">Từ mới mỗi ngày</span><b class="title-l accent-primary">{perDay}</b></div>
         <Slider label="Số từ mới mỗi ngày" value={perDay} min={5} max={30} step={5} onInput={setPerDay} />
         <div class="small muted">{perDay <= 10 ? 'Khoảng 10–15 phút mỗi ngày.' : perDay <= 20 ? 'Khoảng 20–30 phút mỗi ngày.' : 'Trên 30 phút mỗi ngày, cần ôn đều.'} Đổi được trong Cài đặt.</div>
+        <div class="small muted">Cách học mỗi ngày, bàn phím tiếng Hàn, sao lưu: xem Hướng dẫn sử dụng trong tab Luyện tập.</div>
       </Card>
       <TtsWarning />
     </main>
@@ -271,13 +274,15 @@ export function Onboarding() {
 function XpCard() {
   void userVersion.value
   const x = xpInfo()
+  const into = useSeen(`xp-${x.level}`, x.into)
+  const today = useSeen('xp-today', x.today)
   return (
     <Card onClick={() => nav.go('/stats')}>
       <div class="row between">
         <div class="title-s">Cấp {x.level} · {x.title}</div>
-        <div class="small muted">+{x.today} XP hôm nay</div>
+        <div class="small muted">+{today} XP hôm nay</div>
       </div>
-      <Progress value={x.into / x.size} />
+      <Progress value={into / x.size} />
       <div class="small muted">Còn {x.size - x.into} XP lên cấp {x.level + 1}</div>
     </Card>
   )

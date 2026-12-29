@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
+import { blankOf, chunkOptions, stripMarks } from '../data/blank'
 import { content, type Reading } from '../data/content'
 import { answerFeedback } from '../data/feedback'
 import { decompose, toJamo } from '../data/hangul'
 import * as R from '../data/repo'
 import { canSpeak, speak, speakDialogue, dialogueKey } from '../data/tts'
 import { Rom, shortMeaning, ListenButton } from '../ui/components'
+import { WordTiles } from '../ui/tiles'
 
 export type SKind = 'ORDER' | 'FILL' | 'LISTEN' | 'MEANING' | 'LISTEN_FILL' | 'DEFINE' | 'PASSAGE_LISTEN' | 'PASSAGE_READ'
 export const SKINDS: { id: SKind; title: string; short: string }[] = [
@@ -37,6 +39,8 @@ export interface SQuestion {
   meaning: string
   passage?: [string, string][]
   passageId?: number
+  /** Đoạn nghe: chưa hiện chữ sau khi trả lời, vì còn câu hỏi khác về cùng đoạn. */
+  hidden?: boolean
 }
 
 function parseJson<T>(json: string): T[] { try { return JSON.parse(json) as T[] } catch { return [] } }
@@ -141,6 +145,47 @@ export function phraseQuestions(items: { ko: string; vi: string }[], n = 10): SQ
   })
 }
 
+interface Row { ko: string; vi: string; words?: string; level: number }
+
+/** Một câu cho trước → một câu hỏi. `pool`: các câu khác để lấy đáp án nhiễu. null: câu này không hợp với dạng đó. */
+export function rowQuestion(s: Row, kind: SKind, pool: Row[]): SQuestion | null {
+  const base = { ...EMPTY, kind, ko: s.ko, vi: s.vi }
+  if ((kind === 'LISTEN' || kind === 'LISTEN_FILL') && !canSpeak(s.ko)) return null
+  if (kind === 'ORDER') {
+    const tokens = mergePieces(s.ko.split(' '), 8)
+    return new Set(tokens).size >= 3 ? { ...base, tokens } : null
+  }
+  if (kind === 'LISTEN' || kind === 'MEANING') {
+    const others = [...new Set(R.shuffle(pool).map((x) => x.vi))].filter((v) => v !== s.vi).sort((a, b) => Math.abs(a.length - s.vi.length) - Math.abs(b.length - s.vi.length)).slice(0, 8)
+    return others.length >= 3 ? { ...base, ...pickOptions(s.vi, R.shuffle(others).slice(0, 3)) } : null
+  }
+  if (kind !== 'FILL' && kind !== 'LISTEN_FILL') return null
+  const b = blankOf(s.ko, s.words?.split('|').filter(Boolean) ?? [])
+  if (!b) return null
+  const prompt = `${s.ko.slice(0, b.at)}＿＿${s.ko.slice(b.at + b.text.length)}`
+  if (!b.word) {
+    const others = chunkOptions(b.text, s.ko, R.shuffle(pool).slice(0, 300).flatMap((x) => x.ko.split(' ').map(stripMarks)))
+    return others.length >= 3 ? { ...base, prompt, ...pickOptions(b.text, others) } : null
+  }
+  const info = R.wordInfo()
+  const me = info.get(b.word)
+  const pos = me?.pos.split(',')[0]
+  // Từ nhiễu cùng loại, cùng có hoặc không có patchim để tiểu từ đứng sau không lộ đáp án.
+  const fits = R.shuffle([...info.values()].filter((w) => w.word !== b.word && w.pos.split(',')[0] === pos && Math.abs(w.level - s.level) <= 1 && !s.ko.includes(w.word) && hasTail(w.word) === hasTail(b.word)))
+  fits.sort((x, y) => (kind === 'LISTEN_FILL' ? alike(y.word, b.word) - alike(x.word, b.word) : Math.abs(x.word.length - b.word.length) - Math.abs(y.word.length - b.word.length)))
+  return fits.length >= 3 ? { ...base, prompt, ...pickOptions(b.word, fits.slice(0, 3).map((w) => w.word)) } : null
+}
+
+const MIX: SKind[] = ['ORDER', 'FILL', 'LISTEN', 'MEANING', 'LISTEN_FILL']
+/** Mỗi câu một câu hỏi. mode: một dạng, hoặc "mix" để đổi dạng theo từng câu. Câu không hợp dạng đã chọn thì đổi sang dạng khác. */
+export function rowQuestions(rows: Row[], mode: string, pool: Row[], mix = MIX): SQuestion[] {
+  return rows.flatMap((s, i) => {
+    const turn = mode === 'mix' ? [...mix.slice(i % mix.length), ...mix.slice(0, i % mix.length)] : [mode as SKind, 'MEANING' as SKind, 'ORDER' as SKind]
+    for (const k of turn) { const q = rowQuestion(s, k, pool); if (q) return [q] }
+    return []
+  })
+}
+
 /** `n` câu hỏi trộn đều các dạng đã chọn. Dạng nào thiếu câu thì bù bằng các dạng còn lại. */
 export function loadQuestions(level: number, kinds: SKind[], n: number, used = new Set<string>()): SQuestion[] {
   const share = Math.ceil(n / kinds.length)
@@ -171,10 +216,10 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
                 {q.kind === 'PASSAGE_LISTEN' && (
                   <ListenButton sound={dialogueKey(q.passage ?? [])} onPlay={() => q.passage && speakDialogue(q.passage)} />
                 )}
-                {(q.kind === 'PASSAGE_READ' || show) && (
+                {(q.kind === 'PASSAGE_READ' || (show && !q.hidden)) && (
                   <div class="passage" lang="ko">{q.ko.split('\n').map((l, i) => <div key={i}>{l}</div>)}</div>
                 )}
-                {show && <div class="small muted">{q.vi.split('\n').map((l, i) => <div key={i}>{l}</div>)}</div>}
+                {show && !q.hidden && <div class="small muted">{q.vi.split('\n').map((l, i) => <div key={i}>{l}</div>)}</div>}
                 <div class="title-m center">{q.prompt}</div>
               </>
             )}
@@ -184,7 +229,7 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
                 <button type="button" class="btn text" onClick={() => speak(q.ko, true)}>Nghe chậm</button>
               </div>
             )}
-            {(q.kind === 'FILL' || q.kind === 'LISTEN_FILL') && <div class="sent-l" lang="ko">{q.prompt}</div>}
+            {(q.kind === 'FILL' || q.kind === 'LISTEN_FILL') && <Cloze text={q.prompt} word={show ? q.options[q.answer] : ''} />}
             {q.kind === 'MEANING' && <div class="sent-l" lang="ko">{q.ko}</div>}
             {q.kind === 'DEFINE' && <div class="body-l center" lang={isKorean(q.prompt) ? 'ko' : 'vi'}>{q.prompt}</div>}
             {q.kind === 'FILL' && reveal && (
@@ -193,9 +238,9 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
             )}
             {show && !passage && (
               <>
-                {q.kind !== 'MEANING' && <div class="title-l center" lang="ko">{q.ko}</div>}
+                {(q.kind === 'LISTEN' || q.kind === 'DEFINE') && <div class="title-l center" lang="ko">{q.ko}</div>}
                 <Rom text={q.ko} class="small" />
-                {q.kind === 'LISTEN_FILL' && <div class="small center">{q.vi || `${q.options[q.answer]}: ${shortMeaning(q.meaning)}`}</div>}
+                {(q.kind === 'LISTEN_FILL' || q.kind === 'LISTEN') && <div class="small center">{q.vi || `${q.options[q.answer]}: ${shortMeaning(q.meaning)}`}</div>}
                 {q.kind === 'DEFINE' && <div class="small center">{shortMeaning(q.meaning)}</div>}
               </>
             )}
@@ -225,24 +270,11 @@ function OrderView({ q, answered, reveal, onAnswer }: { q: SQuestion; answered: 
     return s
   }, [q])
   const [picked, setPicked] = useState<number[]>([])
-  useEffect(() => setPicked([]), [q])
   const ok = joined(picked) === q.ko
   return (
     <>
       <div class="body-l center">{q.vi}</div>
-      <div class="order-answer">
-        {picked.map((i) => (
-          <button type="button" key={i} class="tok" lang="ko" disabled={answered} onClick={() => setPicked(picked.filter((x) => x !== i))}>{q.tokens[i]}</button>
-        ))}
-      </div>
-      <div class="order-bank">
-        {shuffled.map((i) => {
-          const used = picked.includes(i)
-          return (
-            <button type="button" key={i} class={`tok ${used ? 'used' : ''}`} lang="ko" disabled={answered || used} onClick={() => setPicked([...picked, i])}>{q.tokens[i]}</button>
-          )
-        })}
-      </div>
+      <WordTiles tokens={q.tokens} bank={shuffled} picked={picked} onPicked={setPicked} disabled={answered} showBank={!answered} />
       {!answered ? (
         <div class="row-c">
           <button type="button" class="btn outlined" disabled={!picked.length} onClick={() => setPicked([])}>Xếp lại</button>
@@ -258,6 +290,12 @@ function OrderView({ q, answered, reveal, onAnswer }: { q: SQuestion; answered: 
       )}
     </>
   )
+}
+
+/** Câu có chỗ trống ＿＿; trả lời xong (word) thì từ đúng rơi vào chỗ trống. */
+export function Cloze({ text, word }: { text: string; word: string }) {
+  const [before, after] = text.split('＿＿')
+  return <div class="sent-l" lang="ko">{before}{word ? <b class="gap-word">{word}</b> : <span class="gap-blank" aria-label="chỗ trống" />}{after}</div>
 }
 
 /** Danh sách câu làm sai ở màn kết quả. */

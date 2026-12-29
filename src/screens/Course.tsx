@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { BookOpen, Check, ChevronDown, FileText, Languages, Network, Trophy } from 'lucide-preact'
+import { groupInOrder, unitFamily } from '../data/folds'
 import * as R from '../data/repo'
 import { settings, updateSettings } from '../data/settings'
 import { flags, userVersion } from '../data/user'
@@ -37,6 +38,47 @@ export function Course() {
 
   // Mở màn hình ở đúng chỗ đang học.
   useEffect(() => { requestAnimationFrame(() => { if (window.scrollY === 0) current.current?.scrollIntoView({ block: 'center' }) }) }, [])
+
+  const unitCard = (u: R.Unit) => {
+    const k = `${level}-${u.index}`
+    const n = u.items.filter(R.isDone).length
+    const full = n === u.items.length
+    const topics = [...new Set(u.items.flatMap((p) => (p.kind === 'vocab' ? [p.title || p.preview.split(' · ')[0]] : [])))]
+    const here = !!next && u.items.includes(next)
+    const open = opened.get(k) ?? (here || (u.index === 0 && next?.level !== level))
+    return (
+      <section class={`card unit ${here ? 'here' : ''}`} key={k}>
+        <button type="button" class="unit-head" aria-expanded={open} onClick={() => { opened.set(k, !open); redraw((x) => x + 1) }}>
+          <span class={`unit-no ${full ? 'done' : ''}`} style={{ '--p': n / u.items.length }}>{full ? <Check size={20} /> : u.index + 1}</span>
+          <span class="grow">
+            <span class="title-m block">Chặng {u.index + 1}</span>
+            {topics.length > 0 && <span class="small ellipsis block">{topics.join(', ')}</span>}
+            <span class="small muted">Bài {u.from}–{u.to}{n > 0 && ` · xong ${n}/${u.items.length}`}</span>
+          </span>
+          <ChevronDown size={22} />
+        </button>
+        <Collapse open={open}>{() => (
+          <div class="path">
+            {u.items.map((p) => {
+              const isDone = R.isDone(p)
+              const isNext = next === p
+              return (
+                <button type="button" key={R.itemKey(p)} ref={isNext ? current : undefined} class={`path-row is-${p.kind} ${isDone ? 'done' : ''} ${isNext ? 'next' : ''}`} onClick={() => nav.go(R.itemRoute(p))}>
+                  <span class="node">{isDone ? <Check size={18} aria-label="Đã học" /> : p.kind === 'grammar' ? <Network size={18} /> : p.kind === 'reading' ? <FileText size={18} /> : <BookOpen size={18} />}</span>
+                  <span class="grow">
+                    <span class="path-kind">{p.kind === 'vocab' ? `Bài ${p.lesson} · ${p.wordCount} từ` : p.kind === 'grammar' ? 'Ngữ pháp' : 'Bài đọc'}</span>
+                    <span class="title-s block">{p.kind === 'vocab' ? p.title || <span lang="ko">{p.preview}</span> : p.title}</span>
+                    {p.kind === 'vocab' && p.title && <span class="small muted ellipsis block" lang="ko">{p.preview}</span>}
+                  </span>
+                  {isNext && <span class="btn gold sm">Học</span>}
+                </button>
+              )
+            })}
+          </div>
+        )}</Collapse>
+      </section>
+    )
+  }
 
   return (
     <main class="page-body tab-page">
@@ -81,43 +123,23 @@ export function Course() {
         </Card>
       )}
 
-      {units.map((u) => {
-        const k = `${level}-${u.index}`
-        const n = u.items.filter(R.isDone).length
-        const full = n === u.items.length
-        const topics = [...new Set(u.items.flatMap((p) => (p.kind === 'vocab' ? [p.title || p.preview.split(' · ')[0]] : [])))]
-        const here = !!next && u.items.includes(next)
-        const open = opened.get(k) ?? (here || (u.index === 0 && next?.level !== level))
+      {groupInOrder(units, (u) => unitFamily(u.index + 1, units.length)).map(([family, us]) => {
+        if (!family) return us.map(unitCard)
+        const k = `${level}:${family}`
+        const all = us.flatMap((u) => u.items)
+        const n = all.filter(R.isDone).length
+        const open = opened.get(k) ?? (next?.level === level ? all.includes(next) : us[0].index === 0)
         return (
-          <section class={`card unit ${here ? 'here' : ''}`} key={k}>
-            <button type="button" class="unit-head" aria-expanded={open} onClick={() => { opened.set(k, !open); redraw((x) => x + 1) }}>
-              <span class={`unit-no ${full ? 'done' : ''}`} style={{ '--p': n / u.items.length }}>{full ? <Check size={20} /> : u.index + 1}</span>
+          <section class="unit-block" key={k}>
+            <button type="button" class="card unit-block-head" aria-expanded={open} onClick={() => { opened.set(k, !open); redraw((x) => x + 1) }}>
               <span class="grow">
-                <span class="title-m block">Chặng {u.index + 1}</span>
-                {topics.length > 0 && <span class="small ellipsis block">{topics.join(', ')}</span>}
-                <span class="small muted">Bài {u.from}–{u.to}{n > 0 && ` · xong ${n}/${u.items.length}`}</span>
+                <span class="title-m block">{family}</span>
+                <span class="small muted block">Bài {us[0].from}–{us[us.length - 1].to}{n > 0 && `, xong ${n}/${all.length}`}</span>
               </span>
-              <ChevronDown size={22} />
+              {n === all.length && <Check size={20} class="accent" aria-label="Đã xong hết" />}
+              <ChevronDown size={22} class="turn" />
             </button>
-            <Collapse open={open}>{() => (
-              <div class="path">
-                {u.items.map((p) => {
-                  const isDone = R.isDone(p)
-                  const isNext = next === p
-                  return (
-                    <button type="button" key={R.itemKey(p)} ref={isNext ? current : undefined} class={`path-row is-${p.kind} ${isDone ? 'done' : ''} ${isNext ? 'next' : ''}`} onClick={() => nav.go(R.itemRoute(p))}>
-                      <span class="node">{isDone ? <Check size={18} aria-label="Đã học" /> : p.kind === 'grammar' ? <Network size={18} /> : p.kind === 'reading' ? <FileText size={18} /> : <BookOpen size={18} />}</span>
-                      <span class="grow">
-                        <span class="path-kind">{p.kind === 'vocab' ? `Bài ${p.lesson} · ${p.wordCount} từ` : p.kind === 'grammar' ? 'Ngữ pháp' : 'Bài đọc'}</span>
-                        <span class="title-s block">{p.kind === 'vocab' ? p.title || <span lang="ko">{p.preview}</span> : p.title}</span>
-                        {p.kind === 'vocab' && p.title && <span class="small muted ellipsis block" lang="ko">{p.preview}</span>}
-                      </span>
-                      {isNext && <span class="btn gold sm">Học</span>}
-                    </button>
-                  )
-                })}
-              </div>
-            )}</Collapse>
+            <Collapse open={open}>{() => <div class="unit-block-body">{us.map(unitCard)}</div>}</Collapse>
           </section>
         )
       })}

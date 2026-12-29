@@ -16,13 +16,17 @@ import { Lesson } from './screens/Lesson'
 import { AddWord, MyWords } from './screens/MyWords'
 import { Hangul } from './screens/Hangul'
 import { Numbers } from './screens/Numbers'
-import { Quiz } from './screens/Quiz'
-import { Exam, SentencePractice } from './screens/Practice'
+import { HanjaList, HanjaQuiz } from './screens/Hanja'
+import { ListenList, ListenRun } from './screens/Listen'
+import { Exam } from './screens/Practice'
 import { Reading, ReadingList } from './screens/Reading'
-import { SentenceWriting, Speaking } from './screens/Skills'
+import { SetHub, SetList, SetRunner } from './screens/SentenceSets'
+import { ConfuseList, ConfusePage, ConfuseQuiz, MistakeDrill, MistakeTopics } from './screens/Traps'
+import type { SetBy, Tool } from './data/sets'
 import { Roleplay } from './screens/Roleplay'
 import { Review } from './screens/Review'
 import { Hub } from './screens/Hub'
+import { Guide } from './screens/Guide'
 import { PhraseList, PhrasePage } from './screens/Phrases'
 import { applyStartLevel, Placement } from './screens/Placement'
 import { Settings } from './screens/Settings'
@@ -57,18 +61,32 @@ const SCREENS: Screen[] = [
   ['/hanja/:ch', (p) => <HanjaPage key={p.ch} ch={p.ch} />],
   ['/writing/:text', (p) => <Writing key={p.text} initial={p.text} />],
   ['/add/:word', (p) => <AddWord key={p.word} initial={p.word} />],
-  ['/quiz', () => <Quiz />],
-  ['/sentences', () => <SentencePractice />],
+  ['/quiz', () => <SetHub key="tv" tool="tv" />],
+  ['/sentences', () => <SetHub key="lc" tool="lc" />],
+  ['/dictation', () => <SetHub key="nc" tool="nc" />],
+  ['/speaking', () => <SetHub key="ln" tool="ln" />],
+  ['/sentencewriting', () => <SetHub key="vc" tool="vc" />],
+  ['/grammar-practice', () => <SetHub key="np" tool="np" />],
+  ['/sets/:tool/:level/:by/:key', (p) => <SetList key={route.value} tool={p.tool as Tool} level={Number(p.level)} by={p.by as SetBy} k={p.key} />],
+  ['/sets/:tool/:level/:by/:key/:no', (p) => <SetRunner key={route.value} tool={p.tool as Tool} level={Number(p.level)} by={p.by} k={p.key} no={Number(p.no)} />],
+  ['/listen', () => <ListenList />],
+  ['/listen/:id', (p) => <ListenRun key={p.id} id={Number(p.id)} />],
+  ['/confuse', () => <ConfuseList />],
+  ['/confuse/:id', (p) => <ConfusePage key={p.id} id={Number(p.id)} />],
+  ['/confuse-quiz/:mode', (p) => <ConfuseQuiz key={p.mode} mode={p.mode} />],
+  ['/mistakes', () => <MistakeTopics />],
+  ['/mistakes/:code', (p) => <MistakeDrill key={p.code} code={p.code} />],
+  ['/hanja', () => <HanjaList />],
+  ['/hanja-quiz/:level', (p) => <HanjaQuiz key={p.level} level={Number(p.level)} />],
   ['/exam', () => <Exam />],
   ['/topik', () => <TopikExam />],
   ['/topik/speaking', () => <TopikSpeaking />],
-  ['/speaking', () => <Speaking />],
-  ['/sentencewriting', () => <SentenceWriting />],
   ['/hangul', () => <Hangul />],
   ['/mywords', () => <MyWords />],
   ['/stats', () => <Stats />],
   ['/leeches', () => <Leeches />],
   ['/settings', () => <Settings />],
+  ['/guide', () => <Guide />],
 ]
 
 function current(path: string): ComponentChildren {

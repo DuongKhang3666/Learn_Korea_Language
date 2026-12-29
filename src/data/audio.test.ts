@@ -39,7 +39,9 @@ describe('kho âm thanh', () => {
     const idx = parseIndex(new Uint8Array(readFileSync('public/audio/index.bin')).buffer)
     // Lệch thì chạy lại: node tools/audio/pack.mjs
     expect(idx.parts.filter((p) => !files.includes(p.name))).toEqual([])
-    expect(files.length).toBe(idx.parts.length + 1)
+    // File thừa chỉ được là phần câu của bản đã phát hành (app Android cũ còn tải), xem pack.mjs.
+    const used = new Set(['index.bin', ...idx.parts.map((p) => p.name)])
+    expect(files.filter((f) => f && !used.has(f) && !/^s\d-\d{3}-[0-9a-f]{8}\.bin$/.test(f))).toEqual([])
     for (const t of ['물', '학교', '감사합니다', '가', '안녕하세요. 만나서 반갑습니다!']) expect(idx.find(t), t).not.toBeNull()
   })
 })

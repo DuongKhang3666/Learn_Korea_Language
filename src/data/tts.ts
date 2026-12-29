@@ -25,13 +25,16 @@ export const voiceList = signal<{ name: string; label: string }[]>([])
 
 /** Câu đang được đọc (rỗng = im lặng), để nút loa hiện sóng âm. */
 export const speaking = signal('')
+/** Đang đọc tới câu thứ mấy của lượt đọc (-1 = im lặng), để tô sáng câu đó. */
+export const spokenLine = signal(-1)
 let guard = 0
 function setSpeaking(key: string, lines: Line[] = []) {
   speaking.value = key
+  spokenLine.value = key ? 0 : -1
   clearTimeout(guard)
   // Phòng khi máy không báo đọc xong: tự tắt sau thời gian đọc ước tính.
   const chars = lines.reduce((n, l) => n + l.text.length / l.rate, 0)
-  if (key) guard = window.setTimeout(() => { speaking.value = '' }, 3000 + chars * 350)
+  if (key) guard = window.setTimeout(() => { speaking.value = ''; spokenLine.value = -1 }, 3000 + chars * 350)
 }
 
 const LANG = 'ko-KR'
@@ -161,6 +164,7 @@ async function run(lines: Line[], key: string) {
   for (let i = 0; i < lines.length; i++) {
     const blobs = await ready[i]
     if (mine !== turn) return
+    spokenLine.value = i
     let ok = blobs.length > 0
     for (const b of blobs) {
       ok = (await playClip(b, lines[i].rate)) && ok

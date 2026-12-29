@@ -24,7 +24,7 @@ export const posLabel = (id: PosId) => POS_GROUPS.find((g) => g.id === id)!.labe
 export const posGroups = (pos: string): PosId[] => [...new Set(pos.split(',').map((p) => BY_NAME.get(p.trim()) ?? 'other'))]
 
 /** Mức: 1–6 là cấp TOPIK, 0 là từ ngoài giáo trình. */
-export interface Filter { pos: PosId | null; level: number | null; topic: string | null; sub: string | null }
+export interface Filter { pos: PosId | null; level: number | null; topic: string | null; sub: string | null; /** Đã học / chưa học; bỏ trống là cả hai. Màn hình tự lọc vì cần tiến độ của người dùng. */ known?: boolean }
 export interface Grouped { pos: string; level: number | null; topic: string }
 export const ALL: Filter = { pos: null, level: null, topic: null, sub: null }
 
@@ -78,7 +78,7 @@ export function sections<T extends Grouped>(list: T[], f: Filter): Section<T>[] 
 
 /** Nhóm đang xem nằm trong địa chỉ (#/dict?t=food&s=dish&l=2&p=noun) để nút lùi đi từng bước. Giá trị lạ bị bỏ qua. */
 export function filterPath(f: Filter): string {
-  const q = [f.topic && `t=${f.topic}`, f.sub && `s=${f.sub}`, f.level !== null && `l=${f.level}`, f.pos && `p=${f.pos}`].filter(Boolean)
+  const q = [f.topic && `t=${f.topic}`, f.sub && `s=${f.sub}`, f.level !== null && `l=${f.level}`, f.pos && `p=${f.pos}`, f.known !== undefined && `k=${Number(f.known)}`].filter(Boolean)
   return q.length ? `/dict?${q.join('&')}` : '/dict'
 }
 export function parseFilter(path: string): Filter {
@@ -89,5 +89,6 @@ export function parseFilter(path: string): Filter {
     topic: topic?.id ?? null, sub: sub?.sub.id ?? null,
     level: /^[0-6]$/.test(q.get('l') ?? '') ? Number(q.get('l')) : null,
     pos: POS_GROUPS.find((g) => g.id === q.get('p'))?.id ?? null,
+    ...(/^[01]$/.test(q.get('k') ?? '') ? { known: q.get('k') === '1' } : {}),
   }
 }
